@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- Generated from src/index.template.html + transcript.json by build.py. Edit those, then run: python3 build.py -->
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Montserrat"; font-weight: 600; src: url("assets/fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Montserrat"; font-weight: 800; src: url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Montserrat"; font-weight: 900; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); }
+      :root {
+        --red: #e31b23;
+        --red-dark: #a80f16;
+        --ink: #15151c;
+        --yellow: #ffd23f;
+        --green: #18a957;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      body { font-family: "Montserrat", sans-serif; color: var(--ink); }
+
+      #cam { position: absolute; inset: 0; overflow: hidden; }
+      #a-roll { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 42%; }
+
+      /* progress bar */
+      #progress { position: absolute; left: 0; top: 0; width: 1080px; height: 12px; background: rgba(0,0,0,.15); z-index: 30; }
+      #progress-fill { width: 100%; height: 100%; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+
+      /* scenes live in the empty wall area above the head */
+      .scene { position: absolute; left: 0; top: 140px; width: 1080px; height: 500px; z-index: 10;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
+      .tag { display: inline-block; background: var(--ink); color: #fff; font-weight: 800; font-size: 40px; letter-spacing: 2px;
+        padding: 14px 30px; border-radius: 12px; text-transform: uppercase; }
+      .tag.red { background: var(--red); }
+      .tag.yellow { background: var(--yellow); color: var(--ink); }
+      .big { font-weight: 900; font-size: 104px; line-height: 1; text-transform: uppercase; color: var(--ink); letter-spacing: -1px; }
+      .big.xl { font-size: 136px; letter-spacing: -3px; white-space: nowrap; }
+      .big .r, .r { color: var(--red); }
+      .card { background: #fff; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,.22); padding: 26px 40px; }
+      .card.dark { background: var(--ink); color: #fff; }
+      .card.red { background: var(--red); color: #fff; }
+      .line { font-weight: 900; font-size: 64px; line-height: 1.05; text-transform: uppercase; }
+      .sub { font-weight: 800; font-size: 44px; text-transform: uppercase; line-height: 1.1; }
+      .row { display: flex; gap: 22px; justify-content: center; align-items: stretch; }
+      .pill { background: #fff; border: 5px solid var(--red); color: var(--ink); font-weight: 800; font-size: 38px; padding: 12px 26px; border-radius: 999px; text-transform: uppercase; box-shadow: 0 10px 24px rgba(0,0,0,.15); }
+
+      .xitem { position: relative; background: #fff; border-radius: 22px; padding: 16px 30px; font-weight: 900; font-size: 48px; box-shadow: 0 14px 30px rgba(0,0,0,.18); }
+      .xitem .x { position: absolute; left: -8%; top: 46%; width: 116%; height: 12px; background: var(--red); border-radius: 6px; transform: rotate(-12deg) scaleX(0); transform-origin: 0 50%; }
+
+      .chart { width: 640px; height: 130px; position: relative; overflow: hidden; }
+      .chart-mask { position: absolute; left: 0; top: 0; height: 130px; width: 0; overflow: hidden; }
+      .chart svg { width: 640px; height: 130px; display: block; }
+
+      .cell-wrap { position: relative; width: 900px; height: 300px; }
+      .cell { position: absolute; left: 560px; top: 10px; width: 280px; height: 280px; border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, #ffb3b6, #e8555b 60%, #b8232a); border: 10px solid #fff; box-shadow: 0 16px 34px rgba(0,0,0,.25); }
+      .cell .core { position: absolute; left: 90px; top: 90px; width: 80px; height: 80px; border-radius: 50%; background: #7d1015; opacity: .85; }
+      .cell .lock { position: absolute; left: 50%; top: 50%; width: 340px; height: 26px; margin-left: -170px; margin-top: -13px; background: var(--ink); border-radius: 13px; }
+      .dot { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: var(--yellow); border: 5px solid #fff; box-shadow: 0 6px 12px rgba(0,0,0,.2); }
+
+      .comp-card { width: 300px; background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 18px 36px rgba(0,0,0,.25); }
+      .comp-card .n { background: var(--red); color: #fff; font-weight: 900; font-size: 46px; padding: 12px 0; }
+      .comp-card .t { font-weight: 900; font-size: 46px; padding: 18px 10px 4px; text-transform: uppercase; }
+      .comp-card .d { font-weight: 800; font-size: 34px; color: var(--red); padding: 0 10px 20px; text-transform: uppercase; }
+
+      .list { display: flex; flex-direction: column; gap: 18px; align-items: stretch; width: 860px; }
+      .li { display: flex; align-items: center; gap: 24px; background: #fff; border-radius: 22px; padding: 16px 28px; box-shadow: 0 12px 26px rgba(0,0,0,.18);
+        font-weight: 900; font-size: 50px; text-transform: uppercase; text-align: left; }
+      .li .b { flex: none; width: 74px; height: 74px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 42px; }
+      .li.ok .b { background: var(--green); }
+      .li.bad .b { background: var(--ink); }
+
+      /* CTA */
+      #cta-btn { position: absolute; left: 90px; top: 1150px; width: 900px; z-index: 25; text-align: center; }
+      #cta-btn .btn { display: inline-block; background: var(--red); color: #fff; font-weight: 900; font-size: 52px; padding: 28px 50px; border-radius: 999px; white-space: nowrap;
+        border: 8px solid #fff; box-shadow: 0 20px 44px rgba(0,0,0,.35); text-transform: uppercase; }
+      #cta-btn .arrow { width: 0; height: 0; margin: 14px auto 0; border-left: 40px solid transparent; border-right: 40px solid transparent; border-top: 50px solid var(--red); filter: drop-shadow(0 6px 8px rgba(0,0,0,.3)); }
+
+      /* captions */
+      #captions { position: absolute; left: 40px; top: 1060px; width: 1000px; height: 260px; z-index: 20; }
+      .cap { position: absolute; left: 0; top: 0; width: 1000px; height: 260px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
+        gap: 6px 18px; opacity: 0; visibility: hidden; }
+      .w { position: relative; font-weight: 900; font-size: 76px; line-height: 1.12; text-transform: uppercase; color: #fff;
+        -webkit-text-stroke: 12px #000; paint-order: stroke fill; text-shadow: 0 6px 14px rgba(0,0,0,.45); padding: 0 10px; }
+      .w { isolation: isolate; }
+      .w .hl { position: absolute; left: -2px; right: -2px; top: 4px; bottom: 2px; background: var(--red); border-radius: 14px; opacity: 0; z-index: 0; }
+      .w span.tx { z-index: 1; }
+      .w span.tx { position: relative; }
+      .w.key { color: var(--yellow); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="143.97" data-width="1080" data-height="1920">
+      <div id="cam">
+        <video id="a-roll" class="clip" src="SKRIP%2010%20AM.mp4" playsinline data-start="0" data-duration="143.97" data-track-index="0" data-has-audio="true"></video>
+      </div>
+
+      <div id="progress" class="clip" data-start="0" data-duration="143.97" data-track-index="1"><div id="progress-fill"></div></div>
+
+      <!-- S1 hook -->
+      <div id="s1" class="scene clip" data-layout-allow-safe-zone data-start="0" data-duration="7" data-track-index="2">
+        <div class="tag red">Rahsia orang 40-an ke atas</div>
+        <div class="big">Reverse balik</div>
+        <div class="big r xl">3 Serangkai</div>
+        <div class="row">
+          <div class="pill">Diabetes</div><div class="pill">Darah tinggi</div><div class="pill">Kolesterol</div>
+        </div>
+      </div>
+
+      <!-- S2 tried everything -->
+      <div id="s2" class="scene clip" data-layout-allow-safe-zone data-start="7" data-duration="9" data-track-index="2">
+        <div class="tag">Bertahun-tahun cuba…</div>
+        <div class="row">
+          <div class="xitem">UBAT<div class="x"></div></div>
+          <div class="xitem">HERBA<div class="x"></div></div>
+          <div class="xitem">JUS<div class="x"></div></div>
+        </div>
+        <div class="card dark" id="s2-chart">
+          <div class="sub" style="margin-bottom:10px">Gula darah <span style="color:var(--yellow)">masih tak stabil</span></div>
+          <div class="chart"><div class="chart-mask">
+            <svg viewBox="0 0 640 130"><polyline points="0,95 50,40 100,80 150,22 200,100 250,35 300,88 350,18 400,92 450,30 500,75 550,15 600,85 640,40"
+              fill="none" stroke="#ff4d55" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- S3 numb feet -->
+      <div id="s3" class="scene clip" data-layout-allow-safe-zone data-start="16" data-duration="5" data-track-index="2">
+        <div class="tag">Dah cuba macam-macam ikhtiar</div>
+        <div class="card red" id="s3-card"><div class="line">Kaki masih kebas<br/>&amp; mencucuk-cucuk</div></div>
+      </div>
+
+      <!-- S4 metabolic syndrome -->
+      <div id="s4" class="scene clip" data-layout-allow-safe-zone data-start="21" data-duration="8" data-track-index="2">
+        <div class="card" id="s4-a"><div class="sub">Bukan produk tak bagus…</div></div>
+        <div class="tag yellow" id="s4-b">Punca sebenar</div>
+        <div class="card red" id="s4-stamp" style="padding:28px 46px; border:8px solid #fff"><div class="big" style="color:#fff; font-size:96px">Metabolic<br/>Syndrome</div></div>
+      </div>
+
+      <!-- S5 cells blocked -->
+      <div id="s5" class="scene clip" data-layout-allow-safe-zone data-start="29" data-duration="9" data-track-index="2">
+        <div class="tag red">Sel badan tersumbat</div>
+        <div class="cell-wrap">
+          <div class="dot" id="d1" style="left:40px; top:60px"></div>
+          <div class="dot" id="d2" style="left:0px; top:150px"></div>
+          <div class="dot" id="d3" style="left:70px; top:230px"></div>
+          <div class="sub" style="position:absolute; left:0; top:-6px; font-size:34px">Nutrisi</div>
+          <div class="cell"><div class="core"></div><div class="lock"></div><div class="lock b"></div></div>
+        </div>
+      </div>
+
+      <!-- S6 overflow into blood -->
+      <div id="s6" class="scene clip" data-layout-allow-safe-zone data-start="38" data-duration="6" data-track-index="2">
+        <div class="card"><div class="line">Nutrisi melimpah<br/><span class="r">dalam darah</span></div></div>
+        <div class="card dark" id="s6-b"><div class="sub">Rosakkan organ setiap saat<br/><span style="color:var(--yellow)">secara senyap</span></div></div>
+      </div>
+
+      <!-- S7 complications -->
+      <div id="s7" class="scene clip" data-layout-allow-safe-zone data-start="44" data-duration="15" data-track-index="2">
+        <div class="tag red" id="s7-tag">⚠ Hati-hati</div>
+        <div class="big" id="s7-title" style="font-size:82px">Komplikasi <span class="r">3 Serangkai</span></div>
+        <div class="row">
+          <div class="comp-card" id="c1"><div class="n">1</div><div class="t">Saraf mata</div><div class="d">Kabur</div></div>
+          <div class="comp-card" id="c2"><div class="n">2</div><div class="t">Saraf kaki</div><div class="d">Kebas</div></div>
+          <div class="comp-card" id="c3"><div class="n">3</div><div class="t">Dialisis</div><div class="d">RM10,000+</div></div>
+        </div>
+      </div>
+
+      <!-- S8 savings -->
+      <div id="s8" class="scene clip" data-layout-allow-safe-zone data-start="59" data-duration="7" data-track-index="2">
+        <div class="tag">Sampai bila?</div>
+        <div class="big" style="font-size:88px">Duit simpanan<br/>hari tua</div>
+        <div class="big r xl" id="s8-burn">Hangus</div>
+        <div class="card dark" id="s8-sub"><div class="sub">Hanya untuk simptom sementara</div></div>
+      </div>
+
+      <!-- S9 waste -->
+      <div id="s9" class="scene clip" data-layout-allow-safe-zone data-start="66" data-duration="8" data-track-index="2">
+        <div class="card"><div class="line" style="font-size:56px">Punca dalam sel<br/><span class="r">tak pernah dirawat</span></div></div>
+        <div class="list" style="width:720px">
+          <div class="li bad" id="s9-a"><div class="b">✕</div>Membazir duit</div>
+          <div class="li bad" id="s9-b"><div class="b">✕</div>Membazir masa</div>
+        </div>
+      </div>
+
+      <!-- S10 brand reveal -->
+      <div id="s10" class="scene clip" data-layout-allow-safe-zone data-start="74" data-duration="9" data-track-index="2">
+        <div class="tag">Sebab itu saya syorkan</div>
+        <div class="big r" id="s10-logo" style="font-size:230px; letter-spacing:-6px">MR26</div>
+        <div class="card dark" id="s10-sub"><div class="sub">Teknologi <span style="color:var(--yellow)">Metabolic Reset</span></div></div>
+      </div>
+
+      <!-- S11 reset from the cell -->
+      <div id="s11" class="scene clip" data-layout-allow-safe-zone data-start="83" data-duration="9" data-track-index="2">
+        <div class="tag red">Direka khusus untuk</div>
+        <div class="card"><div class="line">Reset keseimbangan<br/>metabolik</div></div>
+        <div class="card dark" id="s11-b"><div class="sub">Dari peringkat <span style="color:var(--yellow)">akar sel</span></div></div>
+      </div>
+
+      <!-- S12 multi-pathway -->
+      <div id="s12" class="scene clip" data-layout-allow-safe-zone data-start="92" data-duration="14" data-track-index="2">
+        <div class="tag red">Multi-pathway · bertindak serentak</div>
+        <div class="list">
+          <div class="li" id="p1"><div class="b">1</div>Metabolisme gula</div>
+          <div class="li" id="p2"><div class="b">2</div>Sensitiviti insulin</div>
+          <div class="li" id="p3"><div class="b">3</div>Cuci plak kolesterol</div>
+        </div>
+      </div>
+
+      <!-- S13 liposomal -->
+      <div id="s13" class="scene clip" data-layout-allow-safe-zone data-start="106" data-duration="7" data-track-index="2">
+        <div class="tag">Teknologi liposomal</div>
+        <div class="big r" id="s13-num" style="font-size:240px; letter-spacing:-6px">10X</div>
+        <div class="card dark" id="s13-sub"><div class="sub">Serapan lebih pantas<br/><span style="color:var(--yellow)">terus ke sel</span></div></div>
+      </div>
+
+      <!-- S14 root cause -->
+      <div id="s14" class="scene clip" data-layout-allow-safe-zone data-start="113" data-duration="7" data-track-index="2">
+        <div class="tag yellow">Hasilnya</div>
+        <div class="card"><div class="line" style="font-size:56px">Bukan sekadar<br/>bacaan turun</div></div>
+        <div class="card red" id="s14-b"><div class="line" style="font-size:56px">Punca dirawat<br/>menyeluruh</div></div>
+      </div>
+
+      <!-- S15 benefits -->
+      <div id="s15" class="scene clip" data-layout-allow-safe-zone data-start="120" data-duration="8" data-track-index="2">
+        <div class="list">
+          <div class="li ok" id="b1"><div class="b">✓</div>Saluran darah bersih</div>
+          <div class="li ok" id="b2"><div class="b">✓</div>Saraf kembali pulih</div>
+          <div class="li ok" id="b3"><div class="b">✓</div>Tenaga macam muda</div>
+        </div>
+      </div>
+
+      <!-- S16 urgency -->
+      <div id="s16" class="scene clip" data-layout-allow-safe-zone data-start="128" data-duration="6" data-track-index="2">
+        <div class="card dark" id="s16-a"><div class="line" style="font-size:58px">Ini yang <span style="color:var(--yellow)">ubat biasa</span><br/>tak boleh buat</div></div>
+        <div class="card red" id="s16-b" style="border:8px solid #fff"><div class="line" style="font-size:58px">⚠ Jangan tunggu<br/>komplikasi menyerang!</div></div>
+      </div>
+
+      <!-- S17 CTA -->
+      <div id="s17" class="scene clip" data-layout-allow-safe-zone data-start="134" data-duration="9.97" data-track-index="2">
+        <div class="tag red">Reset semula kesihatan anda</div>
+        <div class="big"><span class="r" style="font-size:170px; letter-spacing:-4px">MR26</span></div>
+        <div class="big" style="font-size:80px">Hari ini!</div>
+        <div class="card" id="s17-deal" style="background:var(--yellow)"><div class="sub">Ambil set paling besar · lagi jimat</div></div>
+      </div>
+      <div id="cta-btn" class="clip" data-layout-allow-safe-zone data-start="139" data-duration="4.97" data-track-index="3">
+        <div class="btn">Klik butang di bawah</div>
+        <div class="arrow"></div>
+      </div>
+
+      <div id="captions" class="clip" data-layout-allow-safe-zone data-start="0" data-duration="139" data-track-index="4"></div>
+    </div>
+
+    <script id="words" type="application/json">[{"text": "Inilah", "start": 0, "end": 0.99}, {"text": "rahsia", "start": 0.99, "end": 2}, {"text": "orang", "start": 2, "end": 2.36}, {"text": "40-an", "start": 2.36, "end": 3}, {"text": "ke", "start": 3, "end": 3.14}, {"text": "atas", "start": 3.14, "end": 3.44}, {"text": "boleh", "start": 3.44, "end": 3.72}, {"text": "reverse", "start": 3.72, "end": 4.16}, {"text": "balik", "start": 4.16, "end": 4.48}, {"text": "3", "start": 4.48, "end": 4.82}, {"text": "serangkai", "start": 4.82, "end": 5.76}, {"text": "yang", "start": 5.76, "end": 5.86}, {"text": "ramai", "start": 5.86, "end": 6}, {"text": "yang", "start": 6, "end": 6.36}, {"text": "tak", "start": 6.36, "end": 6.63}, {"text": "tahu.", "start": 6.63, "end": 7}, {"text": "Dah", "start": 7, "end": 7.24}, {"text": "bertahun-tahun", "start": 7.53, "end": 8.36}, {"text": "telan", "start": 8.36, "end": 8.76}, {"text": "macam-macam", "start": 8.76, "end": 9.64}, {"text": "ubat,", "start": 9.64, "end": 10.14}, {"text": "herba", "start": 10.14, "end": 10.48}, {"text": "dan", "start": 10.6, "end": 10.7}, {"text": "juga", "start": 10.7, "end": 10.98}, {"text": "macam-macam", "start": 10.98, "end": 11.69}, {"text": "jus", "start": 11.81, "end": 12}, {"text": "tapi", "start": 12, "end": 13}, {"text": "bacaan", "start": 13, "end": 13.27}, {"text": "gula", "start": 13.27, "end": 13.44}, {"text": "darah", "start": 13.44, "end": 13.68}, {"text": "tinggi", "start": 13.7, "end": 14}, {"text": "masih", "start": 14, "end": 14.5}, {"text": "tak", "start": 14.5, "end": 14.8}, {"text": "pernah", "start": 14.8, "end": 15.37}, {"text": "stabil.", "start": 15.42, "end": 16}, {"text": "Dah", "start": 16, "end": 16.23}, {"text": "cuba", "start": 16.23, "end": 16.53}, {"text": "macam-macam", "start": 16.53, "end": 17.37}, {"text": "ikhtiar", "start": 17.37, "end": 17.9}, {"text": "tapi", "start": 17.9, "end": 18.21}, {"text": "kaki", "start": 18.21, "end": 18.5}, {"text": "masih", "start": 18.53, "end": 18.9}, {"text": "rasa", "start": 18.9, "end": 19.16}, {"text": "kebas", "start": 19.3, "end": 19.49}, {"text": "dan", "start": 19.6, "end": 19.82}, {"text": "mencucuk-cucuk.", "start": 19.82, "end": 21}, {"text": "Sebenarnya", "start": 21, "end": 21.71}, {"text": "bukan", "start": 21.71, "end": 22.07}, {"text": "produk", "start": 22.07, "end": 22.5}, {"text": "itu", "start": 22.5, "end": 22.71}, {"text": "tak", "start": 22.71, "end": 22.92}, {"text": "bagus", "start": 22.92, "end": 23.28}, {"text": "tuan-puan", "start": 23.28, "end": 24}, {"text": "tapi", "start": 24, "end": 24.4}, {"text": "badan", "start": 24.4, "end": 24.89}, {"text": "tuan-puan", "start": 24.89, "end": 25.7}, {"text": "yang", "start": 25.81, "end": 26.06}, {"text": "sedang", "start": 26.16, "end": 26.74}, {"text": "alami", "start": 26.74, "end": 27.23}, {"text": "Metabolic", "start": 27.23, "end": 28.08}, {"text": "Syndrome", "start": 28.29, "end": 29}, {"text": "itu.", "start": 29, "end": 29}, {"text": "Sel", "start": 29, "end": 29.3}, {"text": "badan", "start": 29.53, "end": 29.79}, {"text": "dah", "start": 29.79, "end": 30.09}, {"text": "tersumbat.", "start": 30.09, "end": 31}, {"text": "Bila", "start": 31, "end": 31.32}, {"text": "sel", "start": 31.53, "end": 31.57}, {"text": "badan", "start": 31.57, "end": 31.97}, {"text": "tersumbat", "start": 31.98, "end": 32.7}, {"text": "rapat,", "start": 32.7, "end": 33.25}, {"text": "tutup", "start": 33.27, "end": 33.68}, {"text": "rapat,", "start": 33.68, "end": 34.16}, {"text": "nutrisi", "start": 34.3, "end": 34.82}, {"text": "semahal", "start": 34.82, "end": 35.28}, {"text": "macam", "start": 35.42, "end": 35.7}, {"text": "mana", "start": 35.81, "end": 36.1}, {"text": "pun", "start": 36.16, "end": 36.37}, {"text": "yang", "start": 36.45, "end": 36.71}, {"text": "tuan-puan", "start": 36.71, "end": 37.43}, {"text": "telan.", "start": 37.43, "end": 38}, {"text": "Ianya", "start": 38, "end": 38.37}, {"text": "cuma", "start": 38.53, "end": 38.67}, {"text": "akan", "start": 38.67, "end": 38.96}, {"text": "melimpah", "start": 38.96, "end": 39.53}, {"text": "dalam", "start": 39.57, "end": 39.96}, {"text": "darah", "start": 39.96, "end": 40.28}, {"text": "dan", "start": 40.34, "end": 40.56}, {"text": "juga", "start": 40.56, "end": 40.86}, {"text": "merosakkan", "start": 40.88, "end": 41.63}, {"text": "organ", "start": 41.63, "end": 42.01}, {"text": "setiap", "start": 42.01, "end": 42.46}, {"text": "saat", "start": 42.46, "end": 42.69}, {"text": "secara", "start": 42.81, "end": 43.22}, {"text": "senyap.", "start": 43.22, "end": 44}, {"text": "Hati-hati,", "start": 44, "end": 44.88}, {"text": "bila", "start": 44.88, "end": 45.18}, {"text": "Metabolic", "start": 45.31, "end": 45.94}, {"text": "Syndrome", "start": 45.94, "end": 46.55}, {"text": "ini", "start": 46.6, "end": 46.85}, {"text": "tak", "start": 46.85, "end": 47.1}, {"text": "dipecahkan,", "start": 47.1, "end": 48.09}, {"text": "komplikasi", "start": 48.14, "end": 48.69}, {"text": "3", "start": 48.81, "end": 48.99}, {"text": "serangkai", "start": 48.99, "end": 49.52}, {"text": "akan", "start": 49.52, "end": 49.79}, {"text": "mula", "start": 49.79, "end": 50.05}, {"text": "menyerang", "start": 50.05, "end": 50.64}, {"text": "saraf", "start": 50.65, "end": 50.97}, {"text": "mata", "start": 50.97, "end": 51.24}, {"text": "sampai", "start": 51.25, "end": 51.64}, {"text": "kabur.", "start": 51.64, "end": 52}, {"text": "Akan", "start": 52, "end": 52.29}, {"text": "menyerang", "start": 52.49, "end": 52.95}, {"text": "saraf", "start": 52.95, "end": 53.31}, {"text": "kaki", "start": 53.31, "end": 53.6}, {"text": "sampai", "start": 53.6, "end": 54.04}, {"text": "kebas", "start": 54.04, "end": 54.4}, {"text": "dan", "start": 54.4, "end": 54.62}, {"text": "paling", "start": 54.62, "end": 55.06}, {"text": "bahaya", "start": 55.06, "end": 55.5}, {"text": "risiko", "start": 55.6, "end": 55.94}, {"text": "dialisis", "start": 55.94, "end": 56.45}, {"text": "yang", "start": 56.45, "end": 56.7}, {"text": "menelan", "start": 56.81, "end": 57.24}, {"text": "kos", "start": 57.24, "end": 57.46}, {"text": "RM10,000.", "start": 57.46, "end": 59}, {"text": "Cuba", "start": 59, "end": 59.26}, {"text": "tuan-puan", "start": 59.26, "end": 59.83}, {"text": "fikir", "start": 59.83, "end": 60.16}, {"text": "sampai", "start": 60.16, "end": 60.53}, {"text": "bila", "start": 60.57, "end": 60.8}, {"text": "nak", "start": 60.8, "end": 61}, {"text": "biarkan", "start": 61, "end": 61.46}, {"text": "duit", "start": 61.46, "end": 61.72}, {"text": "simpanan", "start": 61.72, "end": 62.16}, {"text": "hari", "start": 62.3, "end": 62.5}, {"text": "tua", "start": 62.6, "end": 62.7}, {"text": "itu", "start": 62.7, "end": 63}, {"text": "hangus", "start": 63, "end": 64}, {"text": "hanya", "start": 64, "end": 64.28}, {"text": "untuk", "start": 64.28, "end": 64.56}, {"text": "hilangkan", "start": 64.56, "end": 65.07}, {"text": "simptom", "start": 65.07, "end": 65.45}, {"text": "sementara.", "start": 65.45, "end": 66}, {"text": "Sedangkan", "start": 66, "end": 66.78}, {"text": "punca", "start": 66.78, "end": 67.18}, {"text": "utama", "start": 67.31, "end": 67.64}, {"text": "dalam", "start": 67.64, "end": 68.06}, {"text": "sel", "start": 68.09, "end": 68.28}, {"text": "badan", "start": 68.34, "end": 68.76}, {"text": "langsung", "start": 68.76, "end": 69.44}, {"text": "tak", "start": 69.44, "end": 69.7}, {"text": "pernah", "start": 69.7, "end": 70.22}, {"text": "dirawat,", "start": 70.22, "end": 70.99}, {"text": "membazir", "start": 70.99, "end": 71.67}, {"text": "duit", "start": 71.67, "end": 72.01}, {"text": "dan", "start": 72.01, "end": 72.27}, {"text": "juga", "start": 72.27, "end": 72.61}, {"text": "membazir", "start": 72.61, "end": 73.29}, {"text": "masa.", "start": 73.29, "end": 74}, {"text": "Sebab", "start": 74, "end": 74.38}, {"text": "itu", "start": 74.53, "end": 74.61}, {"text": "saya", "start": 74.61, "end": 74.91}, {"text": "syorkan", "start": 74.91, "end": 75.44}, {"text": "MR26.", "start": 75.44, "end": 76.28}, {"text": "Ini", "start": 76.28, "end": 76.5}, {"text": "bukanlah", "start": 76.53, "end": 77.12}, {"text": "suplimen", "start": 77.12, "end": 77.72}, {"text": "biasa,", "start": 77.72, "end": 78.24}, {"text": "tapi", "start": 78.27, "end": 78.55}, {"text": "MR26", "start": 78.55, "end": 79.06}, {"text": "ini", "start": 79.16, "end": 79.38}, {"text": "diformulasikan", "start": 79.45, "end": 80.44}, {"text": "dengan", "start": 80.44, "end": 80.91}, {"text": "teknologi", "start": 80.91, "end": 81.58}, {"text": "metabolic", "start": 81.58, "end": 82.2}, {"text": "reset.", "start": 82.27, "end": 83}, {"text": "Ianya", "start": 83, "end": 83.45}, {"text": "direka", "start": 83.53, "end": 84.01}, {"text": "khusus", "start": 84.01, "end": 84.53}, {"text": "untuk", "start": 84.55, "end": 85.46}, {"text": "reset", "start": 85.47, "end": 85.92}, {"text": "semula", "start": 85.95, "end": 86.46}, {"text": "keseimbangan", "start": 86.6, "end": 87.47}, {"text": "metabolik", "start": 87.47, "end": 88.29}, {"text": "dari", "start": 88.29, "end": 88.66}, {"text": "peringkat", "start": 88.66, "end": 89.44}, {"text": "akar", "start": 89.54, "end": 89.83}, {"text": "sel", "start": 89.83, "end": 90.08}, {"text": "tanpa", "start": 90.08, "end": 90.52}, {"text": "kesan", "start": 90.55, "end": 91}, {"text": "sampingan.", "start": 91, "end": 92}, {"text": "Melalui", "start": 92, "end": 92.59}, {"text": "pendekatan", "start": 92.59, "end": 93.44}, {"text": "multi-pathway,", "start": 93.44, "end": 94.7}, {"text": "MR26", "start": 94.7, "end": 95.38}, {"text": "ini", "start": 95.38, "end": 95.63}, {"text": "bertindak", "start": 95.63, "end": 96.28}, {"text": "serentak", "start": 96.42, "end": 97.06}, {"text": "membantu", "start": 97.06, "end": 97.74}, {"text": "metabolisme", "start": 97.74, "end": 98.59}, {"text": "gula", "start": 98.59, "end": 99}, {"text": "memulihkan", "start": 99, "end": 99.7}, {"text": "sensitiviti", "start": 99.7, "end": 100.47}, {"text": "insulin", "start": 100.47, "end": 101}, {"text": "dan", "start": 101, "end": 101.27}, {"text": "juga", "start": 101.53, "end": 101.63}, {"text": "mencuci", "start": 101.63, "end": 102.18}, {"text": "plak", "start": 102.31, "end": 102.62}, {"text": "kolesterol", "start": 102.62, "end": 103.61}, {"text": "dalam", "start": 103.61, "end": 104.06}, {"text": "saluran", "start": 104.07, "end": 104.69}, {"text": "darah", "start": 104.69, "end": 105.09}, {"text": "tuan-puan.", "start": 105.14, "end": 106}, {"text": "Teknologi", "start": 106, "end": 106.72}, {"text": "liposomal", "start": 106.72, "end": 107.44}, {"text": "pula", "start": 107.44, "end": 107.76}, {"text": "pastikan", "start": 107.76, "end": 108.4}, {"text": "serapan", "start": 108.4, "end": 108.95}, {"text": "berlaku", "start": 108.98, "end": 109.51}, {"text": "10", "start": 109.6, "end": 110}, {"text": "kali", "start": 110, "end": 110.27}, {"text": "ganda", "start": 110.4, "end": 110.7}, {"text": "lebih", "start": 110.81, "end": 111.06}, {"text": "pantas", "start": 111.18, "end": 111.6}, {"text": "terus", "start": 111.6, "end": 112}, {"text": "ke", "start": 112, "end": 112.16}, {"text": "sel", "start": 112.16, "end": 112.4}, {"text": "anda.", "start": 112.4, "end": 113}, {"text": "Hasilnya,", "start": 113, "end": 113.96}, {"text": "bukan", "start": 113.96, "end": 114.44}, {"text": "sekadar", "start": 114.44, "end": 115.06}, {"text": "bacaan", "start": 115.17, "end": 115.68}, {"text": "turun", "start": 115.68, "end": 116.16}, {"text": "tapi", "start": 116.3, "end": 116.51}, {"text": "punca", "start": 116.6, "end": 117.02}, {"text": "masalah", "start": 117.02, "end": 117.67}, {"text": "dirawat", "start": 117.69, "end": 118.34}, {"text": "secara", "start": 118.36, "end": 118.94}, {"text": "menyeluruh.", "start": 118.94, "end": 120}, {"text": "Saluran", "start": 120, "end": 120.61}, {"text": "darah", "start": 120.61, "end": 121.04}, {"text": "kembali", "start": 121.04, "end": 121.64}, {"text": "bersih,", "start": 121.64, "end": 122.28}, {"text": "saraf", "start": 122.34, "end": 122.75}, {"text": "kembali", "start": 122.75, "end": 123.35}, {"text": "pulih", "start": 123.35, "end": 123.78}, {"text": "dan", "start": 123.78, "end": 124.04}, {"text": "juga", "start": 124.04, "end": 124.27}, {"text": "tenaga", "start": 124.42, "end": 124.91}, {"text": "badan", "start": 124.91, "end": 125.34}, {"text": "akan", "start": 125.36, "end": 125.69}, {"text": "kembali", "start": 125.69, "end": 126.29}, {"text": "macam", "start": 126.29, "end": 126.73}, {"text": "waktu", "start": 126.73, "end": 127.16}, {"text": "muda.", "start": 127.16, "end": 128}, {"text": "Ini", "start": 128, "end": 128.29}, {"text": "yang", "start": 128.53, "end": 128.67}, {"text": "ubat", "start": 128.67, "end": 129.04}, {"text": "biasa", "start": 129.04, "end": 129.5}, {"text": "tak", "start": 129.51, "end": 129.8}, {"text": "boleh", "start": 129.8, "end": 130.28}, {"text": "buat.", "start": 130.28, "end": 131}, {"text": "Jangan", "start": 131, "end": 131.31}, {"text": "tunggu", "start": 131.49, "end": 131.62}, {"text": "sehingga", "start": 131.62, "end": 132.03}, {"text": "komplikasi", "start": 132.03, "end": 132.53}, {"text": "tiga", "start": 132.57, "end": 132.76}, {"text": "serangkai", "start": 132.76, "end": 133.23}, {"text": "mula", "start": 133.23, "end": 133.44}, {"text": "menyerang.", "start": 133.44, "end": 134}, {"text": "Reset", "start": 134, "end": 134.4}, {"text": "semula", "start": 134.53, "end": 134.99}, {"text": "kesihatan", "start": 134.99, "end": 135.8}, {"text": "tuan-puan", "start": 135.8, "end": 136.61}, {"text": "dengan", "start": 136.61, "end": 137.5}, {"text": "MR26", "start": 137.6, "end": 138.24}, {"text": "hari", "start": 138.26, "end": 138.62}, {"text": "ini.", "start": 138.62, "end": 139}, {"text": "Klik", "start": 139, "end": 139.34}, {"text": "butang", "start": 139.53, "end": 139.86}, {"text": "di", "start": 139.86, "end": 140.03}, {"text": "bawah", "start": 140.03, "end": 140.46}, {"text": "dan", "start": 140.46, "end": 140.72}, {"text": "ambil", "start": 140.72, "end": 141.09}, {"text": "set", "start": 141.17, "end": 141.41}, {"text": "yang", "start": 141.41, "end": 141.76}, {"text": "paling", "start": 141.76, "end": 142.15}, {"text": "besar", "start": 142.3, "end": 142.71}, {"text": "untuk", "start": 142.71, "end": 143.08}, {"text": "lagi", "start": 143.14, "end": 143.49}, {"text": "jimat.", "start": 143.49, "end": 144}]</script>
+    <script>
+      const DUR = 143.97;
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => document.querySelector(s);
+      const qa = (s) => Array.from(document.querySelectorAll(s));
+
+      // ---------- helpers ----------
+      function pop(target, t, from = { y: 40 }, dur = 0.45) {
+        tl.fromTo(target, Object.assign({ autoAlpha: 0, scale: 0.85 }, from),
+          { autoAlpha: 1, scale: 1, x: 0, y: 0, duration: dur, ease: "back.out(1.8)" }, t);
+      }
+      function stagger(targets, times, from) { targets.forEach((el, i) => pop(el, times[i], from)); }
+      function sceneOut(id, end) { tl.to(id + " > *", { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, end - 0.25); }
+      function punch(t, s = 1.08, hold = 1.6) {
+        tl.to("#a-roll", { scale: s, duration: 0.25, ease: "power3.out" }, t);
+        tl.to("#a-roll", { scale: 1.0, duration: 0.6, ease: "power2.inOut" }, t + hold);
+      }
+
+      // ---------- camera & progress ----------
+      tl.fromTo("#progress-fill", { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: "none" }, 0);
+      tl.set("#a-roll", { scale: 1 }, 0);
+      punch(3.7, 1.07);     // reverse
+      punch(27.2, 1.1);     // metabolic syndrome
+      punch(44.2, 1.06, 2); // hati-hati
+      punch(57.4, 1.08);    // RM10,000
+      punch(75.4, 1.08, 2); // MR26
+      punch(109.6, 1.07);   // 10x
+      punch(131, 1.1, 2.5); // jangan tunggu
+      punch(139, 1.06, 4.2);// CTA
+
+      // ---------- scenes ----------
+      // S1
+      pop("#s1 .tag", 0.1, { y: -30 });
+      pop("#s1 .big:not(.xl)", 0.5);
+      pop("#s1 .xl", 3.7, { scale: 1.6, y: 0 }, 0.5);
+      stagger(qa("#s1 .pill"), [4.8, 5.1, 5.4]);
+      sceneOut("#s1", 7);
+
+      // S2
+      pop("#s2 .tag", 7.1, { y: -30 });
+      stagger(qa("#s2 .xitem"), [9.5, 10.1, 11.7]);
+      qa("#s2 .x").forEach((x, i) => tl.fromTo(x, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, [10.0, 10.6, 12.2][i]));
+      pop("#s2-chart", 13.1);
+      tl.fromTo("#s2 .chart-mask", { width: 0 }, { width: 640, duration: 2.2, ease: "none" }, 13.4);
+      sceneOut("#s2", 16);
+
+      // S3
+      pop("#s3 .tag", 16.1, { y: -30 });
+      pop("#s3-card", 18.1);
+      tl.fromTo("#s3-card", { x: 0 }, { x: 12, duration: 0.05, repeat: 9, yoyo: true, ease: "none" }, 19.3);
+      sceneOut("#s3", 21);
+
+      // S4
+      pop("#s4-a", 21.2);
+      pop("#s4-b", 25.6, { y: 20 });
+      pop("#s4-stamp", 27.2, { scale: 2.2, y: 0, rotation: -8 }, 0.4);
+      tl.to("#s4-stamp", { rotation: -3, duration: 0.2 }, 27.6);
+      sceneOut("#s4", 29);
+
+      // S5
+      pop("#s5 .tag", 29.0, { y: -30 });
+      pop("#s5 .cell", 29.2, { scale: 0.3, y: 0 });
+      tl.fromTo("#s5 .lock:not(.b)", { rotation: 45, scaleX: 0 }, { rotation: 45, scaleX: 1, duration: 0.3, ease: "power3.out" }, 30.1);
+      tl.fromTo("#s5 .lock.b", { rotation: -45, scaleX: 0 }, { rotation: -45, scaleX: 1, duration: 0.3, ease: "power3.out" }, 30.35);
+      ["#d1", "#d2", "#d3"].forEach((d, i) => {
+        const t0 = 33.5 + i * 0.5;
+        pop(d, t0 - 0.4, { scale: 0, y: 0 }, 0.3);
+        tl.to(d, { x: 440, duration: 0.7, ease: "power2.in" }, t0);
+        tl.to(d, { x: 300, y: i === 1 ? 0 : (i === 0 ? -40 : 40), duration: 0.5, ease: "power2.out" }, t0 + 0.7);
+      });
+      sceneOut("#s5", 38);
+
+      // S6
+      pop("#s6 .card", 38.0);
+      pop("#s6-b", 40.6);
+      sceneOut("#s6", 44);
+
+      // S7
+      pop("#s7-tag", 44.0, { scale: 1.6, y: 0 });
+      tl.to("#s7-tag", { scale: 1.08, duration: 0.25, repeat: 5, yoyo: true, ease: "sine.inOut" }, 44.5);
+      pop("#s7-title", 47.6);
+      stagger(["#c1", "#c2", "#c3"], [50.8, 53.2, 55.8], { y: 80 });
+      tl.to("#c3", { scale: 1.12, duration: 0.2, yoyo: true, repeat: 1 }, 57.4);
+      sceneOut("#s7", 59);
+
+      // S8
+      pop("#s8 .tag", 59.1, { y: -30 });
+      pop("#s8 .big:not(.xl)", 61.4);
+      pop("#s8-burn", 63.0, { scale: 1.8, y: 0 });
+      tl.to("#s8-burn", { x: 8, duration: 0.05, repeat: 7, yoyo: true }, 63.5);
+      pop("#s8-sub", 64.2);
+      sceneOut("#s8", 66);
+
+      // S9
+      pop("#s9 .card", 66.1);
+      pop("#s9-a", 71.6, { x: -120, y: 0 });
+      pop("#s9-b", 73.0, { x: 120, y: 0 });
+      sceneOut("#s9", 74);
+
+      // S10
+      pop("#s10 .tag", 74.1, { y: -30 });
+      pop("#s10-logo", 75.4, { scale: 0.2, y: 0 }, 0.6);
+      pop("#s10-sub", 81.4);
+      sceneOut("#s10", 83);
+
+      // S11
+      pop("#s11 .tag", 83.1, { y: -30 });
+      pop("#s11 .card:not(.dark)", 85.0);
+      pop("#s11-b", 88.8);
+      sceneOut("#s11", 92);
+
+      // S12
+      pop("#s12 .tag", 92.2, { y: -30 });
+      stagger(["#p1", "#p2", "#p3"], [98.4, 100.3, 102.2], { x: -160, y: 0 });
+      sceneOut("#s12", 106);
+
+      // S13
+      pop("#s13 .tag", 106.1, { y: -30 });
+      pop("#s13-num", 109.5, { scale: 0.2, y: 0 }, 0.5);
+      pop("#s13-sub", 110.8);
+      sceneOut("#s13", 113);
+
+      // S14
+      pop("#s14 .tag", 113.1, { y: -30 });
+      pop("#s14 .card:not(.red)", 114.2);
+      pop("#s14-b", 116.8);
+      sceneOut("#s14", 120);
+
+      // S15
+      stagger(["#b1", "#b2", "#b3"], [120.0, 122.3, 124.4], { x: -160, y: 0 });
+      sceneOut("#s15", 128);
+
+      // S16
+      pop("#s16-a", 128.1);
+      pop("#s16-b", 131.0, { scale: 1.6, y: 0 });
+      tl.to("#s16-b", { scale: 1.05, duration: 0.3, repeat: 5, yoyo: true, ease: "sine.inOut" }, 131.5);
+      sceneOut("#s16", 134);
+
+      // S17 CTA
+      pop("#s17 .tag", 134.1, { y: -30 });
+      pop("#s17 .big:nth-of-type(2)", 137.6, { scale: 0.3, y: 0 }, 0.5);
+      pop("#s17 .big:nth-of-type(3)", 138.2);
+      pop("#s17-deal", 141.0);
+      pop("#cta-btn .btn", 139.0, { y: 120 });
+      pop("#cta-btn .arrow", 139.3, { y: -20 });
+      tl.fromTo("#cta-btn .arrow", { y: 0 }, { y: 22, duration: 0.35, repeat: 11, yoyo: true, ease: "sine.inOut" }, 139.4);
+      tl.to("#cta-btn .btn", { scale: 1.06, duration: 0.35, repeat: 11, yoyo: true, ease: "sine.inOut" }, 139.4);
+
+      // ---------- captions ----------
+      const KEY = /^(3|tiga|serangkai|metabolic|syndrome|mr26|rm10,000|10|kabur|kebas|dialisis|hangus|reset|tersumbat|insulin|gula|kolesterol|liposomal|jimat|klik)$/i;
+      const words = JSON.parse(document.getElementById("words").textContent).filter((w) => w.start < 139);
+      const chunks = [];
+      let cur = [];
+      words.forEach((w, i) => {
+        const prev = cur[cur.length - 1];
+        const chars = cur.reduce((n, x) => n + x.text.length + 1, 0) + w.text.length;
+        if (cur.length && (cur.length >= 3 || chars > 20 || w.start - prev.end > 0.45)) { chunks.push(cur); cur = []; }
+        cur.push(w);
+        if (/[.,?!]$/.test(w.text)) {
+          const last = chunks[chunks.length - 1];
+          if (cur.length === 1 && last && last.length < 4 && cur[0].start - last[last.length - 1].end < 0.3) last.push(cur[0]);
+          else chunks.push(cur);
+          cur = [];
+        }
+      });
+      if (cur.length) chunks.push(cur);
+
+      const box = q("#captions");
+      chunks.forEach((c, ci) => {
+        const el = document.createElement("div");
+        el.className = "cap";
+        c.forEach((w) => {
+          const span = document.createElement("div");
+          const clean = w.text.replace(/[.,?!]+$/, "");
+          span.className = "w" + (KEY.test(clean) ? " key" : "");
+          span.innerHTML = '<div class="hl"></div><span class="tx"></span>';
+          span.querySelector(".tx").textContent = clean;
+          el.appendChild(span);
+          w.el = span;
+        });
+        box.appendChild(el);
+        const start = c[0].start;
+        const next = chunks[ci + 1];
+        let end = c[c.length - 1].end + 0.25;
+        if (next && next[0].start - end < 0.35) end = next[0].start;
+        end = Math.min(Math.max(end, next ? Math.min(next[0].start, start + 0.8) : start + 0.8), 139);
+        tl.set(el, { autoAlpha: 1 }, start);
+        tl.fromTo(el, { scale: 0.88, y: 14 }, { scale: 1, y: 0, duration: 0.14, ease: "back.out(2.5)" }, start);
+        tl.set(el, { autoAlpha: 0 }, end);
+        c.forEach((w) => {
+          const hl = w.el.querySelector(".hl");
+          tl.set(hl, { opacity: 1 }, w.start);
+          tl.set(hl, { opacity: 0 }, Math.max(w.end, w.start + 0.08));
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

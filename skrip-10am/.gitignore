@@ -1,0 +1,6 @@
+SKRIP 10 AM.mp4
+*.mp4
+!assets/**/*.mp4
+renders/
+node_modules/
+.hyperframes/
