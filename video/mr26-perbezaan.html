@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 — Apa Yang Membezakan Formulasi MR-26?</title>
+<style>
+  @font-face { font-family: "MRSans"; src: local("Inter Display Black"), local("InterDisplay-Black"); font-weight: 900; }
+  @font-face { font-family: "MRSans"; src: local("Inter Display ExtraBold"), local("InterDisplay-ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MRSans"; src: local("Inter Display Bold"), local("InterDisplay-Bold"); font-weight: 700; }
+  @font-face { font-family: "MRSans"; src: local("Inter Display SemiBold"), local("InterDisplay-SemiBold"); font-weight: 600; }
+  @font-face { font-family: "MRSans"; src: local("Inter Display Medium"), local("InterDisplay-Medium"); font-weight: 500; }
+
+  :root { --red: #d0161f; --red-dark: #9e1018; --ink: #1d1d1f; --bg: #f3f3f4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: "MRSans", "Inter", sans-serif; color: var(--ink); }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: radial-gradient(ellipse at 70% 40%, #ffffff 0%, #f1f1f2 55%, #e6e6e8 100%); }
+
+  .scene { position: absolute; inset: 0; opacity: 0; will-change: opacity, transform; }
+  .abs { position: absolute; will-change: transform, opacity; }
+  .red { color: var(--red); }
+
+  /* decorative bands, echoing the pack's slanted red panels */
+  .band { position: absolute; background: linear-gradient(100deg, var(--red) 0%, #e02a2f 60%, var(--red-dark) 100%);
+    border-radius: 36px; }
+  .dots { position: absolute; inset: 0; border-radius: inherit; opacity: .18;
+    background-image: radial-gradient(rgba(255,255,255,.9) 1.6px, transparent 1.8px); background-size: 16px 16px; }
+
+  /* Scene 1 */
+  #s1 .kicker { left: 160px; top: 330px; font-size: 64px; font-weight: 800; letter-spacing: 2px; }
+  #s1 .title { left: 150px; top: 410px; font-size: 168px; font-weight: 900; line-height: .95; letter-spacing: -3px; }
+  #s1 .rule { left: 160px; top: 742px; height: 12px; width: 520px; background: var(--red); border-radius: 6px; transform-origin: left; }
+  #s1 .sub { left: 160px; top: 785px; font-size: 40px; font-weight: 600; color: #4a4a4f; }
+
+  /* product image (white bg multiplied into the scene) */
+  .pack { filter: drop-shadow(0 30px 40px rgba(0,0,0,.10)); }
+
+  /* Scene 2 */
+  #s2 .pack { right: 40px; top: 150px; width: 900px; }
+  #s2 .intro { left: 150px; top: 300px; font-size: 46px; font-weight: 700; letter-spacing: 8px; color: var(--red); }
+  #s2 .name { left: 140px; top: 360px; font-size: 200px; font-weight: 900; letter-spacing: -6px; line-height: 1; }
+  #s2 .name sup { font-size: 70px; vertical-align: top; position: relative; top: 30px; letter-spacing: 0; }
+  #s2 .tag { left: 150px; top: 610px; font-size: 44px; font-weight: 600; line-height: 1.3; width: 760px; color: #333; }
+  #s2 .tag b { color: var(--red); font-weight: 800; }
+
+  /* Scene 3: four differentiators */
+  #s3 .head { left: 110px; top: 70px; font-size: 64px; font-weight: 900; letter-spacing: -1px; }
+  #s3 .pack { left: 30px; top: 260px; width: 700px; }
+  .card { left: 760px; width: 1080px; height: 170px; background: #fff; border-radius: 28px;
+    box-shadow: 0 18px 40px rgba(120, 10, 15, .12), 0 2px 6px rgba(0,0,0,.06);
+    display: flex; align-items: center; padding: 0 40px 0 26px; gap: 30px; border: 3px solid transparent; }
+  .card .num { font-size: 40px; font-weight: 900; color: var(--red); width: 64px; text-align: center; }
+  .card .ico { width: 128px; height: 128px; border-radius: 50%; overflow: hidden; flex: none;
+    box-shadow: inset 0 0 0 3px rgba(208,22,31,.25); }
+  .card .ico img { width: 100%; height: 100%; display: block; }
+  .card .bar { width: 4px; height: 96px; background: var(--red); border-radius: 2px; flex: none; }
+  .card .txt { font-size: 42px; font-weight: 800; line-height: 1.12; color: #5a0e12; }
+  .card .txt span { display: block; font-weight: 700; color: var(--ink); font-size: 36px; margin-top: 6px; }
+
+  /* Scene 4: ingredients */
+  #s4 .bg { left: 0; top: 0; width: 1920px; height: 1080px;
+    background: linear-gradient(160deg, #c8141d 0%, #b01019 55%, #8d0c13 100%); }
+  #s4 .head { width: 1920px; top: 90px; text-align: center; color: #fff; font-size: 84px; font-weight: 900; letter-spacing: -1px; }
+  #s4 .subhead { width: 1920px; top: 195px; text-align: center; color: #ffd9db; font-size: 36px; font-weight: 600; letter-spacing: 1px; }
+  .ing { top: 300px; width: 400px; text-align: center; color: #fff; }
+  .ing .bowl { width: 320px; height: 320px; margin: 0 auto; border-radius: 50%;
+    box-shadow: 0 30px 50px rgba(0,0,0,.35), 0 0 0 8px rgba(255,255,255,.12); overflow: hidden; }
+  .ing .bowl img { width: 100%; height: 100%; display: block; }
+  .ing .nm { margin-top: 40px; font-size: 46px; font-weight: 900; line-height: 1.05; }
+  .ing .ds { margin: 16px auto 0; display: inline-block; font-size: 26px; font-weight: 700; letter-spacing: 1px;
+    background: #fff; color: var(--red-dark); padding: 10px 20px; border-radius: 40px; }
+
+  /* Scene 5: CTA */
+  #s5 .pack { left: 60px; top: 110px; width: 940px; }
+  #s5 .name { left: 1080px; top: 230px; font-size: 180px; font-weight: 900; letter-spacing: -5px; line-height: 1; }
+  #s5 .name sup { font-size: 56px; vertical-align: top; position: relative; top: 24px; letter-spacing: 0; }
+  #s5 .tag { left: 1090px; top: 430px; font-size: 40px; font-weight: 700; color: #333; }
+  #s5 .meta { left: 1090px; top: 495px; font-size: 32px; font-weight: 600; color: #666; }
+  #s5 .url { left: 1080px; top: 590px; background: var(--red); color: #fff; font-size: 64px; font-weight: 900;
+    padding: 22px 54px; border-radius: 80px; box-shadow: 0 20px 40px rgba(208,22,31,.35); letter-spacing: 1px; }
+  #s5 .disc { left: 0; width: 1920px; bottom: 34px; text-align: center; font-size: 22px; font-weight: 500; color: #6b6b70; }
+
+  /* progress line */
+  #prog { position: absolute; left: 0; bottom: 0; height: 8px; background: var(--red); width: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- SCENE 1 — question -->
+  <section class="scene" id="s1">
+    <div class="band abs" id="s1band" style="right:-200px; top:-120px; width:1000px; height:520px; transform: rotate(-8deg);"><div class="dots"></div></div>
+    <div class="band abs" id="s1band2" style="right:-260px; bottom:-200px; width:900px; height:420px; transform: rotate(-8deg); opacity:.9"><div class="dots"></div></div>
+    <div class="abs kicker">APA YANG MEMBEZAKAN</div>
+    <div class="abs title">FORMULASI<br><span class="red">MR-26?</span></div>
+    <div class="abs rule"></div>
+    <div class="abs sub">Teknologi Metabolic Reset™</div>
+  </section>
+
+  <!-- SCENE 2 — introduce product -->
+  <section class="scene" id="s2">
+    <div class="band abs" style="left:-300px; bottom:-260px; width:1300px; height:460px; transform: rotate(-6deg);"><div class="dots"></div></div>
+    <div class="abs intro">MEMPERKENALKAN</div>
+    <div class="abs name">MR-26<sup>™</sup></div>
+    <div class="abs tag">Diformulasi Dengan <b>Teknologi Metabolic Reset™</b></div>
+    <img class="abs pack" src="assets/pack-crop.png" alt="">
+  </section>
+
+  <!-- SCENE 3 — 4 differentiators (wording from mr-26.com) -->
+  <section class="scene" id="s3">
+    <div class="abs head">KENAPA MR-26 <span class="red">ADALAH PILIHAN TERBAIK?</span></div>
+    <img class="abs pack" src="assets/pack-crop.png" alt="">
+    <div class="abs card" style="top:200px"><div class="num">01</div><div class="ico"><img src="assets/ico-1.png" alt=""></div><div class="bar"></div>
+      <div class="txt">Pulih 3 Serangkai<span>Serentak Dari Punca Akar</span></div></div>
+    <div class="abs card" style="top:400px"><div class="num">02</div><div class="ico"><img src="assets/ico-2.png" alt=""></div><div class="bar"></div>
+      <div class="txt">Bahan Berpaten Eksklusif<span>Tiada Pada Produk Lain</span></div></div>
+    <div class="abs card" style="top:600px"><div class="num">03</div><div class="ico"><img src="assets/ico-3.png" alt=""></div><div class="bar"></div>
+      <div class="txt">Teknologi Metabolic Reset™<span>Pulih, Bukan Sekadar Kawal</span></div></div>
+    <div class="abs card" style="top:800px"><div class="num">04</div><div class="ico"><img src="assets/ico-4.png" alt=""></div><div class="bar"></div>
+      <div class="txt">Liposomal Technology<span>Bahan Diserap 10x Lebih Baik Berbanding Supplement Biasa</span></div></div>
+  </section>
+
+  <!-- SCENE 4 — key ingredients -->
+  <section class="scene" id="s4">
+    <div class="abs bg"><div class="dots" style="opacity:.08"></div></div>
+    <div class="abs head">BAHAN UTAMA MR-26</div>
+    <div class="abs subhead">4 BAHAN UTAMA · 1 FORMULA SINERGI</div>
+    <div class="abs ing" style="left:60px"><div class="bowl"><img src="assets/ing-maxicuma.png" alt=""></div>
+      <div class="nm">Maxicuma™</div><div class="ds">KURKUMIN BERPATEN</div></div>
+    <div class="abs ing" style="left:520px"><div class="bowl"><img src="assets/ing-bittermelon.png" alt=""></div>
+      <div class="nm">Bitter Melon™</div><div class="ds">PERIA KATAK</div></div>
+    <div class="abs ing" style="left:980px"><div class="bowl"><img src="assets/ing-vitc.png" alt=""></div>
+      <div class="nm">Liposomal<br>Vitamin C™</div><div class="ds">PENYERAPAN TINGGI</div></div>
+    <div class="abs ing" style="left:1440px"><div class="bowl"><img src="assets/ing-gingeren.png" alt=""></div>
+      <div class="nm">Gingeren™</div><div class="ds">6-GINGEROL</div></div>
+  </section>
+
+  <!-- SCENE 5 — call to action -->
+  <section class="scene" id="s5">
+    <div class="band abs" style="right:-260px; top:-300px; width:1100px; height:460px; transform: rotate(-6deg);"><div class="dots"></div></div>
+    <img class="abs pack" src="assets/pack-crop.png" alt="">
+    <div class="abs name">MR-26<sup>™</sup></div>
+    <div class="abs tag">Teknologi Metabolic Reset™</div>
+    <div class="abs meta">Persediaan Botani · 30 Kapsul</div>
+    <div class="abs url">mr-26.com</div>
+    <div class="abs disc">Hasil berbeza mengikut individu. MR-26 bukan pengganti rawatan doktor. Jangan hentikan atau ubah ubat yang dipreskripsi tanpa nasihat profesional kesihatan.</div>
+  </section>
+
+  <div id="prog"></div>
+</div>
+
+<script>
+  const DURATION = 35;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const backOut = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  // progress 0..1 of an animation starting at s lasting d seconds
+  const p = (t, s, d, e = easeOut) => e(clamp((t - s) / d));
+
+  // scene windows [start, end]; fade 0.5s in/out
+  const SCENES = { s1: [0, 4], s2: [3.6, 8], s3: [7.6, 21.6], s4: [21.2, 29.6], s5: [29.2, 35.5] };
+
+  function sceneEnvelope(t, [a, b]) {
+    const fi = a <= 0 ? 1 : p(t, a, .5, easeInOut);
+    const fo = 1 - p(t, b - .5, .5, easeInOut);
+    return Math.min(fi, fo);
+  }
+  function set(el, { x = 0, y = 0, s = 1, r = 0, o = 1 } = {}) {
+    el.style.transform = `translate(${x}px, ${y}px) scale(${s}) rotate(${r}deg)`;
+    el.style.opacity = o;
+  }
+  function rise(el, t, start, dist = 60, dur = .7) {
+    const k = p(t, start, dur);
+    set(el, { y: (1 - k) * dist, o: k });
+  }
+
+  function render(t) {
+    for (const [id, win] of Object.entries(SCENES)) {
+      const env = sceneEnvelope(t, win);
+      const sc = document.getElementById(id);
+      sc.style.opacity = env;
+      sc.style.visibility = env <= 0.001 ? 'hidden' : 'visible';
+    }
+
+    // ---- Scene 1
+    {
+      const s = $('#s1');
+      const b1 = $('#s1band'), b2 = $('#s1band2');
+      const k1 = p(t, 0, 1.0), k2 = p(t, .2, 1.0);
+      b1.style.transform = `translateX(${(1 - k1) * 1100}px) rotate(-8deg)`;
+      b2.style.transform = `translateX(${(1 - k2) * 1100}px) rotate(-8deg)`;
+      rise($('.kicker', s), t, .3);
+      rise($('.title', s), t, .6, 80, .8);
+      const kr = p(t, 1.2, .6);
+      $('.rule', s).style.transform = `scaleX(${kr})`;
+      rise($('.sub', s), t, 1.5, 30);
+      const zoom = 1 + p(t, 0, 4, x => x) * .03;
+      s.style.transform = `scale(${zoom})`;
+    }
+
+    // ---- Scene 2
+    {
+      const s = $('#s2'), T = 3.6;
+      rise($('.intro', s), t, T + .3, 40);
+      rise($('.name', s), t, T + .5, 80, .8);
+      rise($('.tag', s), t, T + .9, 40);
+      const k = p(t, T + .2, 1.1);
+      const drift = p(t, T, 4.4, x => x);
+      set($('.pack', s), { x: (1 - k) * 500 - drift * 20, s: .94 + k * .06 + drift * .02, o: k });
+    }
+
+    // ---- Scene 3
+    {
+      const s = $('#s3'), T = 7.6;
+      rise($('.head', s), t, T + .2, 40);
+      const kp = p(t, T + .2, .9);
+      set($('.pack', s), { x: (1 - kp) * -300, s: .95 + kp * .05, o: kp });
+      const cards = $$('.card', s);
+      const starts = [T + .9, T + 3.9, T + 6.9, T + 9.9];
+      cards.forEach((c, i) => {
+        const st = starts[i];
+        const k = p(t, st, .7, backOut);
+        const ko = p(t, st, .4);
+        // active card highlight until next card arrives
+        const nextStart = i < 3 ? starts[i + 1] : T + 12.6;
+        const active = p(t, st + .2, .3) * (1 - p(t, nextStart, .4));
+        const allOn = p(t, T + 12.6, .5); // all highlighted together at end
+        const glow = Math.max(active, allOn * .6);
+        c.style.transform = `translateX(${(1 - k) * 260}px) scale(${1 + active * .03})`;
+        c.style.opacity = ko;
+        c.style.borderColor = `rgba(208,22,31,${glow})`;
+        c.style.boxShadow = `0 ${18 + glow * 10}px ${40 + glow * 20}px rgba(160,10,18,${.12 + glow * .18}), 0 2px 6px rgba(0,0,0,.06)`;
+      });
+    }
+
+    // ---- Scene 4
+    {
+      const s = $('#s4'), T = 21.2;
+      rise($('.head', s), t, T + .3, 50);
+      rise($('.subhead', s), t, T + .6, 30);
+      $$('.ing', s).forEach((el, i) => {
+        const st = T + 1.0 + i * .55;
+        const k = p(t, st, .8, backOut);
+        const ko = p(t, st, .4);
+        const bob = Math.sin((t - st) * 1.6 + i) * 6 * p(t, st + .8, .5);
+        set(el, { y: (1 - k) * 120 + bob, s: .85 + .15 * k, o: ko });
+        const bowl = $('.bowl img', el);
+        bowl.style.transform = `rotate(${(t - T) * 6 * (i % 2 ? -1 : 1)}deg) scale(1.04)`;
+      });
+    }
+
+    // ---- Scene 5
+    {
+      const s = $('#s5'), T = 29.2;
+      const kp = p(t, T + .2, 1.0);
+      const drift = p(t, T, 6, x => x);
+      set($('.pack', s), { x: (1 - kp) * -400, s: .94 + kp * .06 + drift * .02, o: kp });
+      rise($('.name', s), t, T + .5, 70, .8);
+      rise($('.tag', s), t, T + .8, 30);
+      rise($('.meta', s), t, T + 1.0, 30);
+      const ku = p(t, T + 1.3, .7, backOut);
+      const pulse = 1 + Math.sin(Math.max(0, t - (T + 2.2)) * 4) * .025 * p(t, T + 2.2, .4);
+      set($('.url', s), { s: (.6 + .4 * ku) * pulse, o: p(t, T + 1.3, .3) });
+      rise($('.disc', s), t, T + 1.6, 20);
+    }
+
+    $('#prog').style.width = `${clamp(t / DURATION) * 1920}px`;
+  }
+
+  window.DURATION = DURATION;
+  window.render = render;
+
+  // live preview when opened directly in a browser (not during export)
+  if (!location.search.includes('export')) {
+    const t0 = performance.now();
+    const loop = () => { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  } else {
+    render(0);
+  }
+</script>
+</body>
+</html>
