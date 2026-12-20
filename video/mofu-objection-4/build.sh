@@ -6,6 +6,7 @@
 # Usage: SRC=/path/to/footage OUTRO=/path/to/outro.mp4 ./build.sh [out.mp4]
 #   SRC must hold: fiza6.mp4 ad18.mp4 anita-ugc.mp4 rashimah-ugc.mp4 wawi2.mp4
 #                  vo-kira.mp3 vo-cegah.mp3 vo-tawaran.mp3 (ElevenLabs, voice "Aisyah", eleven_v4)
+#   Dr Wawi: wawi2.mp4 153.42-172.55 (bioaktif bantu rintangan insulin) + 176.10-188.98 (antioksida, radang)
 #   (Drive: FIZA 6, MR_M_A1_S1_FRM_NNF_PA_AUT_FT_13C, anita ugc, rashimah ugc, "2 (1).mp4" Dr Wawi)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -56,13 +57,14 @@ clip 03-ad18      ad18.mp4           49.30  57.90  440       logo:0:end  tag-ad1
 gfx  04-cegah     gfx-cegah.mp4      vo-cegah.mp3    0.00  9.56 10.1
 clip 05-anita     anita-ugc.mp4      47.40  58.15  420       logo:0:end  tag-anita:0.2:4
 clip 06-rashimah  rashimah-ugc.mp4  112.34 118.62  480       logo:0:end  tag-rashimah:0.2:4
-clip 07-wawi      wawi2.mp4          85.40  98.68  250       logo:0:end  tag-wawi:0.2:4
+clip 07-wawi      wawi2.mp4         153.42 172.55  250       logo:0:end  tag-wawi:0.2:4  mek1:5.2:end  mek2:12.5:end
+clip 07b-wawi     wawi2.mp4         176.10 188.98  250       logo:0:end  mek3:8.2:end  mek4:11.0:end
 clip 08-fiza      fiza6.mp4         126.00 133.50  360       logo:0:end  tag-fiza:0.2:4
 gfx  09-tawaran   gfx-tawaran.mp4    vo-tawaran.mp3  0.00  8.20 8.8
 
 ffmpeg -v error -y -i "$OUTRO" -vf "scale=1080:1080,setsar=1,fps=30" -af "aresample=48000" "${VENC[@]}" "${AENC[@]}" "$B/10-outro.mp4"
 echo "  10-outro"
 
-ls "$B"/0*.mp4 | sed "s/.*/file '&'/" > "$B/list.txt"
+ls "$B"/[01][0-9]*.mp4 | sed "s/.*/file '&'/" > "$B/list.txt"
 ffmpeg -v error -y -f concat -safe 0 -i "$B/list.txt" -c copy -movflags +faststart "$OUT"
 echo "wrote $OUT ($(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")s)"

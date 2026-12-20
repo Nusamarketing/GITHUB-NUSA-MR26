@@ -7,7 +7,7 @@ const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
-const OVERLAYS = ['hook', 'logo', 'tag-ad18', 'tag-anita', 'tag-rashimah', 'tag-wawi', 'tag-fiza'];
+const OVERLAYS = ['hook', 'logo', 'tag-ad18', 'tag-anita', 'tag-rashimah', 'tag-wawi', 'tag-fiza', 'mek1', 'mek2', 'mek3', 'mek4'];
 const ANIMATED = (process.env.ONLY || 'kira,cegah,tawaran').split(',');
 
 (async () => {

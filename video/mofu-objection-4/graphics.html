@@ -8,7 +8,7 @@
     kira     animated full-frame: "Jom kira" — Pakej 4+2 RM219 / 45 hari = RM4.87 sehari (timed to vo-kira.mp3)
     cegah    animated full-frame: Jaga awal vs kos rawatan komplikasi (timed to vo-cegah.mp3)
     tawaran  animated full-frame: Pakej 4 Percuma 2, penghantaran percuma, jaminan 60 hari (timed to vo-tawaran.mp3)
-    hook | logo | tag-ad18 | tag-anita | tag-rashimah | tag-wawi | tag-fiza   static transparent overlays (1080x1080)
+    hook | logo | tag-* | mek1-4   static transparent overlays (1080x1080)
 -->
 <style>
   @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
@@ -40,6 +40,11 @@
   .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 20px; font-weight: 800; letter-spacing: 2px; padding: 7px 14px 6px; border-radius: 8px; }
   .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 34px; font-weight: 900; padding: 8px 16px 7px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
   .tag .r { align-self: flex-start; background: rgba(255,255,255,.92); color: #444; font-size: 20px; font-weight: 700; padding: 5px 12px; border-radius: 8px; }
+
+  .mek { position: absolute; right: 30px; display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 40px; padding: 10px 22px 10px 10px;
+    box-shadow: 0 12px 26px rgba(0,0,0,.22); font-size: 30px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+  .mek i { width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 26px; flex: none; }
+  .mek span { color: var(--red); }
 
   /* kira */
   #kira { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f3f3f4 55%, #e3e3e6 100%); overflow: hidden; }
@@ -123,6 +128,10 @@
 <div class="g" id="tag-anita"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Mas Anita</div></div></div>
 <div class="g" id="tag-rashimah"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Rashimah Bee</div></div></div>
 <div class="g" id="tag-wawi"><div class="tag"><div class="k">APA KATA DOKTOR</div><div class="n">Dr. Wawi</div><div class="r">Medical Doctor (MD)</div></div></div>
+<div class="g" id="mek1"><div class="mek" style="top:150px"><i>✓</i>Bantu atasi <span>rintangan insulin</span></div></div>
+<div class="g" id="mek2"><div class="mek" style="top:232px"><i>✓</i>Gula masuk sel <span>→ jadi tenaga</span></div></div>
+<div class="g" id="mek3"><div class="mek" style="top:150px"><i>✓</i>Antioksida <span>kurangkan stres oksidatif</span></div></div>
+<div class="g" id="mek4"><div class="mek" style="top:232px"><i>✓</i>Radang dalam badan <span>berkurang</span></div></div>
 <div class="g" id="tag-fiza"><div class="tag"><div class="k">KENAPA JAGA DARI PUNCA?</div></div></div>
 
 <div class="g" id="kira">
