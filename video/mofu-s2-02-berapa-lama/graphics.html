@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 MOFU Siri 2 #2 — Berapa lama perlu amalkan? — grafik</title>
+<!--
+  ?g=<name>
+    hook     animated: "Berapa lama perlu amalkan MR-26?" (vo-hook.mp3)
+    kenapa   animated: metabolisme perlukan masa, kuncinya konsisten, 4 kapsul sehari (vo-kenapa.mp3)
+    penutup  animated: amalkan 45-60 hari, Pakej 4+2 = 45 hari, jaminan 60 hari (vo-penutup.mp3)
+    logo | tag-* | c-*   static transparent overlays (1080x1080); c-* are timeline chips
+  Timings in T{} follow the ElevenLabs word timestamps of each voiceover.
+-->
+<style>
+  @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
+  @font-face { font-family: "MR"; src: local("Inter Display ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MR"; src: local("Inter Display Bold"); font-weight: 700; }
+  @font-face { font-family: "MR"; src: local("Inter Display SemiBold"); font-weight: 600; }
+  :root { --red: #d0161f; --red-d: #9e1018; --ink: #1d1d1f; --navy: #1f2a56; --green: #18a058; --gold: #ffd400; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: transparent; }
+  body { font-family: "MR", "Inter", sans-serif; color: var(--ink); }
+  .g { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .red { color: var(--red); }
+  .kick { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .kick span { background: var(--red); color: #fff; font-size: 26px; font-weight: 900; letter-spacing: 5px; padding: 9px 20px; border-radius: 10px; }
+  .light { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f2f2f3 55%, #e3e3e6 100%); overflow: hidden; }
+
+  /* static overlays */
+  #logo .w { position: absolute; right: 34px; top: 26px; text-align: right; color: var(--navy); padding: 10px 14px 8px; background: rgba(255,255,255,.82); border-radius: 12px; }
+  #logo .w b { display: block; font-size: 50px; font-weight: 900; letter-spacing: -2px; line-height: .9; }
+  #logo .w span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; margin-top: 3px; }
+  .tag { position: absolute; left: 30px; top: 30px; display: flex; flex-direction: column; gap: 6px; }
+  .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 20px; font-weight: 800; letter-spacing: 2px; padding: 7px 14px 6px; border-radius: 8px; }
+  .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 34px; font-weight: 900; padding: 8px 16px 7px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+  .tag .r { align-self: flex-start; background: rgba(255,255,255,.92); color: #444; font-size: 20px; font-weight: 700; padding: 5px 12px; border-radius: 8px; }
+  .chip { position: absolute; right: 30px; top: 132px; display: flex; align-items: center; gap: 12px; background: var(--navy); color: #fff; border-radius: 16px; padding: 10px 20px 10px 12px;
+    box-shadow: 0 12px 26px rgba(0,0,0,.28); }
+  .chip svg { width: 48px; height: 48px; flex: none; }
+  .chip b { font-size: 40px; font-weight: 900; color: var(--gold); letter-spacing: -.5px; line-height: 1; }
+  .chip span { display: block; font-size: 17px; font-weight: 800; letter-spacing: 2px; color: #c9d0ec; margin-bottom: 2px; }
+
+  /* hook */
+  #hook .q { left: 0; width: 1080px; top: 96px; text-align: center; font-size: 100px; font-weight: 900; letter-spacing: -3.5px; line-height: .96; }
+  #hook .pack { left: 90px; top: 450px; width: 560px; filter: drop-shadow(0 26px 34px rgba(0,0,0,.16)); }
+  #hook .cal { left: 640px; top: 430px; width: 360px; height: 380px; }
+  #hook .tanya { left: 50%; top: 900px; background: var(--navy); color: #fff; font-size: 44px; font-weight: 900; padding: 12px 30px 10px; border-radius: 16px; white-space: nowrap;
+    box-shadow: 0 16px 30px rgba(20,30,80,.3); }
+
+  /* kenapa */
+  #kenapa .kick { top: 62px; }
+  #kenapa .h1 { left: 0; width: 1080px; top: 118px; text-align: center; font-size: 74px; font-weight: 900; letter-spacing: -2px; line-height: 1.02; }
+  #kenapa .h2 { left: 0; width: 1080px; top: 290px; text-align: center; font-size: 34px; font-weight: 700; color: #555; }
+  .steps { position: absolute; left: 70px; width: 940px; top: 370px; height: 110px; }
+  .steps .bar { position: absolute; left: 40px; right: 40px; top: 52px; height: 10px; border-radius: 5px; background: #d9d9de; }
+  .steps .fill { position: absolute; left: 40px; top: 52px; height: 10px; border-radius: 5px; background: var(--green); width: 0; }
+  .steps .dot { position: absolute; top: 30px; width: 54px; height: 54px; margin-left: -27px; border-radius: 50%; background: #fff; border: 8px solid var(--green); }
+  .steps .lbl { position: absolute; top: 92px; width: 200px; margin-left: -100px; text-align: center; font-size: 24px; font-weight: 800; color: #444; }
+  #kunci { left: 50%; top: 540px; width: 900px; margin-left: -450px; background: var(--red); color: #fff; border-radius: 26px; padding: 26px 30px; text-align: center;
+    box-shadow: 0 22px 44px rgba(160,10,18,.3); }
+  #kunci .k { font-size: 30px; font-weight: 800; letter-spacing: 4px; opacity: .85; }
+  #kunci .v { font-size: 96px; font-weight: 900; letter-spacing: -2px; line-height: 1; margin-top: 4px; }
+  #dos { left: 50%; top: 790px; margin-left: -430px; width: 860px; display: flex; gap: 20px; }
+  .dose { flex: 1; background: #fff; border-radius: 22px; padding: 18px 22px; display: flex; gap: 16px; align-items: center; box-shadow: 0 14px 30px rgba(40,10,15,.12); }
+  .dose .caps { display: flex; gap: 6px; }
+  .dose .caps i { width: 26px; height: 58px; border-radius: 13px; background: linear-gradient(180deg, var(--red) 50%, #f3d2d4 50%); display: block; }
+  .dose b { font-size: 32px; font-weight: 900; line-height: 1.05; }
+  .dose b span { display: block; font-size: 22px; font-weight: 700; color: #777; }
+  #setiap { left: 0; width: 1080px; top: 950px; text-align: center; font-size: 34px; font-weight: 900; color: var(--green); letter-spacing: 1px; }
+
+  /* penutup */
+  #penutup { background: linear-gradient(160deg, #c8141d 0%, #b01019 55%, #8d0c13 100%); overflow: hidden; }
+  #penutup .kick { top: 54px; }
+  #penutup .kick span { background: #fff; color: var(--red); }
+  #penutup .h1 { left: 0; width: 1080px; top: 110px; text-align: center; color: #fff; font-size: 60px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.05; }
+  #penutup .big { left: 0; width: 1080px; top: 250px; text-align: center; color: var(--gold); font-size: 150px; font-weight: 900; letter-spacing: -5px; line-height: 1; }
+  #penutup .big small { font-size: 64px; letter-spacing: -1px; color: #fff; }
+  .tl { position: absolute; left: 90px; width: 900px; top: 470px; height: 160px; }
+  .tl .bar { position: absolute; left: 0; right: 0; top: 60px; height: 16px; border-radius: 8px; background: rgba(255,255,255,.25); }
+  .tl .fill { position: absolute; left: 0; top: 60px; height: 16px; border-radius: 8px; background: var(--gold); width: 0; }
+  .tl .m { position: absolute; top: 40px; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; background: #fff; border: 8px solid var(--gold); }
+  .tl .l { position: absolute; top: 108px; width: 260px; margin-left: -130px; text-align: center; color: #fff; font-size: 26px; font-weight: 900; line-height: 1.1; }
+  .tl .l span { display: block; font-size: 20px; font-weight: 700; color: #ffd9db; }
+  #penutup .pack { left: 40px; top: 680px; width: 380px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.35)); }
+  .badge { position: absolute; left: 450px; width: 590px; background: #fff; border-radius: 22px; padding: 16px 22px; display: flex; gap: 16px; align-items: center; box-shadow: 0 18px 36px rgba(0,0,0,.3); }
+  .badge .i { width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; flex: none; }
+  .badge .t { font-size: 30px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  .badge .t span { display: block; color: var(--green); font-size: 25px; margin-top: 3px; }
+</style>
+</head>
+<body>
+
+<div class="g" id="logo"><div class="w"><b>MR-26</b><span>BOTANICAL PREPARATION</span></div></div>
+<div class="g" id="tag-razin"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Razin Deman</div></div></div>
+<div class="g" id="tag-anita"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Mas Anita</div></div></div>
+<div class="g" id="tag-user"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div></div></div>
+<div class="g" id="tag-wawi"><div class="tag"><div class="k">APA KATA DOKTOR</div><div class="n">Dr. Wawi</div><div class="r">Medical Doctor (MD)</div></div></div>
+<template id="clock"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="#ffd400" stroke-width="5"/><path d="M24 12 V24 L32 29" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></template>
+<div class="g" id="c-hari5"><div class="chip"><i data-clock></i><div><span>SELEPAS</span><b>5 HARI</b></div></div></div>
+<div class="g" id="c-minggu2"><div class="chip"><i data-clock></i><div><span>SELEPAS</span><b>2 MINGGU</b></div></div></div>
+<div class="g" id="c-bulan2"><div class="chip"><i data-clock></i><div><span>MASUK</span><b>BULAN KE-2</b></div></div></div>
+<div class="g" id="c-minggu1"><div class="chip"><i data-clock></i><div><span>SELEPAS</span><b>MINGGU 1</b></div></div></div>
+<div class="g" id="c-bulan15"><div class="chip"><i data-clock></i><div><span>MASUK</span><b>BULAN 1½</b></div></div></div>
+
+<div class="g light" id="hook">
+  <div class="abs q" id="hq">BERAPA LAMA PERLU<br><span class="red">AMALKAN MR-26?</span></div>
+  <img class="abs pack" id="hp" src="assets/pack-crop.png" alt="">
+  <svg class="abs cal" id="hc" viewBox="0 0 360 380" aria-hidden="true">
+    <rect x="20" y="40" width="320" height="320" rx="34" fill="#fff" stroke="#1f2a56" stroke-width="10"/>
+    <rect x="20" y="40" width="320" height="90" rx="34" fill="#d0161f"/>
+    <rect x="20" y="96" width="320" height="34" fill="#d0161f"/>
+    <rect x="92" y="14" width="22" height="60" rx="11" fill="#1f2a56"/><rect x="246" y="14" width="22" height="60" rx="11" fill="#1f2a56"/>
+    <text x="180" y="300" text-anchor="middle" font-family="MR" font-weight="900" font-size="170" fill="#1f2a56">?</text>
+  </svg>
+  <div class="abs tanya" id="ht">RAMAI TANYA SOALAN NI</div>
+</div>
+
+<div class="g light" id="kenapa">
+  <div class="kick" id="kk"><span>KENAPA PERLU MASA?</span></div>
+  <div class="abs h1" id="kh">METABOLISME TAK<br>BERUBAH <span class="red">DALAM SEHARI</span></div>
+  <div class="abs h2" id="k2">Sel perlukan masa untuk kembali respon dengan baik</div>
+  <div class="steps" id="ks">
+    <div class="bar"></div><div class="fill" id="kf"></div>
+    <div class="dot" style="left:40px"></div><div class="lbl" style="left:40px">Hari 1</div>
+    <div class="dot" style="left:320px"></div><div class="lbl" style="left:320px">Minggu 2</div>
+    <div class="dot" style="left:600px"></div><div class="lbl" style="left:600px">Bulan 1</div>
+    <div class="dot" style="left:900px"></div><div class="lbl" style="left:900px">Bulan 2</div>
+  </div>
+  <div class="abs" id="kunci"><div class="k">KUNCINYA</div><div class="v">KONSISTEN</div></div>
+  <div class="abs" id="dos">
+    <div class="dose" id="d1"><div class="caps"><i></i><i></i></div><b>2 kapsul<span>selepas sarapan</span></b></div>
+    <div class="dose" id="d2"><div class="caps"><i></i><i></i></div><b>2 kapsul<span>selepas makan malam</span></b></div>
+  </div>
+  <div class="abs" id="setiap">SETIAP HARI · JOM DENGAR PENGALAMAN PENGGUNA</div>
+</div>
+
+<div class="g" id="penutup">
+  <div class="kick" id="pk"><span>SARANAN KAMI</span></div>
+  <div class="abs h1" id="ph">AMALKAN SECARA KONSISTEN<br>SEKURANG-KURANGNYA</div>
+  <div class="abs big" id="pb">45–60 <small>HARI</small></div>
+  <div class="tl" id="pt">
+    <div class="bar"></div><div class="fill" id="pf"></div>
+    <div class="m" style="left:0"></div><div class="l" style="left:0">Hari 1</div>
+    <div class="m" style="left:675px" id="m45"></div><div class="l" style="left:675px" id="l45">Hari 45<span>Pakej 4+2 habis</span></div>
+    <div class="m" style="left:900px" id="m60"></div><div class="l" style="left:860px" id="l60">Hari 60<span>Tempoh jaminan</span></div>
+  </div>
+  <img class="abs pack" id="pp" src="assets/pack-crop.png" alt="">
+  <div class="badge" id="bd1" style="top:720px"><div class="i">✓</div><div class="t">Pakej 4 Percuma 2<span>6 BOTOL · CUKUP 45 HARI</span></div></div>
+  <div class="badge" id="bd2" style="top:860px"><div class="i">✓</div><div class="t">Jaminan Wang<span>DIKEMBALIKAN 60 HARI</span></div></div>
+</div>
+
+<script>
+  const G = new URLSearchParams(location.search).get('g') || 'hook';
+  document.getElementById(G).style.display = 'block';
+  document.querySelectorAll('[data-clock]').forEach(el => el.replaceWith(document.getElementById('clock').content.cloneNode(true)));
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const bo = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const p = (t, s, d, e = eo) => e(clamp((t - s) / d));
+  const set = (el, { x = 0, y = 0, s = 1, r = 0, o = 1, pre = '' } = {}) => { el.style.transform = `${pre} translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity = o; };
+  const rise = (el, t, st, d = 50) => { const k = p(t, st, .5); set(el, { y: (1 - k) * d, o: k }); };
+  const slide = (el, t, st, dx = 260) => { const k = p(t, st, .5, bo); set(el, { x: (1 - k) * dx, s: .92 + .08 * k, o: p(t, st, .2) }); };
+
+  // word start times (s) from the ElevenLabs timestamps of each voiceover
+  const T = {
+    hook:    { q: 0, tanya: 2.9, dur: 4.6 },
+    kenapa:  { h1: 0, sel: 2.6, kunci: 6.0, dos: 7.6, setiap: 9.6, dur: 13.0 },
+    penutup: { h1: 0, big: 2.2, p45: 5.0, p60: 9.0, dur: 12.5 },
+  };
+  const DUR = { hook: T.hook.dur, kenapa: T.kenapa.dur, penutup: T.penutup.dur };
+  function render(t) {
+    if (G === 'hook') {
+      const k = T.hook;
+      const kq = p(t, k.q, .5, bo); set($('#hq'), { s: .85 + .15 * kq, o: p(t, k.q, .2) });
+      const kp = p(t, .25, .6); set($('#hp'), { y: (1 - kp) * 200, s: .96 + .04 * kp + t * .01, o: kp });
+      const kc = p(t, .7, .5, bo); set($('#hc'), { s: .5 + .5 * kc, r: 8 * (1 - kc) + Math.sin(t * 3) * 2, o: p(t, .7, .15) });
+      const kt = p(t, k.tanya, .4, bo); set($('#ht'), { pre: 'translateX(-50%)', s: .6 + .4 * kt, o: p(t, k.tanya, .15) });
+    }
+    if (G === 'kenapa') {
+      const k = T.kenapa;
+      rise($('#kk'), t, 0, 20);
+      const kh = p(t, k.h1, .45, bo); set($('#kh'), { s: .85 + .15 * kh, o: p(t, k.h1, .2) });
+      rise($('#k2'), t, k.sel, 20); rise($('#ks'), t, k.sel, 30);
+      $('#kf').style.width = (860 * p(t, k.sel + .2, k.kunci - k.sel, x => x)) + 'px';
+      const ku = p(t, k.kunci, .45, bo); set($('#kunci'), { s: .6 + .4 * ku, o: p(t, k.kunci, .15) });
+      slide($('#d1'), t, k.dos, -260); slide($('#d2'), t, k.dos + .25, 260);
+      rise($('#setiap'), t, k.setiap, 20);
+    }
+    if (G === 'penutup') {
+      const k = T.penutup;
+      rise($('#pk'), t, 0, 20); rise($('#ph'), t, k.h1, 30);
+      const kb = p(t, k.big, .45, bo); set($('#pb'), { s: .6 + .4 * kb, o: p(t, k.big, .15) });
+      rise($('#pt'), t, k.big + .2, 30);
+      const f1 = p(t, k.big + .4, k.p45 - k.big, x => x) * 675, f2 = p(t, k.p60, .8) * 225;
+      $('#pf').style.width = (f1 + f2) + 'px';
+      [['#m45', '#l45', k.p45], ['#m60', '#l60', k.p60]].forEach(([m, l, st]) => { const kk = p(t, st, .4, bo); set($(m), { s: .4 + .6 * kk, o: p(t, st, .15) }); rise($(l), t, st, 20); });
+      const kp = p(t, k.p45, .6); set($('#pp'), { y: (1 - kp) * 200, o: kp });
+      slide($('#bd1'), t, k.p45 + .2); slide($('#bd2'), t, k.p60);
+    }
+  }
+  window.DURATION = DUR[G] || 0;
+  window.render = render;
+  render(0);
+</script>
+</body>
+</html>
