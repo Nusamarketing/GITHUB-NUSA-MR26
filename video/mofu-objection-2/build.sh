@@ -49,9 +49,9 @@ gfx() {
 echo "cutting segments"
 clip 01-hook      fiza6.mp4         92.10  96.95  360/0.12  hook:0.15:end
 gfx  02-selamat   gfx-sec2.mp4      fiza6.mp4  32.05  41.10
-clip 03-anita     anita-ugc.mp4     26.55  43.50  420  logo:0:end  tag-anita:0.2:4  disc:0:end
-clip 04-rashimah  rashimah-ugc.mp4 103.95 112.50  480/0.25  logo:0:end  tag-rashimah:0.2:4  disc:0:end
-clip 05-razin     razin-ugc.mp4      0.00   7.75  540/0.35  logo:0:end  tag-razin:0.2:4  disc:0:end
+clip 03-anita     anita-ugc.mp4     26.55  43.50  420  logo:0:end  tag-anita:0.2:4
+clip 04-rashimah  rashimah-ugc.mp4 103.95 112.50  480/0.25  logo:0:end  tag-rashimah:0.2:4
+clip 05-razin     razin-ugc.mp4      0.00   7.75  540/0.35  logo:0:end  tag-razin:0.2:4
 clip 06-wawi      wawifaq.mp4       33.40  51.00  540  logo:0:end  tag-wawi:0.2:5
 clip 07-fiza      fiza6.mp4         97.10 107.00  360  logo:0:end  tag-fiza:0.2:4
 gfx  08-bukti     gfx-bukti.mp4     fiza6.mp4 107.00 112.95
