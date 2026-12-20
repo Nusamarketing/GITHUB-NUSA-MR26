@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 MOFU Siri 2 #1 — Selamat ke digunakan? — grafik</title>
+<!--
+  ?g=<name>
+    hook     animated: "MR-26 ni selamat ke digunakan? Jom tengok buktinya" (vo-hook.mp3)
+    bahan    animated: persediaan botani, 4 bahan utama ada kajian klinikal (vo-bahan.mp3)
+    sgs      animated: diuji makmal SGS, 9 steroid + 4 logam berat tidak dikesan (vo-sgs.mp3)
+    penutup  animated: ringkasan + ubat doktor, jarakkan 1-2 jam (vo-penutup.mp3)
+    logo | tag-noraini | tag-rashimah | tag-fiza   static transparent overlays (1080x1080)
+  Timings follow the ElevenLabs word timestamps of each voiceover.
+-->
+<style>
+  @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
+  @font-face { font-family: "MR"; src: local("Inter Display ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MR"; src: local("Inter Display Bold"); font-weight: 700; }
+  @font-face { font-family: "MR"; src: local("Inter Display SemiBold"); font-weight: 600; }
+  :root { --red: #d0161f; --red-d: #9e1018; --ink: #1d1d1f; --navy: #1f2a56; --green: #18a058; --gold: #ffd400; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: transparent; }
+  body { font-family: "MR", "Inter", sans-serif; color: var(--ink); }
+  .g { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .red { color: var(--red); }
+  .dots { position: absolute; inset: 0; border-radius: inherit; opacity: .18; background-image: radial-gradient(rgba(255,255,255,.9) 1.5px, transparent 1.7px); background-size: 14px 14px; }
+  .kick { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .kick span { background: var(--red); color: #fff; font-size: 26px; font-weight: 900; letter-spacing: 5px; padding: 9px 20px; border-radius: 10px; }
+  .light { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f2f2f3 55%, #e3e3e6 100%); overflow: hidden; }
+
+  /* static overlays */
+  #logo .w { position: absolute; right: 34px; top: 26px; text-align: right; color: var(--navy); padding: 10px 14px 8px; background: rgba(255,255,255,.82); border-radius: 12px; }
+  #logo .w b { display: block; font-size: 50px; font-weight: 900; letter-spacing: -2px; line-height: .9; }
+  #logo .w span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; margin-top: 3px; }
+  .tag { position: absolute; left: 30px; top: 30px; display: flex; flex-direction: column; gap: 6px; }
+  .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 20px; font-weight: 800; letter-spacing: 2px; padding: 7px 14px 6px; border-radius: 8px; }
+  .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 34px; font-weight: 900; padding: 8px 16px 7px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+
+  /* hook */
+  #hook .q { left: 0; width: 1080px; top: 90px; text-align: center; font-size: 104px; font-weight: 900; letter-spacing: -3.5px; line-height: .95; }
+  #hook .pack { left: 250px; top: 410px; width: 580px; filter: drop-shadow(0 26px 34px rgba(0,0,0,.16)); }
+  #hook .shield { left: 760px; top: 380px; width: 190px; height: 220px; }
+  #hook .jom { left: 50%; top: 880px; background: var(--red); color: #fff; font-size: 58px; font-weight: 900; padding: 12px 36px 10px; border-radius: 18px;
+    box-shadow: 0 18px 36px rgba(160,10,18,.35); white-space: nowrap; }
+
+  /* bahan */
+  #bahan .kick { top: 70px; }
+  #bahan .h1 { left: 0; width: 1080px; top: 126px; text-align: center; font-size: 92px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  #bahan .h1 span { color: var(--green); }
+  .ings { position: absolute; left: 0; width: 1080px; top: 400px; display: flex; justify-content: center; gap: 26px; }
+  .ing { width: 230px; text-align: center; }
+  .ing img { width: 200px; height: 200px; border-radius: 50%; display: block; margin: 0 auto; box-shadow: 0 0 0 8px #fff, 0 18px 30px rgba(0,0,0,.18); }
+  .ing b { display: block; margin-top: 22px; font-size: 30px; font-weight: 900; line-height: 1.05; }
+  .ing b span { display: block; font-size: 22px; font-weight: 700; color: var(--red); margin-top: 4px; }
+  #klin { left: 50%; top: 830px; background: var(--green); color: #fff; font-size: 40px; font-weight: 900; padding: 16px 34px 14px; border-radius: 18px; white-space: nowrap;
+    box-shadow: 0 18px 36px rgba(10,110,50,.3); display: flex; gap: 16px; align-items: center; }
+  #klin i { width: 54px; height: 54px; border-radius: 50%; background: #fff; color: var(--green); font-style: normal; font-size: 32px; display: flex; align-items: center; justify-content: center; }
+
+  /* sgs */
+  #sgs { background: linear-gradient(160deg, #c8141d 0%, #b01019 55%, #8d0c13 100%); overflow: hidden; }
+  #sgs .kick { top: 46px; }
+  #sgs .kick span { background: #fff; color: var(--red); }
+  #sgs .h1 { left: 0; width: 1080px; top: 100px; text-align: center; color: #fff; font-size: 70px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.02; }
+  #sgs .h3 { left: 0; width: 1080px; top: 258px; text-align: center; color: #ffd9db; font-size: 28px; font-weight: 700; }
+  .page { position: absolute; top: 330px; width: 300px; border-radius: 8px; box-shadow: 0 24px 40px rgba(0,0,0,.35); background: #fff; }
+  .badge { position: absolute; left: 545px; width: 490px; background: #fff; border-radius: 22px; padding: 18px 22px; display: flex; gap: 16px; align-items: center; box-shadow: 0 18px 36px rgba(0,0,0,.3); }
+  .badge .i { width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 900; flex: none; }
+  .badge .t { font-size: 34px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  .badge .t span { display: block; color: var(--green); font-size: 29px; margin-top: 3px; }
+  #nd { left: 0; width: 1080px; top: 860px; text-align: center; }
+  #nd b { display: inline-block; background: var(--gold); color: var(--ink); font-size: 60px; font-weight: 900; padding: 12px 34px 10px; border-radius: 16px; border: 5px solid var(--ink); box-shadow: 0 16px 30px rgba(0,0,0,.3); }
+
+  /* penutup */
+  #penutup .kick { top: 60px; }
+  #penutup .h1 { left: 0; width: 1080px; top: 116px; text-align: center; font-size: 84px; font-weight: 900; letter-spacing: -2.5px; line-height: 1; }
+  #penutup .pack { left: 20px; top: 330px; width: 470px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.16)); }
+  .chk { position: absolute; left: 500px; width: 550px; background: #fff; border-radius: 22px; padding: 18px 22px; display: flex; gap: 16px; align-items: center; box-shadow: 0 16px 32px rgba(40,10,15,.14); }
+  .chk .i { width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; flex: none; }
+  .chk .t { font-size: 33px; font-weight: 900; line-height: 1.05; }
+  .chk .t span { display: block; font-size: 24px; font-weight: 700; color: #666; margin-top: 3px; }
+  .chk.alt .i { background: var(--navy); }
+</style>
+</head>
+<body>
+
+<div class="g" id="logo"><div class="w"><b>MR-26</b><span>BOTANICAL PREPARATION</span></div></div>
+<div class="g" id="tag-noraini"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Noraini</div></div></div>
+<div class="g" id="tag-rashimah"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Rashimah Bee</div></div></div>
+<div class="g" id="tag-fiza"><div class="tag"><div class="k">ADA UBAT DOKTOR, BOLEH AMBIL?</div></div></div>
+
+<div class="g light" id="hook">
+  <div class="abs q" id="hq">MR-26 NI <span class="red">SELAMAT</span><br>KE DIGUNAKAN?</div>
+  <img class="abs pack" id="hp" src="assets/pack-crop.png" alt="">
+  <svg class="abs shield" id="hs" viewBox="0 0 190 220" aria-hidden="true">
+    <path d="M95 8 L176 40 V108 C176 160 140 196 95 212 C50 196 14 160 14 108 V40 Z" fill="#18a058" stroke="#fff" stroke-width="8"/>
+    <text x="95" y="146" text-anchor="middle" font-family="MR" font-weight="900" font-size="120" fill="#fff">?</text>
+  </svg>
+  <div class="abs jom" id="hj">JOM TENGOK BUKTINYA</div>
+</div>
+
+<div class="g light" id="bahan">
+  <div class="kick" id="bk"><span>APA DALAM MR-26?</span></div>
+  <div class="abs h1" id="bh">PERSEDIAAN <span>BOTANI</span></div>
+  <div class="ings">
+    <div class="ing" id="i1"><img src="assets/ing-maxicuma.png" alt=""><b>Maxicuma™<span>Kunyit</span></b></div>
+    <div class="ing" id="i2"><img src="assets/ing-gingeren.png" alt=""><b>Gingeren™<span>Halia</span></b></div>
+    <div class="ing" id="i3"><img src="assets/ing-bittermelon.png" alt=""><b>Bitter Melon<span>Peria Katak</span></b></div>
+    <div class="ing" id="i4"><img src="assets/ing-vitc.png" alt=""><b>Vitamin C<span>Liposomal</span></b></div>
+  </div>
+  <div class="abs" id="klin"><i>✓</i>4 BAHAN UTAMA ADA KAJIAN KLINIKAL</div>
+</div>
+
+<div class="g" id="sgs">
+  <div class="dots" style="opacity:.07"></div>
+  <div class="kick" id="sk"><span>BUKTI MAKMAL</span></div>
+  <div class="abs h1" id="sh">DIUJI MAKMAL<br>PIHAK KETIGA</div>
+  <div class="abs h3" id="s3">SGS (Malaysia) Sdn Bhd · Laporan ujian 1 Julai 2026</div>
+  <img class="page" id="pg1" src="assets/sgs-steroid.png" style="left:60px" alt="">
+  <img class="page" id="pg2" src="assets/sgs-logam-berat.png" style="left:215px" alt="">
+  <div class="badge" id="bd1" style="top:390px"><div class="i">✓</div><div class="t">9 Jenis Steroid<span>TIDAK DIKESAN</span></div></div>
+  <div class="badge" id="bd2" style="top:540px"><div class="i">✓</div><div class="t">4 Logam Berat<span>TIDAK DIKESAN</span></div></div>
+  <div class="abs" id="nd"><b>TIDAK DIKESAN</b></div>
+</div>
+
+<div class="g light" id="penutup">
+  <div class="kick" id="pk"><span>RINGKASNYA</span></div>
+  <div class="abs h1" id="ph">MR-26 <span class="red">SELAMAT</span> DIGUNAKAN</div>
+  <img class="abs pack" id="pp" src="assets/pack-crop.png" alt="">
+  <div class="chk" id="c1" style="top:330px"><div class="i">✓</div><div class="t">Persediaan botani<span>4 bahan utama</span></div></div>
+  <div class="chk" id="c2" style="top:470px"><div class="i">✓</div><div class="t">Diuji makmal SGS<span>Steroid &amp; logam berat tidak dikesan</span></div></div>
+  <div class="chk alt" id="c3" style="top:610px"><div class="i">✓</div><div class="t">Ada ubat doktor?<span>Teruskan seperti biasa</span></div></div>
+  <div class="chk alt" id="c4" style="top:750px"><div class="i">✓</div><div class="t">Jarakkan 1–2 jam<span>daripada ubat doktor</span></div></div>
+</div>
+
+<script>
+  const G = new URLSearchParams(location.search).get('g') || 'hook';
+  document.getElementById(G).style.display = 'block';
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const bo = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const p = (t, s, d, e = eo) => e(clamp((t - s) / d));
+  const set = (el, { x = 0, y = 0, s = 1, r = 0, o = 1, pre = '' } = {}) => { el.style.transform = `${pre} translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity = o; };
+  const rise = (el, t, st, d = 50) => { const k = p(t, st, .5); set(el, { y: (1 - k) * d, o: k }); };
+  const slide = (el, t, st, dx = 260) => { const k = p(t, st, .5, bo); set(el, { x: (1 - k) * dx, s: .92 + .08 * k, o: p(t, st, .2) }); };
+
+  const DUR = { hook: 5.2, bahan: 7.9, sgs: 12.3, penutup: 10.0 };
+  function render(t) {
+    if (G === 'hook') {
+      // 0.00 "MR 26 ni"  1.60 "selamat ke digunakan?"  3.52 "Jom tengok buktinya"
+      const kq = p(t, 0, .5, bo); set($('#hq'), { s: .85 + .15 * kq, o: p(t, 0, .2) });
+      const kp = p(t, .25, .6); set($('#hp'), { y: (1 - kp) * 200, s: .96 + .04 * kp + t * .01, o: kp });
+      const ks = p(t, 1.6, .45, bo); set($('#hs'), { s: .4 + .6 * ks, r: 10 * (1 - ks), o: p(t, 1.6, .15) });
+      const kj = p(t, 3.45, .4, bo); set($('#hj'), { pre: 'translateX(-50%)', s: .6 + .4 * kj, o: p(t, 3.45, .15) });
+    }
+    if (G === 'bahan') {
+      // 1.52 "ialah persediaan botani"  3.52 "daripada empat bahan utama"  5.44 "yang ada kajian klinikal"
+      rise($('#bk'), t, 0, 20);
+      const kh = p(t, 1.4, .45, bo); set($('#bh'), { s: .8 + .2 * kh, o: p(t, 1.4, .2) });
+      [['#i1', 3.5], ['#i2', 3.8], ['#i3', 4.1], ['#i4', 4.4]].forEach(([id, st]) => {
+        const k = p(t, st, .5, bo); set($(id), { y: (1 - k) * 140, s: .7 + .3 * k, o: p(t, st, .2) }); });
+      const kk = p(t, 5.45, .45, bo); set($('#klin'), { pre: 'translateX(-50%)', s: .6 + .4 * kk, o: p(t, 5.45, .15) });
+    }
+    if (G === 'sgs') {
+      // 0.00 "Ia juga telah diuji di makmal pihak ketiga"  3.36 "SGS Malaysia"  6.48 "sembilan jenis steroid"  8.64 "empat logam berat"  10.56 "tidak dikesan"
+      rise($('#sk'), t, 0, 20); rise($('#sh'), t, .1, 40); rise($('#s3'), t, 3.3, 20);
+      const k1 = p(t, .3, .6, bo), k2 = p(t, .5, .6, bo);
+      set($('#pg1'), { y: (1 - k1) * 300, r: -6, o: p(t, .3, .25) });
+      set($('#pg2'), { y: (1 - k2) * 300, r: 5, o: p(t, .5, .25) });
+      slide($('#bd1'), t, 6.4); slide($('#bd2'), t, 8.6);
+      const kn = p(t, 10.5, .4, bo); set($('#nd'), { s: 1.6 - .6 * kn, r: -3, o: p(t, 10.5, .12) });
+    }
+    if (G === 'penutup') {
+      // 0.00 "Persediaan botani"  1.60 "diuji makmal"  3.12 "Kalau ada ubat doktor, teruskan seperti biasa"  6.56 "cuma jarakkan 1-2 jam"
+      rise($('#pk'), t, 0, 20);
+      const kh = p(t, 0, .45, bo); set($('#ph'), { s: .85 + .15 * kh, o: p(t, 0, .2) });
+      const kp = p(t, .1, .6); set($('#pp'), { y: (1 - kp) * 200, s: .96 + .04 * kp + t * .006, o: kp });
+      slide($('#c1'), t, .1); slide($('#c2'), t, 1.55); slide($('#c3'), t, 3.1); slide($('#c4'), t, 6.5);
+    }
+  }
+  window.DURATION = DUR[G] || 0;
+  window.render = render;
+  render(0);
+</script>
+</body>
+</html>
