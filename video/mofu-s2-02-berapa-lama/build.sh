@@ -6,7 +6,7 @@
 # Usage: SRC=/path/to/footage OUTRO=/path/to/outro.mp4 ./build.sh [out.mp4]
 #   SRC must hold: razin-iv.mp4 anita-iv.mp4 ad13.mp4 wawi3.mp4
 #                  vo-hook.mp3 vo-kenapa.mp3 vo-penutup.mp3 (ElevenLabs, voice "Aisyah", eleven_v4)
-#   (Drive: razin deman iv, mas anita iv, MR_CP_A5_S1_RELIEF_SPF_PRA_TEST_MULTI_05, "3.mp4" Dr Wawi)
+#   (Drive: razin deman iv, mas anita iv, MR_CP_A5_S1_RELIEF_SPF_PRA_TEST_MULTI_05, "3.mp4" Dr Wawi 161.55-174.55)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 : "${SRC:?set SRC to the footage folder}"; : "${OUTRO:?set OUTRO to the outro mp4}"
@@ -57,13 +57,13 @@ H=$(vlen vo-hook.mp3); K=$(vlen vo-kenapa.mp3); P=$(vlen vo-penutup.mp3)
 echo "cutting segments"
 gfx  01-hook      gfx-hook.mp4       vo-hook.mp3     0.00 "$H" "$(tot "$H")"
 gfx  02-kenapa    gfx-kenapa.mp4     vo-kenapa.mp3   0.00 "$K" "$(tot "$K")"
-clip 03-razin     razin-iv.mp4      317.62 339.25  400       logo:0:end  tag-razin:0.2:4  c-hari5:2.4:12.9  c-minggu2:13.4:end
-clip 04-razin2    razin-iv.mp4      344.95 351.82  400       logo:0:end  c-bulan2:2.9:end
+clip 03-razin     razin-iv.mp4      317.62 339.25  360       logo:0:end  tag-razin:0.2:4  c-hari5:2.4:12.9  c-minggu2:13.4:end
+clip 04-razin2    razin-iv.mp4      344.95 351.82  360       logo:0:end  c-bulan2:2.9:end
 clip 05-anita     anita-iv.mp4      113.28 117.82  380       logo:0:end  tag-anita:0.2:end  c-minggu2:1.8:end
 clip 06-anita2    anita-iv.mp4      129.30 133.28  380       logo:0:end
-clip 07-user      ad13.mp4           25.25  31.35  420       logo:0:end  tag-user:0.2:end  c-minggu1:0.1:3.3  c-bulan15:3.4:end
+clip 07-user      ad13.mp4           25.25  31.35  420/0.25      logo:0:end  tag-user:0.2:end  c-minggu1:0.1:3.3  c-bulan15:3.4:end
 clip 08-user2     ad13.mp4           39.35  45.00  420       logo:0:end
-clip 09-wawi      wawi3.mp4          14.25  26.30  240       logo:0:end  tag-wawi:0.2:4
+clip 09-wawi      wawi3.mp4         161.55 174.55  270       logo:0:end  tag-wawi:0.2:4
 gfx  10-penutup   gfx-penutup.mp4    vo-penutup.mp3  0.00 "$P" "$(tot "$P")"
 
 ffmpeg -v error -y -i "$OUTRO" -vf "scale=1080:1080,setsar=1,fps=30" -af "aresample=48000" "${VENC[@]}" "${AENC[@]}" "$B/11-outro.mp4"
