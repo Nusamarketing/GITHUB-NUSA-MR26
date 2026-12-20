@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 MOFU Objection #2 — grafik</title>
+<!--
+  One page, many graphics. Pick with ?g=<name>:
+    sec2   animated full-frame: "MR-26 lebih selamat & berkesan" (9.05 s)
+    bukti  animated full-frame: SGS lab proof (5.95 s)
+    hook | logo | disc | tag-anita | tag-rashimah | tag-razin | tag-wawi | tag-fiza
+           static transparent overlays (1080x1080)
+  window.render(t) draws time t (seconds) for animated graphics.
+-->
+<style>
+  @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
+  @font-face { font-family: "MR"; src: local("Inter Display ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MR"; src: local("Inter Display Bold"); font-weight: 700; }
+  @font-face { font-family: "MR"; src: local("Inter Display SemiBold"); font-weight: 600; }
+  @font-face { font-family: "MR"; src: local("Inter Display Medium"); font-weight: 500; }
+  :root { --red: #d0161f; --red-d: #9e1018; --ink: #1d1d1f; --navy: #1f2a56; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: transparent; }
+  body { font-family: "MR", "Inter", sans-serif; color: var(--ink); }
+  .g { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .red { color: var(--red); }
+
+  /* ---------- caption style (matches the red/white captions in the Fiza footage) */
+  .cap { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 900; font-size: 58px;
+    line-height: 1.05; letter-spacing: -.5px; text-transform: uppercase; color: var(--red);
+    -webkit-text-stroke: 9px #fff; paint-order: stroke fill; text-shadow: 0 6px 14px rgba(0,0,0,.25); }
+
+  /* ---------- static overlays */
+  #hook .box { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 900; }
+  #hook .l1 { top: 36px; background: #fff; color: var(--ink); font-size: 58px; line-height: 1.04; text-align: center; padding: 14px 30px 12px; border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  #hook .l2 { top: 196px; background: var(--red); color: #fff; font-size: 74px; padding: 12px 34px 10px; border-radius: 16px;
+    box-shadow: 0 14px 34px rgba(160,10,18,.45); }
+
+  #logo .w { position: absolute; right: 34px; top: 26px; text-align: right; color: var(--navy); }
+  #logo .w b { display: block; font-size: 50px; font-weight: 900; letter-spacing: -2px; line-height: .9; }
+  #logo .w span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; margin-top: 3px; }
+  #logo .w { padding: 10px 14px 8px; background: rgba(255,255,255,.82); border-radius: 12px; }
+
+  #disc .s { position: absolute; left: 0; bottom: 0; width: 1080px; padding: 9px 20px 10px; background: rgba(0,0,0,.55);
+    color: #fff; font-size: 20px; font-weight: 600; text-align: center; letter-spacing: .2px; }
+
+  .tag { position: absolute; left: 30px; top: 30px; display: flex; flex-direction: column; gap: 6px; }
+  .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 20px; font-weight: 800; letter-spacing: 2px;
+    padding: 7px 14px 6px; border-radius: 8px; }
+  .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 34px; font-weight: 900; padding: 8px 16px 7px;
+    border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+  .tag .r { align-self: flex-start; background: rgba(255,255,255,.92); color: #444; font-size: 20px; font-weight: 700; padding: 5px 12px; border-radius: 8px; }
+
+  /* ---------- sec2: lebih selamat & berkesan */
+  #sec2 { background: radial-gradient(ellipse at 30% 35%, #fff 0%, #f1f1f2 55%, #e4e4e6 100%); overflow: hidden; }
+  .band { position: absolute; background: linear-gradient(100deg, var(--red), #e02a2f 60%, var(--red-d)); border-radius: 30px; }
+  .dots { position: absolute; inset: 0; border-radius: inherit; opacity: .18;
+    background-image: radial-gradient(rgba(255,255,255,.9) 1.5px, transparent 1.7px); background-size: 14px 14px; }
+  #sec2 .k { left: 60px; top: 58px; font-size: 26px; font-weight: 800; letter-spacing: 6px; color: var(--red); }
+  #sec2 .h1 { left: 56px; top: 96px; font-size: 92px; font-weight: 900; letter-spacing: -3px; line-height: .98; }
+  #sec2 .h2 { left: 60px; top: 300px; font-size: 36px; font-weight: 700; color: #333; }
+  #sec2 .h2 b { color: var(--red); font-weight: 800; }
+  #sec2 .pack { left: 0px; top: 370px; width: 560px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.14)); }
+  .chip { position: absolute; left: 560px; width: 480px; background: #fff; border-radius: 22px; padding: 18px 22px;
+    display: flex; gap: 16px; align-items: center; box-shadow: 0 14px 30px rgba(120,10,15,.14); border: 3px solid rgba(208,22,31,.0); }
+  .chip .i { width: 54px; height: 54px; border-radius: 50%; background: var(--red); color: #fff; flex: none;
+    display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900; }
+  .chip .t { font-size: 30px; font-weight: 900; line-height: 1.08; color: #5a0e12; }
+  .chip .t span { display: block; font-size: 22px; font-weight: 700; color: #444; margin-top: 3px; }
+
+  /* ---------- bukti: SGS */
+  #bukti { background: linear-gradient(160deg, #c8141d 0%, #b01019 55%, #8d0c13 100%); overflow: hidden; }
+  #bukti .k { left: 0; width: 1080px; top: 46px; text-align: center; }
+  #bukti .k span { background: #fff; color: var(--red); font-size: 24px; font-weight: 900; letter-spacing: 5px; padding: 8px 18px; border-radius: 10px; }
+  #bukti .h1 { left: 0; width: 1080px; top: 100px; text-align: center; color: #fff; font-size: 66px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.02; }
+  #bukti .h3 { left: 0; width: 1080px; top: 246px; text-align: center; color: #ffd9db; font-size: 26px; font-weight: 700; }
+  .page { position: absolute; top: 300px; width: 300px; border-radius: 8px; box-shadow: 0 24px 40px rgba(0,0,0,.35); background: #fff; }
+  .badge { position: absolute; width: 470px; background: #fff; border-radius: 20px; padding: 16px 20px; display: flex; gap: 14px; align-items: center;
+    box-shadow: 0 18px 36px rgba(0,0,0,.3); }
+  .badge .i { width: 58px; height: 58px; border-radius: 50%; background: #18a058; color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 900; flex: none; }
+  .badge .t { font-size: 30px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  .badge .t span { display: block; color: #18a058; font-size: 26px; margin-top: 2px; }
+  #bukti .src { left: 0; width: 1080px; bottom: 150px; text-align: center; color: #ffd9db; font-size: 19px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- static overlays -->
+<div class="g" id="hook">
+  <div class="box l1">DAH CUBA MACAM-MACAM<br>SUPPLEMENT?</div>
+  <div class="box l2">APA BEZA MR-26?</div>
+</div>
+<div class="g" id="logo"><div class="w"><b>MR-26</b><span>BOTANICAL PREPARATION</span></div></div>
+<div class="g" id="disc"><div class="s">Pengalaman individu. Hasil berbeza mengikut individu. MR-26 bukan pengganti rawatan doktor.</div></div>
+<div class="g" id="tag-anita"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Mas Anita</div></div></div>
+<div class="g" id="tag-rashimah"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Rashimah Bee</div></div></div>
+<div class="g" id="tag-razin"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Razin Deman</div></div></div>
+<div class="g" id="tag-wawi"><div class="tag"><div class="k">APA KATA DOKTOR</div><div class="n">Dr. Wawi</div><div class="r">Medical Doctor (MD)</div></div></div>
+<div class="g" id="tag-fiza"><div class="tag"><div class="k">APA BEZA MR-26?</div></div></div>
+
+<!-- sec2 -->
+<div class="g" id="sec2">
+  <div class="band abs" id="s2band" style="right:-260px; bottom:-170px; width:1000px; height:360px; transform: rotate(-7deg);"><div class="dots"></div></div>
+  <div class="abs k">TEKNOLOGI METABOLIC RESET™</div>
+  <div class="abs h1">MR-26 LEBIH<br><span class="red">SELAMAT &amp; BERKESAN</span></div>
+  <div class="abs h2">dengan kesan <b>Metabolic Reset™</b></div>
+  <img class="abs pack" src="assets/pack-crop.png" alt="">
+  <div class="chip" style="top:410px"><div class="i">✓</div><div class="t">Bahan Utama Berpaten<span>Maxicuma™ · Gingeren™</span></div></div>
+  <div class="chip" style="top:538px"><div class="i">✓</div><div class="t">Teknologi Liposomal<span>Untuk penyerapan lebih baik</span></div></div>
+  <div class="chip" style="top:666px"><div class="i">✓</div><div class="t">Diuji Makmal Pihak Ketiga<span>SGS (Malaysia) Sdn Bhd</span></div></div>
+  <div class="cap" id="s2cap" style="top: 880px"></div>
+</div>
+
+<!-- bukti -->
+<div class="g" id="bukti">
+  <div class="dots" style="opacity:.07"></div>
+  <div class="abs k"><span>BUKTI RINGKAS</span></div>
+  <div class="abs h1">DIUJI MAKMAL<br>PIHAK KETIGA</div>
+  <div class="abs h3">SGS (Malaysia) Sdn Bhd · Laporan ujian 1 Julai 2026</div>
+  <img class="page" id="pg1" src="assets/sgs-logam-berat.png" style="left:70px" alt="">
+  <img class="page" id="pg2" src="assets/sgs-steroid.png" style="left:230px" alt="">
+  <div class="badge" id="bd1" style="left:560px; top:350px"><div class="i">✓</div><div class="t">4 Logam Berat<span>TIDAK DIKESAN</span></div></div>
+  <div class="badge" id="bd2" style="left:560px; top:480px"><div class="i">✓</div><div class="t">9 Jenis Steroid<span>TIDAK DIKESAN</span></div></div>
+  <div class="abs src">Arsenik, merkuri, kadmium, plumbum · dexamethasone, prednisolone &amp; 7 lagi</div>
+  <div class="cap" id="bkcap" style="top: 950px; color:#fff; -webkit-text-stroke: 9px #000;"></div>
+</div>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const G = q.get('g') || 'sec2';
+  document.getElementById(G).style.display = 'block';
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const bo = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const p = (t, s, d, e = eo) => e(clamp((t - s) / d));
+  const set = (el, { x = 0, y = 0, s = 1, r = 0, o = 1 } = {}) => {
+    el.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity = o; };
+  const rise = (el, t, st, d = 50) => { const k = p(t, st, .6); set(el, { y: (1 - k) * d, o: k }); };
+  // caption chunks: [start, end, html]
+  function caption(el, t, chunks) {
+    const c = chunks.find(([a, b]) => t >= a && t < b);
+    el.innerHTML = c ? c[2] : '';
+    if (c) { const k = p(t, c[0], .12); el.style.transform = `scale(${.9 + .1 * k})`; }
+  }
+
+  const DUR = { sec2: 9.05, bukti: 5.95 };
+  function render(t) {
+    if (G === 'sec2') {
+      const s = $('#sec2');
+      const kb = p(t, 0, .8); $('#s2band').style.transform = `translateX(${(1 - kb) * 900}px) rotate(-7deg)`;
+      rise($('#sec2 .k'), t, .1, 30);
+      rise($('#sec2 .h1'), t, .3, 60);
+      rise($('#sec2 .h2'), t, .8, 30);
+      const kp = p(t, .2, .9); set($('#sec2 .pack'), { x: (1 - kp) * -380, s: .95 + .05 * kp + t * .004, o: kp });
+      document.querySelectorAll('#sec2 .chip').forEach((c, i) => {
+        const st = [2.0, 3.6, 5.4][i]; const k = p(t, st, .6, bo);
+        set(c, { x: (1 - k) * 220, o: p(t, st, .3) });
+        c.style.borderColor = `rgba(208,22,31,${p(t, st + .2, .3) * (1 - p(t, st + 1.4, .5)) * .9})`;
+      });
+      caption($('#s2cap'), t, [
+        [0.11, 1.83, 'SEBAB ITULAH SAYA'], [1.83, 3.95, 'SARANKAN AMBIL'], [3.95, 4.71, 'MR-26 NI'],
+        [4.71, 6.93, 'YANG TELAH PUN DIFORMULASI'], [6.93, 9.1, 'DENGAN TEKNOLOGI<br>METABOLIC RESET']]);
+    }
+    if (G === 'bukti') {
+      rise($('#bukti .k'), t, 0, 20);
+      rise($('#bukti .h1'), t, .1, 40);
+      rise($('#bukti .h3'), t, .4, 20);
+      const k1 = p(t, .3, .7, bo), k2 = p(t, .55, .7, bo);
+      set($('#pg1'), { y: (1 - k1) * 300, r: -6, o: p(t, .3, .3) });
+      set($('#pg2'), { y: (1 - k2) * 300, r: 5, o: p(t, .55, .3) });
+      [['#bd1', 1.3], ['#bd2', 2.0]].forEach(([id, st]) => { const k = p(t, st, .6, bo); set($(id), { x: (1 - k) * 200, s: .9 + .1 * k, o: p(t, st, .3) }); });
+      rise($('#bukti .src'), t, 2.6, 20);
+      caption($('#bkcap'), t, [
+        [0.14, 2.84, 'MR-26 NI RESET<br>SISTEM METABOLIK'], [2.84, 3.72, 'TUAN PUAN DULU'],
+        [3.72, 6.0, 'SEBELUM BENDA LAIN<br>BOLEH BERFUNGSI']]);
+    }
+  }
+  window.DURATION = DUR[G] || 0;
+  window.render = render;
+  render(0);
+</script>
+</body>
+</html>
