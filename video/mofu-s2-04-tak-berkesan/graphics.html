@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 MOFU Siri 2 #4 — Kalau tak berkesan macam mana? — grafik</title>
+<!--
+  ?g=<name>
+    hook       animated: "Kalau tak berkesan macam mana?" (vo-hook.mp3)
+    skeptikal  animated: 2 komen pengguna yang mula-mula skeptikal -> "Kenapa ia membantu?" (vo-skeptikal.mp3)
+    jaminan    animated: jaminan wang dikembalikan 60 hari, Pakej 4 Percuma 2, tertakluk terma (vo-jaminan.mp3)
+    logo | tag-* | p-*   static transparent overlays (1080x1080)
+  Guarantee wording follows the FAQ on mr-26.com: "Ada, cuma tertakluk kepada pembelian pakej 4 PERCUMA 2.
+  Sebarang permintaan untuk pemulangan wang hanya diterima dalam tempoh 60 hari (selepas tarikh pembelian)."
+  Timings in T{} follow the ElevenLabs word timestamps of each voiceover.
+-->
+<style>
+  @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
+  @font-face { font-family: "MR"; src: local("Inter Display ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MR"; src: local("Inter Display Bold"); font-weight: 700; }
+  @font-face { font-family: "MR"; src: local("Inter Display SemiBold"); font-weight: 600; }
+  :root { --red: #d0161f; --ink: #1d1d1f; --navy: #1f2a56; --green: #18a058; --gold: #ffd400; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: transparent; }
+  body { font-family: "MR", "Inter", sans-serif; color: var(--ink); }
+  .g { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .red { color: var(--red); }
+  .kick { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .kick span { background: var(--red); color: #fff; font-size: 26px; font-weight: 900; letter-spacing: 5px; padding: 9px 20px; border-radius: 10px; }
+  .light { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f2f2f3 55%, #e3e3e6 100%); overflow: hidden; }
+
+  /* static overlays */
+  #logo .w { position: absolute; right: 34px; top: 26px; text-align: right; color: var(--navy); padding: 10px 14px 8px; background: rgba(255,255,255,.82); border-radius: 12px; }
+  #logo .w b { display: block; font-size: 50px; font-weight: 900; letter-spacing: -2px; line-height: .9; }
+  #logo .w span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; margin-top: 3px; }
+  .tag { position: absolute; left: 30px; top: 30px; display: flex; flex-direction: column; gap: 6px; }
+  .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 20px; font-weight: 800; letter-spacing: 2px; padding: 7px 14px 6px; border-radius: 8px; }
+  .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 34px; font-weight: 900; padding: 8px 16px 7px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+  .tag .r { align-self: flex-start; background: rgba(255,255,255,.92); color: #444; font-size: 20px; font-weight: 700; padding: 5px 12px; border-radius: 8px; }
+  .pill { position: absolute; right: 30px; display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 40px; padding: 10px 22px 10px 10px;
+    box-shadow: 0 12px 26px rgba(0,0,0,.22); font-size: 30px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+  .pill i { width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 26px; flex: none; }
+  .pill span { color: var(--red); }
+
+  /* hook */
+  #hook .q { left: 0; width: 1080px; top: 90px; text-align: center; font-size: 110px; font-weight: 900; letter-spacing: -4px; line-height: .95; }
+  #hook .pack { left: 300px; top: 470px; width: 480px; filter: drop-shadow(0 26px 34px rgba(0,0,0,.2)); }
+  .qm { position: absolute; font-size: 150px; font-weight: 900; color: var(--red); opacity: .9; }
+  #hook .ragu { left: 50%; top: 925px; background: var(--navy); color: #fff; font-size: 42px; font-weight: 900; padding: 12px 30px 10px; border-radius: 16px; white-space: nowrap;
+    box-shadow: 0 16px 30px rgba(20,30,80,.3); }
+
+  /* skeptikal */
+  #skeptikal .kick { top: 60px; }
+  #skeptikal .h1 { left: 0; width: 1080px; top: 112px; text-align: center; font-size: 74px; font-weight: 900; letter-spacing: -2.5px; line-height: 1; }
+  .card { position: absolute; left: 90px; width: 900px; border-radius: 22px; overflow: hidden; box-shadow: 0 18px 38px rgba(0,0,0,.2); background: #fff; }
+  .card img { display: block; width: 100%; }
+  .chip { position: absolute; right: 70px; background: var(--green); color: #fff; font-size: 30px; font-weight: 900; padding: 10px 20px 8px; border-radius: 14px; box-shadow: 0 12px 26px rgba(0,60,30,.3); white-space: nowrap; }
+  #skeptikal .next { left: 50%; top: 982px; background: var(--navy); color: #fff; font-size: 40px; font-weight: 900; padding: 12px 30px 10px; border-radius: 16px; white-space: nowrap; box-shadow: 0 16px 30px rgba(20,30,80,.3); }
+
+  /* jaminan */
+  #jaminan { background: linear-gradient(160deg, #c8141d 0%, #b01019 55%, #8d0c13 100%); overflow: hidden; }
+  #jaminan .kick { top: 52px; }
+  #jaminan .kick span { background: #fff; color: var(--red); }
+  #jaminan .h1 { left: 0; width: 1080px; top: 106px; text-align: center; color: #fff; font-size: 58px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.05; }
+  .shield { position: absolute; left: 560px; top: 230px; width: 420px; height: 470px; }
+  .shield svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .shield .t { position: absolute; left: 0; width: 420px; text-align: center; }
+  .shield .n { top: 92px; font-size: 170px; font-weight: 900; color: var(--red); letter-spacing: -6px; line-height: 1; }
+  .shield .d { top: 262px; font-size: 52px; font-weight: 900; color: var(--ink); letter-spacing: 2px; }
+  .shield .s { top: 328px; font-size: 25px; font-weight: 800; color: var(--green); letter-spacing: 1px; line-height: 1.15; }
+  #jaminan .pack { left: 40px; top: 300px; width: 520px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.4)); }
+  .badge { position: absolute; width: 470px; background: #fff; border-radius: 20px; padding: 14px 18px; display: flex; gap: 14px; align-items: center; box-shadow: 0 18px 36px rgba(0,0,0,.3); }
+  .badge .i { width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; flex: none; }
+  .badge .t { font-size: 28px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  .badge .t span { display: block; color: var(--green); font-size: 21px; margin-top: 3px; }
+  #jaminan .fine { left: 0; width: 1080px; top: 1000px; text-align: center; color: #ffd9db; font-size: 22px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="g" id="logo"><div class="w"><b>MR-26</b><span>BOTANICAL PREPARATION</span></div></div>
+<div class="g" id="tag-razin"><div class="tag"><div class="k">DULU RAGU-RAGU</div><div class="n">Razin Deman</div></div></div>
+<div class="g" id="tag-anita"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Mas Anita</div></div></div>
+<div class="g" id="tag-noraini"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Noraini</div></div></div>
+<div class="g" id="tag-wawi"><div class="tag"><div class="k">APA KATA DOKTOR</div><div class="n">Dr. Wawi</div><div class="r">Medical Doctor (MD)</div></div></div>
+<div class="g" id="p-sijil"><div class="pill" style="top:150px"><i>✓</i>Periksa <span>sijil &amp; kandungan</span></div></div>
+<div class="g" id="p-turun"><div class="pill" style="top:232px"><i>✓</i>Bacaan 10 → 9 <span>terus menurun</span></div></div>
+<div class="g" id="p-cuba"><div class="pill" style="top:150px"><i>✓</i>Kurang bangun <span>malam</span></div></div>
+<div class="g" id="p-letih"><div class="pill" style="top:232px"><i>✓</i>Buat kerja <span>tak letih sangat</span></div></div>
+<div class="g" id="p-magic"><div class="pill" style="top:150px"><i>✓</i>Bukan magic, <span>tapi ada kesan</span></div></div>
+<div class="g" id="p-insulin"><div class="pill" style="top:150px"><i>✓</i>Bantu kurangkan <span>rintangan insulin</span></div></div>
+<div class="g" id="p-stabil"><div class="pill" style="top:232px"><i>✓</i>Gula <span>lebih stabil</span></div></div>
+
+<div class="g light" id="hook">
+  <div class="abs q" id="hq">KALAU <span class="red">TAK BERKESAN</span><br>MACAM MANA?</div>
+  <div class="qm" id="q1" style="left:150px;top:520px">?</div>
+  <div class="qm" id="q2" style="left:820px;top:470px">?</div>
+  <div class="qm" id="q3" style="left:880px;top:700px;font-size:100px">?</div>
+  <img class="abs pack" id="hp" src="assets/pack-crop.png" alt="">
+  <div class="abs ragu" id="hr">MASIH RAGU-RAGU NAK CUBA?</div>
+</div>
+
+<div class="g light" id="skeptikal">
+  <div class="kick" id="sk"><span>MULA-MULA SKEPTIKAL</span></div>
+  <div class="abs h1" id="sh">TAPI BILA <span class="red">DAH CUBA…</span></div>
+  <div class="card" id="c1" style="top:235px;left:110px;width:860px"><img src="assets/s-fb-10.png" alt=""></div>
+  <div class="chip" id="k1" style="top:206px;right:80px">HbA1c turun ke 6.5</div>
+  <div class="card" id="c2" style="top:600px;left:180px;width:720px"><img src="assets/s-wa-44.png" alt=""></div>
+  <div class="abs next" id="sn">KENAPA IA BOLEH MEMBANTU?</div>
+</div>
+
+<div class="g" id="jaminan">
+  <div class="kick" id="jk"><span>MASIH RAGU-RAGU?</span></div>
+  <div class="abs h1" id="jh">PAKEJ 4 PERCUMA 2 DATANG DENGAN</div>
+  <img class="abs pack" id="jp" src="assets/pack-crop.png" alt="">
+  <div class="shield" id="js">
+    <svg viewBox="0 0 420 470" aria-hidden="true"><path d="M210 10 L395 70 V215 C395 335 315 420 210 460 C105 420 25 335 25 215 V70 Z" fill="#fff" stroke="#ffd400" stroke-width="14"/></svg>
+    <div class="t n">60</div><div class="t d">HARI</div><div class="t s">JAMINAN WANG<br>DIKEMBALIKAN</div>
+  </div>
+  <div class="badge" id="b1" style="left:60px;top:800px"><div class="i">✓</div><div class="t">Amalkan konsisten<span>4 KAPSUL SEHARI</span></div></div>
+  <div class="badge" id="b2" style="left:550px;top:800px"><div class="i">✓</div><div class="t">Nilai sendiri<span>PERUBAHANNYA</span></div></div>
+  <div class="abs fine" id="jf">*Tertakluk pada terma · Pakej 4 Percuma 2 sahaja · dalam 60 hari dari tarikh pembelian</div>
+</div>
+
+<script>
+  const G = new URLSearchParams(location.search).get('g') || 'hook';
+  document.getElementById(G).style.display = 'block';
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const bo = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const p = (t, s, d, e = eo) => e(clamp((t - s) / d));
+  const set = (el, { x = 0, y = 0, s = 1, r = 0, o = 1, pre = '' } = {}) => { el.style.transform = `${pre} translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity = o; };
+  const rise = (el, t, st, d = 50) => { const k = p(t, st, .5); set(el, { y: (1 - k) * d, o: k }); };
+  const pop = (el, t, st, pre = '') => { const k = p(t, st, .45, bo); set(el, { pre, s: .6 + .4 * k, o: p(t, st, .15) }); };
+  const slide = (el, t, st, dx = 300) => { const k = p(t, st, .5, bo); set(el, { x: (1 - k) * dx, o: p(t, st, .2) }); };
+
+  // word start times (s) from the ElevenLabs timestamps of each voiceover
+  const T = {
+    hook:      { q: 0, ragu: 2.8, dur: 9.35 },
+    skeptikal: { c1: 2.64, c2: 4.64, next: 6.4, dur: 11.2 },
+    jaminan:   { h1: 2.24, shield: 4.64, terma: 8.52, amal: 11.04, nilai: 13.36, dur: 15.7 },
+  };
+  function render(t) {
+    if (G === 'hook') {
+      const k = T.hook;
+      pop($('#hq'), t, k.q);
+      const kp = p(t, .4, .6); set($('#hp'), { y: (1 - kp) * 220, s: .96 + .04 * kp + t * .006, o: kp });
+      [['#q1', .7, -14], ['#q2', .95, 12], ['#q3', 1.2, 18]].forEach(([id, st, r]) => {
+        const kk = p(t, st, .45, bo); set($(id), { s: .3 + .7 * kk, r: r + Math.sin(t * 2.4 + st * 5) * 6, y: Math.sin(t * 1.8 + st) * 8, o: p(t, st, .15) });
+      });
+      pop($('#hr'), t, k.ragu, 'translateX(-50%)');
+    }
+    if (G === 'skeptikal') {
+      const k = T.skeptikal;
+      rise($('#sk'), t, 0, 20); pop($('#sh'), t, .1);
+      slide($('#c1'), t, k.c1, -320); pop($('#k1'), t, k.c1 + .5);
+      slide($('#c2'), t, k.c2, 320);
+      pop($('#sn'), t, k.next, 'translateX(-50%)');
+    }
+    if (G === 'jaminan') {
+      const k = T.jaminan;
+      rise($('#jk'), t, 0, 20); rise($('#jh'), t, k.h1, 30);
+      const kp = p(t, k.h1, .6); set($('#jp'), { y: (1 - kp) * 220, o: kp });
+      const ks = p(t, k.shield, .55, bo); set($('#js'), { s: .4 + .6 * ks, r: (1 - ks) * -12, o: p(t, k.shield, .15) });
+      rise($('#jf'), t, k.terma, 16);
+      slide($('#b1'), t, k.amal, -300); slide($('#b2'), t, k.nilai, 300);
+    }
+  }
+  window.DURATION = (T[G] || {}).dur || 0;
+  window.render = render;
+  render(0);
+</script>
+</body>
+</html>
