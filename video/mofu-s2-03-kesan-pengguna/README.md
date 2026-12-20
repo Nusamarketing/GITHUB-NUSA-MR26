@@ -1,4 +1,4 @@
-# MOFU Siri 2 #3 — Kesan pengguna amalkan MR-26 (1080×1080)
+# MOFU Siri 2 #3 — Kesan pengguna amalkan MR-26 (1080×1080, 137.7 s, −14.2 LUFS)
 
 Flow: Hook → Razin → **Gula** (WhatsApp) → pengguna MULTI_05 → **Tekanan darah & kolesterol** → **Perubahan harian** → Dr Wawi → Fiza → Penutup (dinding komen) → Outro
 
