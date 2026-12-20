@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 MOFU Objection #4 — grafik</title>
+<!--
+  ?g=<name>
+    kira     animated full-frame: "Jom kira" — Pakej 4+2 RM219 / 45 hari = RM4.87 sehari (timed to vo-kira.mp3)
+    cegah    animated full-frame: Jaga awal vs kos rawatan komplikasi (timed to vo-cegah.mp3)
+    tawaran  animated full-frame: Pakej 4 Percuma 2, penghantaran percuma, jaminan 60 hari (timed to vo-tawaran.mp3)
+    hook | logo | tag-ad18 | tag-anita | tag-rashimah | tag-wawi | tag-fiza   static transparent overlays (1080x1080)
+-->
+<style>
+  @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
+  @font-face { font-family: "MR"; src: local("Inter Display ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MR"; src: local("Inter Display Bold"); font-weight: 700; }
+  @font-face { font-family: "MR"; src: local("Inter Display SemiBold"); font-weight: 600; }
+  :root { --red: #d0161f; --red-d: #9e1018; --ink: #1d1d1f; --navy: #1f2a56; --green: #18a058; --gold: #ffd400; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: transparent; }
+  body { font-family: "MR", "Inter", sans-serif; color: var(--ink); }
+  .g { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .red { color: var(--red); }
+  .dots { position: absolute; inset: 0; border-radius: inherit; opacity: .18; background-image: radial-gradient(rgba(255,255,255,.9) 1.5px, transparent 1.7px); background-size: 14px 14px; }
+  .kick { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .kick span { background: var(--red); color: #fff; font-size: 26px; font-weight: 900; letter-spacing: 5px; padding: 9px 20px; border-radius: 10px; }
+
+  /* static overlays */
+  #hook .box { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 900; text-align: center; }
+  #hook .l1 { top: 40px; background: #fff; color: var(--ink); font-size: 66px; padding: 14px 32px 12px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  #hook .l2 { top: 156px; background: var(--red); color: #fff; font-size: 78px; padding: 10px 36px 8px; border-radius: 16px; box-shadow: 0 14px 34px rgba(160,10,18,.45); transform: translateX(-50%) rotate(-2deg); }
+
+  #logo .w { position: absolute; right: 34px; top: 26px; text-align: right; color: var(--navy); padding: 10px 14px 8px;
+    background: rgba(255,255,255,.82); border-radius: 12px; }
+  #logo .w b { display: block; font-size: 50px; font-weight: 900; letter-spacing: -2px; line-height: .9; }
+  #logo .w span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; margin-top: 3px; }
+
+  .tag { position: absolute; left: 30px; top: 30px; display: flex; flex-direction: column; gap: 6px; }
+  .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 20px; font-weight: 800; letter-spacing: 2px; padding: 7px 14px 6px; border-radius: 8px; }
+  .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 34px; font-weight: 900; padding: 8px 16px 7px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+  .tag .r { align-self: flex-start; background: rgba(255,255,255,.92); color: #444; font-size: 20px; font-weight: 700; padding: 5px 12px; border-radius: 8px; }
+
+  /* kira */
+  #kira { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f3f3f4 55%, #e3e3e6 100%); overflow: hidden; }
+  #kira .q { left: 0; width: 1080px; top: 330px; text-align: center; font-size: 118px; font-weight: 900; letter-spacing: -4px; line-height: .95; }
+  #kira .jom { left: 50%; top: 600px; background: var(--red); color: #fff; font-size: 92px; font-weight: 900; padding: 12px 44px 10px; border-radius: 22px;
+    box-shadow: 0 20px 40px rgba(160,10,18,.35); white-space: nowrap; }
+  #kira .head { left: 0; width: 1080px; top: 46px; text-align: center; }
+  #kira .head b { display: inline-block; font-size: 52px; font-weight: 900; letter-spacing: -1px; }
+  #kira .head b span { color: var(--red); }
+  .bottles { position: absolute; left: 0; width: 1080px; top: 128px; display: flex; justify-content: center; gap: 4px; }
+  .bt { position: relative; width: 168px; }
+  .bt img { width: 168px; display: block; filter: drop-shadow(0 10px 12px rgba(0,0,0,.16)); }
+  .bt .fr { position: absolute; left: 50%; top: -6px; transform: translateX(-50%) rotate(-6deg); background: var(--green); color: #fff; font-size: 19px; font-weight: 900;
+    letter-spacing: 1px; padding: 5px 10px 4px; border-radius: 7px; white-space: nowrap; box-shadow: 0 6px 12px rgba(0,0,0,.2); }
+  .card { position: absolute; left: 110px; width: 860px; top: 330px; background: #fff; border-radius: 30px; padding: 26px 46px 30px;
+    box-shadow: 0 30px 60px rgba(40,10,15,.14), 0 0 0 2px rgba(208,22,31,.08); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; padding: 15px 0; border-bottom: 2px dashed #e3e3e6; }
+  .row .l { font-size: 34px; font-weight: 700; color: #555; }
+  .row .l small { display: block; font-size: 22px; font-weight: 600; color: #999; margin-top: 2px; }
+  .row .v { font-size: 52px; font-weight: 900; letter-spacing: -1px; }
+  .row .v.big { font-size: 66px; color: var(--red); }
+  .res { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; }
+  .res .l { font-size: 38px; font-weight: 900; }
+  .res .v { font-size: 120px; font-weight: 900; letter-spacing: -4px; color: var(--red); line-height: 1; }
+  .res .v small { font-size: 40px; letter-spacing: 0; color: var(--ink); }
+  #stamp { left: 560px; top: 262px; background: var(--gold); color: var(--ink); font-size: 40px; font-weight: 900; padding: 12px 22px 10px; border-radius: 14px;
+    box-shadow: 0 16px 30px rgba(0,0,0,.22); white-space: nowrap; border: 4px solid var(--ink); }
+  #nasi { left: 0; width: 1080px; bottom: 0; height: 190px; background: linear-gradient(100deg, var(--red), #e02a2f 60%, var(--red-d)); display: flex; align-items: center; justify-content: center; gap: 26px; }
+  #nasi .t { color: #fff; font-size: 46px; font-weight: 900; line-height: 1.05; }
+  #nasi .t span { display: block; font-size: 26px; font-weight: 700; color: #ffd9db; letter-spacing: 1px; }
+
+  /* cegah */
+  #cegah { background: radial-gradient(ellipse at 50% 30%, #fff 0%, #f1f1f2 60%, #e2e2e5 100%); overflow: hidden; }
+  #cegah .kick { top: 52px; }
+  #cegah .h1 { left: 0; width: 1080px; top: 104px; text-align: center; font-size: 74px; font-weight: 900; letter-spacing: -2px; }
+  .side { position: absolute; top: 260px; width: 450px; height: 520px; border-radius: 30px; padding: 34px 32px; color: #fff; overflow: hidden; }
+  .side .k { display: inline-block; font-size: 22px; font-weight: 900; letter-spacing: 3px; padding: 7px 14px 6px; border-radius: 8px; background: rgba(255,255,255,.2); }
+  .side .s { font-size: 30px; font-weight: 700; margin-top: 22px; opacity: .9; }
+  .side .big { font-size: 88px; font-weight: 900; letter-spacing: -3px; line-height: .95; margin-top: 8px; }
+  .side .big small { font-size: 30px; letter-spacing: 0; }
+  .side ul { list-style: none; margin-top: 26px; }
+  .side li { font-size: 28px; font-weight: 800; padding: 9px 0; display: flex; gap: 12px; align-items: center; }
+  .side li i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; font-style: normal; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+  #sL { left: 60px; background: linear-gradient(160deg, #1f2a56, #17204a); box-shadow: 0 26px 50px rgba(20,30,80,.3); }
+  #sL li i { color: var(--green); }
+  #sR { right: 60px; background: linear-gradient(160deg, #c8141d, #8d0c13); box-shadow: 0 26px 50px rgba(140,10,18,.3); }
+  #sR li i { color: var(--red); }
+  #vs { left: 480px; top: 460px; width: 120px; height: 120px; border-radius: 50%; background: var(--gold); color: var(--ink); font-size: 46px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px #fff, 0 18px 30px rgba(0,0,0,.25); z-index: 2; }
+  #tagline { left: 50%; top: 790px; width: 960px; margin-left: -480px; text-align: center; background: #fff; border-radius: 26px; padding: 26px 20px 24px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.16); font-size: 60px; font-weight: 900; line-height: 1.04; letter-spacing: -1px; }
+  #tagline em { font-style: normal; color: #fff; background: var(--green); padding: 2px 16px 0; border-radius: 12px; }
+
+  /* tawaran */
+  #tawaran { background: linear-gradient(160deg, #c8141d 0%, #b01019 55%, #8d0c13 100%); overflow: hidden; }
+  #tawaran .kick { top: 50px; }
+  #tawaran .kick span { background: #fff; color: var(--red); }
+  #tawaran .h1 { left: 0; width: 1080px; top: 104px; text-align: center; color: #fff; font-size: 98px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  #tawaran .h1 span { color: var(--gold); }
+  #tawaran .pack { left: 30px; top: 300px; width: 560px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.35)); }
+  #tawaran .six { left: 60px; top: 300px; background: var(--gold); color: var(--ink); font-size: 34px; font-weight: 900; padding: 10px 18px 8px; border-radius: 12px; transform: rotate(-6deg);
+    box-shadow: 0 12px 24px rgba(0,0,0,.25); }
+  #price { left: 80px; top: 830px; color: #fff; }
+  #price b { font-size: 96px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  #price span { display: block; font-size: 30px; font-weight: 800; color: var(--gold); margin-top: 4px; }
+  .badge { position: absolute; left: 585px; width: 470px; background: #fff; border-radius: 22px; padding: 18px 22px; display: flex; gap: 16px; align-items: center; box-shadow: 0 18px 36px rgba(0,0,0,.3); }
+  .badge .i { width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 900; flex: none; }
+  .badge .t { font-size: 32px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  .badge .t span { display: block; color: var(--green); font-size: 25px; margin-top: 3px; }
+  #fine { left: 590px; top: 780px; width: 460px; color: #ffd9db; font-size: 20px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="g" id="hook">
+  <div class="box l1">MR-26 NI MAHAL KE?</div>
+  <div class="box l2">JOM KIRA!</div>
+</div>
+<div class="g" id="logo"><div class="w"><b>MR-26</b><span>BOTANICAL PREPARATION</span></div></div>
+<div class="g" id="tag-ad18"><div class="tag"><div class="k">KALAU DIBIARKAN…</div></div></div>
+<div class="g" id="tag-anita"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Mas Anita</div></div></div>
+<div class="g" id="tag-rashimah"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Rashimah Bee</div></div></div>
+<div class="g" id="tag-wawi"><div class="tag"><div class="k">APA KATA DOKTOR</div><div class="n">Dr. Wawi</div><div class="r">Medical Doctor (MD)</div></div></div>
+<div class="g" id="tag-fiza"><div class="tag"><div class="k">KENAPA JAGA DARI PUNCA?</div></div></div>
+
+<div class="g" id="kira">
+  <div class="abs q" id="kq">MR-26 NI<br><span class="red">MAHAL KE?</span></div>
+  <div class="abs jom" id="kj">JOM KIRA!</div>
+  <div class="abs head" id="kh"><b>JOM <span>KIRA</span></b></div>
+  <div class="bottles">
+    <div class="bt" id="b1"><img src="assets/pack-crop.png" alt=""></div>
+    <div class="bt" id="b2"><img src="assets/pack-crop.png" alt=""></div>
+    <div class="bt" id="b3"><img src="assets/pack-crop.png" alt=""></div>
+    <div class="bt" id="b4"><img src="assets/pack-crop.png" alt=""></div>
+    <div class="bt" id="b5"><img src="assets/pack-crop.png" alt=""><div class="fr">PERCUMA</div></div>
+    <div class="bt" id="b6"><img src="assets/pack-crop.png" alt=""><div class="fr">PERCUMA</div></div>
+  </div>
+  <div class="card" id="kc">
+    <div class="row" id="r1"><div class="l">Pakej 4 + Percuma 2</div><div class="v">6 botol</div></div>
+    <div class="row" id="r2"><div class="l">Harga pakej</div><div class="v big">RM219</div></div>
+    <div class="row" id="r3"><div class="l">Tahan selama<small>4 kapsul sehari · 180 kapsul</small></div><div class="v">÷ 45 hari</div></div>
+    <div class="res" id="r4"><div class="l">Kos sehari</div><div class="v"><span id="num">RM0.00</span><small> /hari</small></div></div>
+  </div>
+  <div class="abs" id="stamp">KURANG RM5 SEHARI!</div>
+  <div class="abs" id="nasi">
+    <svg width="150" height="130" viewBox="0 0 150 130" aria-hidden="true">
+      <path d="M75 8 L142 118 L8 118 Z" fill="#c69a5b" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M75 8 L118 78 L32 78 Z" fill="#3c8f3f" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M75 8 L95 42 L55 42 Z" fill="#62b25f"/>
+      <rect x="20" y="96" width="110" height="9" rx="4" fill="#fff" opacity=".85"/>
+    </svg>
+    <div class="t">≈ HARGA SEBUNGKUS NASI LEMAK<span>+ PENGHANTARAN PERCUMA</span></div>
+  </div>
+</div>
+
+<div class="g" id="cegah">
+  <div class="kick" id="ck"><span>CEGAH vs RAWAT</span></div>
+  <div class="abs h1" id="ch">Mana lebih <span class="red">berbaloi?</span></div>
+  <div class="side" id="sL">
+    <div class="k">JAGA DARI AWAL</div>
+    <div class="s">Kos MR-26</div>
+    <div class="big">RM4.87<small> /hari</small></div>
+    <ul><li><i>✓</i>Pemakanan seimbang</li><li><i>✓</i>Aktif bergerak</li><li><i>✓</i>Sokongan metabolik</li></ul>
+  </div>
+  <div class="abs" id="vs">VS</div>
+  <div class="side" id="sR">
+    <div class="k">BILA DAH TERUK</div>
+    <div class="s">Kos rawatan komplikasi</div>
+    <div class="big">Berpuluh<br>ribu</div>
+    <ul><li><i>!</i>Dialisis buah pinggang</li><li><i>!</i>Ubat bertambah</li><li><i>!</i>Masa &amp; tenaga</li></ul>
+  </div>
+  <div class="abs" id="tagline"><em>MENCEGAH</em> LEBIH BAIK<br>DARIPADA MERAWAT</div>
+</div>
+
+<div class="g" id="tawaran">
+  <div class="dots" style="opacity:.07"></div>
+  <div class="kick" id="tk"><span>TAWARAN TERBAIK</span></div>
+  <div class="abs h1" id="th">PAKEJ 4 <span>PERCUMA 2</span></div>
+  <img class="abs pack" id="tp" src="assets/pack-crop.png" alt="">
+  <div class="abs six" id="t6">6 BOTOL · 45 HARI</div>
+  <div class="abs" id="price"><b>RM219</b><span>≈ RM4.87 sehari</span></div>
+  <div class="badge" id="bd1" style="top:350px"><div class="i">✓</div><div class="t">Pakej 4 + 2<span>DAPAT 6 BOTOL</span></div></div>
+  <div class="badge" id="bd2" style="top:490px"><div class="i">✓</div><div class="t">Penghantaran<span>PERCUMA</span></div></div>
+  <div class="badge" id="bd3" style="top:630px"><div class="i">✓</div><div class="t">Jaminan Wang<span>DIKEMBALIKAN 60 HARI</span></div></div>
+  <div class="abs" id="fine">*Jaminan 60 hari untuk Pakej 4 Percuma 2</div>
+</div>
+
+<script>
+  const G = new URLSearchParams(location.search).get('g') || 'kira';
+  document.getElementById(G).style.display = 'block';
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const bo = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const p = (t, s, d, e = eo) => e(clamp((t - s) / d));
+  const set = (el, { x = 0, y = 0, s = 1, r = 0, o = 1, pre = '' } = {}) => { el.style.transform = `${pre} translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity = o; };
+  const rise = (el, t, st, d = 50) => { const k = p(t, st, .5); set(el, { y: (1 - k) * d, o: k }); };
+  const pop = (el, t, st, base = {}) => { const k = p(t, st, .45, bo); set(el, { ...base, s: (base.s || 1) * (.6 + .4 * k), o: p(t, st, .15) }); };
+
+  // durations = voiceover length + a short tail
+  const DUR = { kira: 19.3, cegah: 10.1, tawaran: 8.8 };
+  function render(t) {
+    if (G === 'kira') {
+      // 0.00 "MR 26 ni mahal ke?"  3.04 "Jom kira"  4.08 "Pakej empat"  5.24 "percuma dua"  6.56 "Enam botol"
+      // 7.76 "dua ratus sembilan belas ringgit"  9.84 "cukup untuk 45 hari"  12.32 "Maksudnya..."  14.04 "kurang lima ringgit sehari"  16.08 "...nasi lemak"
+      const out1 = p(t, 3.75, .35);
+      const kq = p(t, 0, .5, bo); set($('#kq'), { s: (.8 + .2 * kq) * (1 - .3 * out1), y: -out1 * 200, o: Math.min(p(t, 0, .2), 1 - out1) });
+      const kj = p(t, 3.0, .4, bo); set($('#kj'), { pre: 'translateX(-50%)', s: .5 + .5 * kj, r: -4 * kj, o: Math.min(p(t, 3.0, .12), 1 - out1) });
+      rise($('#kh'), t, 3.9, 30);
+      [['#b1', 4.08], ['#b2', 4.24], ['#b3', 4.40], ['#b4', 4.56], ['#b5', 5.24], ['#b6', 5.40]].forEach(([id, st]) => {
+        const k = p(t, st, .45, bo); set($(id), { y: (1 - k) * 120, s: .7 + .3 * k, o: p(t, st, .15) }); });
+      const kc = p(t, 6.2, .5); set($('#kc'), { y: (1 - kc) * 120, o: kc });
+      [['#r1', 6.45], ['#r2', 7.76], ['#r3', 9.84], ['#r4', 12.2]].forEach(([id, st]) => {
+        const k = p(t, st, .4); set($(id), { x: (1 - k) * 60, o: k }); });
+      const kn = p(t, 12.4, 1.6, x => 1 - Math.pow(1 - x, 2));
+      $('#num').textContent = 'RM' + (4.87 * kn).toFixed(2);
+      const ks = p(t, 14.04, .4, bo); set($('#stamp'), { s: 1.8 - .8 * ks, r: 8, o: p(t, 14.04, .12) });
+      const kb = p(t, 16.0, .5); set($('#nasi'), { y: (1 - kb) * 200, o: kb });
+    }
+    if (G === 'cegah') {
+      // 0.80 "jaga kesihatan metabolik dari awal"  4.08 "sebelum jadi lebih teruk"  6.16 "Mencegah... lebih baik daripada merawat"
+      rise($('#ck'), t, 0, 20); rise($('#ch'), t, .1, 30);
+      const kl = p(t, .7, .55, bo); set($('#sL'), { x: -(1 - kl) * 500, o: p(t, .7, .2) });
+      pop($('#vs'), t, 3.6);
+      const kr = p(t, 4.0, .55, bo); set($('#sR'), { x: (1 - kr) * 500, o: p(t, 4.0, .2) });
+      const kt = p(t, 6.1, .5, bo); set($('#tagline'), { y: (1 - kt) * 160, s: .9 + .1 * kt, o: p(t, 6.1, .2) });
+      const sh = p(t, 6.1, .5); ['#sL', '#sR'].forEach(id => $(id).style.top = (260 - 60 * sh) + 'px'); $('#vs').style.top = (460 - 60 * sh) + 'px';
+    }
+    if (G === 'tawaran') {
+      // 0.00 "Ambil Pakej empat percuma dua"  2.72 "Penghantaran percuma"  4.32 "jaminan wang dikembalikan dalam enam puluh hari"
+      rise($('#tk'), t, 0, 20);
+      const kh = p(t, .05, .45, bo); set($('#th'), { s: .8 + .2 * kh, o: p(t, .05, .2) });
+      const kp = p(t, .2, .6); set($('#tp'), { y: (1 - kp) * 200, s: .95 + .05 * kp + t * .006, o: kp });
+      pop($('#t6'), t, .9, { r: -6 });
+      rise($('#price'), t, 1.2, 40);
+      [['#bd1', .6], ['#bd2', 2.7], ['#bd3', 4.9]].forEach(([id, st]) => { const k = p(t, st, .5, bo); set($(id), { x: (1 - k) * 260, s: .9 + .1 * k, o: p(t, st, .2) }); });
+      rise($('#fine'), t, 5.4, 20);
+    }
+  }
+  window.DURATION = DUR[G] || 0;
+  window.render = render;
+  render(0);
+</script>
+</body>
+</html>
