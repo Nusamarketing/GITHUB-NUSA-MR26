@@ -78,6 +78,17 @@
   #penutup .dose b { display: block; font-size: 26px; font-weight: 800; letter-spacing: 2px; }
   #penutup .dose span { display: block; font-size: 52px; font-weight: 900; letter-spacing: -1px; line-height: 1; margin-top: 4px; }
   #penutup .fine { left: 0; width: 1080px; top: 1010px; text-align: center; color: #555; font-size: 24px; font-weight: 700; }
+
+  /* ---- 9:16 (?f=v): 1080x1920 canvas; keep key content inside y 240-1560 (app UI safe zone) ---- */
+  html.v, html.v body { height: 1920px; }
+  html.v .tag { top: 240px; gap: 8px; }
+  html.v .tag .k { font-size: 27px; padding: 9px 16px 8px; }
+  html.v .tag .n { font-size: 46px; padding: 10px 20px 9px; border-radius: 12px; }
+  html.v .tag .r { font-size: 27px; padding: 7px 14px; }
+  html.v .pill { right: auto; left: 30px; margin-top: 1230px; font-size: 38px; padding: 12px 28px 12px 12px; }
+  html.v .pill i { width: 58px; height: 58px; font-size: 32px; }
+  html.v #logo .w { top: 48px; }
+/*V916*/
 </style>
 </head>
 <body>
@@ -138,6 +149,7 @@
 </div>
 
 <script>
+  if (new URLSearchParams(location.search).get('f') === 'v') document.documentElement.classList.add('v');
   const G = new URLSearchParams(location.search).get('g') || 'hook';
   document.getElementById(G).style.display = 'block';
   const $ = s => document.querySelector(s);

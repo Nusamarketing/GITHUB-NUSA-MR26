@@ -10,8 +10,10 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 : "${SRC:?set SRC to the footage folder}"; : "${OUTRO:?set OUTRO to the outro mp4}"
-OUT="${1:-$HERE/mr26-mofu-s2-02-berapa-lama.mp4}"
-B="${BUILD:-$HERE/build}"; mkdir -p "$B"
+FORMAT="${FORMAT:-1x1}"; export FORMAT   # 1x1 = 1080x1080, 9x16 = 1080x1920 (full vertical source frame)
+SFX=""; [ "$FORMAT" = 9x16 ] && SFX="-9x16"
+OUT="${1:-$HERE/mr26-mofu-s2-02-berapa-lama$SFX.mp4}"
+B="${BUILD:-$HERE/build$SFX}"; mkdir -p "$B"
 
 node "$HERE/render-graphics.js" "$B"
 
@@ -20,14 +22,22 @@ AENC=(-c:a aac -b:a 192k -ar 48000 -ac 2)
 AF="loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000"
 
 # clip NAME SRCFILE IN OUT CROP_Y[/SKIP] "overlay specs"  (spec = png:start:end, times relative to clip)
+#   9x16: the full source frame is used (CROP_Y ignored), "logo" is dropped (the footage carries its own MR-26 logo);
+#   a spec prefixed "1:" is used only in 1x1, one prefixed "v:" only in 9x16.
 #   SKIP = seconds of bad source frames (flash/fade) at the start to replace with the first clean frame;
 #   the audio is kept untouched.
 clip() {
   local name=$1 src=$2 in=$3 out=$4 cy=${5%%/*} skip=0; [[ $5 == */* ]] && skip=${5##*/}; shift 5
   local dur; dur=$(python3 -c "print(round($out-$in,3))")
   local vpre=""; [ "$skip" != 0 ] && vpre="trim=start=${skip},setpts=PTS-STARTPTS,tpad=start_duration=${skip}:start_mode=clone,"
-  local inputs=() fc="[0:v]${vpre}crop=1080:1080:0:${cy},setsar=1,fps=30[v0]" last="v0" i=1
+  local frame="crop=1080:1080:0:${cy}"; [ "$FORMAT" = 9x16 ] && frame="scale=1080:1920"
+  local inputs=() fc="[0:v]${vpre}${frame},setsar=1,fps=30[v0]" last="v0" i=1
   for spec in "$@"; do
+    case "$spec" in
+      1:*) [ "$FORMAT" = 9x16 ] && continue; spec=${spec#1:} ;;
+      v:*) [ "$FORMAT" = 9x16 ] || continue; spec=${spec#v:} ;;
+      logo:*) [ "$FORMAT" = 9x16 ] && continue ;;
+    esac
     IFS=: read -r png st en <<<"$spec"; [ "$en" = "end" ] && en=$dur
     inputs+=(-loop 1 -t "$dur" -i "$B/ov-$png.png")
     fc+=";[$i:v]format=rgba,fade=t=in:st=${st}:d=0.25:alpha=1,fade=t=out:st=$(python3 -c "print(max(0,$en-0.25))"):d=0.25:alpha=1[o$i]"
@@ -66,7 +76,10 @@ clip 08-user2     ad13.mp4           39.35  45.00  420       logo:0:end
 clip 09-wawi      wawi3.mp4         161.55 174.55  270       logo:0:end  tag-wawi:0.2:4
 gfx  10-penutup   gfx-penutup.mp4    vo-penutup.mp3  0.00 "$P" "$(tot "$P")"
 
-ffmpeg -v error -y -i "$OUTRO" -vf "scale=1080:1080,setsar=1,fps=30" -af "aresample=48000" "${VENC[@]}" "${AENC[@]}" "$B/11-outro.mp4"
+OVF="scale=1080:1080,setsar=1,fps=30"
+# 9x16: the square outro sits in the middle; its own top and bottom edge rows are stretched to fill above and below
+[ "$FORMAT" = 9x16 ] && OVF="scale=1080:1080,setsar=1,split=3[m][t][u];[t]crop=1080:4:0:0,scale=1080:420[top];[u]crop=1080:4:0:1076,scale=1080:420[bot];[top][m][bot]vstack=3,fps=30"
+ffmpeg -v error -y -i "$OUTRO" -vf "$OVF" -af "aresample=48000" "${VENC[@]}" "${AENC[@]}" "$B/11-outro.mp4"
 echo "  11-outro"
 
 ls "$B"/[01][0-9]*.mp4 | sed "s/.*/file '&'/" > "$B/list.txt"

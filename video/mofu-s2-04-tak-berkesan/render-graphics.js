@@ -1,5 +1,5 @@
 // Renders the graphics in graphics.html into build/:
-//   static overlays -> transparent PNG (1080x1080)
+//   static overlays -> transparent PNG (1080x1080, or 1080x1920 with FORMAT=9x16)
 //   animated graphics (hook, skeptikal, jaminan) -> silent MP4 at 30 fps
 // Usage: node render-graphics.js [outDir] [--stills t1,t2]
 const { chromium } = require('playwright');
@@ -15,8 +15,8 @@ const ANIMATED = (process.env.ONLY || 'hook,skeptikal,jaminan').split(',');
   const stills = process.argv.includes('--stills') ? process.argv[process.argv.indexOf('--stills') + 1].split(',').map(Number) : null;
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1080 }, deviceScaleFactor: 1 });
-  const url = g => 'file://' + path.join(__dirname, 'graphics.html') + '?g=' + g;
+  const page = await browser.newPage({ viewport: { width: 1080, height: process.env.FORMAT === '9x16' ? 1920 : 1080 }, deviceScaleFactor: 1 });
+  const url = g => 'file://' + path.join(__dirname, 'graphics.html') + '?g=' + g + (process.env.FORMAT === '9x16' ? '&f=v' : '');
 
   if (!stills) {
     for (const g of OVERLAYS) {

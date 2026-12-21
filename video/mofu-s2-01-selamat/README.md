@@ -23,3 +23,9 @@ The NutraIngredients USA Awards image from the site is left out. The site does n
 ```bash
 SRC=/path/to/footage OUTRO=/path/to/outro.mp4 ./build.sh
 ```
+
+Versi 9:16 (1080×1920, frame penuh rakaman asal, grafik disusun semula untuk skrin menegak):
+
+```bash
+FORMAT=9x16 SRC=/path/to/footage OUTRO=/path/to/outro.mp4 ./build.sh
+```

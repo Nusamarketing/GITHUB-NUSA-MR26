@@ -80,6 +80,46 @@
   .chk .t { font-size: 33px; font-weight: 900; line-height: 1.05; }
   .chk .t span { display: block; font-size: 24px; font-weight: 700; color: #666; margin-top: 3px; }
   .chk.alt .i { background: var(--navy); }
+
+  /* ---- 9:16 (?f=v): 1080x1920 canvas; keep key content inside y 240-1560 (app UI safe zone) ---- */
+  html.v, html.v body { height: 1920px; }
+  html.v .tag { top: 240px; gap: 8px; }
+  html.v .tag .k { font-size: 27px; padding: 9px 16px 8px; }
+  html.v .tag .n { font-size: 46px; padding: 10px 20px 9px; border-radius: 12px; }
+  html.v .tag .r { font-size: 27px; padding: 7px 14px; }
+  html.v .pill { right: auto; left: 30px; margin-top: 1230px; font-size: 38px; padding: 12px 28px 12px 12px; }
+  html.v .pill i { width: 58px; height: 58px; font-size: 32px; }
+  html.v #logo .w { top: 48px; }
+  html.v #hook .q { top: 250px; font-size: 122px; line-height: .93; }
+  html.v #hook .pack { left: 190px; top: 700px; width: 700px; }
+  html.v #hook .shield { left: 790px; top: 680px; width: 230px; height: 266px; }
+  html.v #hook .jom { top: 1440px; font-size: 68px; }
+  html.v #bahan .kick { top: 290px; }
+  html.v #bahan .h1 { top: 360px; font-size: 104px; line-height: .95; }
+  html.v .ings { top: 600px; flex-wrap: wrap; gap: 46px 70px; padding: 0 110px; }
+  html.v .ing { width: 360px; }
+  html.v .ing img { width: 270px; height: 270px; }
+  html.v .ing b { font-size: 40px; }
+  html.v .ing b span { font-size: 28px; }
+  html.v #klin { top: 1440px; font-size: 40px; }
+  html.v #sgs .kick { top: 280px; }
+  html.v #sgs .h1 { top: 340px; font-size: 92px; }
+  html.v #sgs .h3 { top: 548px; }
+  html.v .page { top: 640px; width: 400px; }
+  html.v #pg1 { left: 110px !important; }
+  html.v #pg2 { left: 520px !important; }
+  html.v .badge { left: 120px; width: 840px; }
+  html.v #bd1 { top: 1010px !important; }
+  html.v #bd2 { top: 1170px !important; }
+  html.v #nd { top: 1370px; }
+  html.v #nd b { font-size: 72px; }
+  html.v #penutup .kick { top: 280px; }
+  html.v #penutup .h1 { top: 340px; font-size: 104px; line-height: .95; }
+  html.v #penutup .pack { left: 310px; top: 565px; width: 460px; }
+  html.v .chk { left: 120px; width: 840px; }
+  html.v #c1 { top: 1030px !important; } html.v #c2 { top: 1160px !important; } html.v #c3 { top: 1290px !important; } html.v #c4 { top: 1420px !important; }
+  br.vb { display: none; } html.v br.vb { display: inline; }
+/*V916*/
 </style>
 </head>
 <body>
@@ -101,7 +141,7 @@
 
 <div class="g light" id="bahan">
   <div class="kick" id="bk"><span>APA DALAM MR-26?</span></div>
-  <div class="abs h1" id="bh">PERSEDIAAN <span>BOTANI</span></div>
+  <div class="abs h1" id="bh">PERSEDIAAN <br class="vb"><span>BOTANI</span></div>
   <div class="ings">
     <div class="ing" id="i1"><img src="assets/ing-maxicuma.png" alt=""><b>Maxicuma™<span>Kunyit</span></b></div>
     <div class="ing" id="i2"><img src="assets/ing-gingeren.png" alt=""><b>Gingeren™<span>Halia</span></b></div>
@@ -125,7 +165,7 @@
 
 <div class="g light" id="penutup">
   <div class="kick" id="pk"><span>RINGKASNYA</span></div>
-  <div class="abs h1" id="ph">MR-26 <span class="red">SELAMAT</span> DIGUNAKAN</div>
+  <div class="abs h1" id="ph">MR-26 <span class="red">SELAMAT</span> <br class="vb">DIGUNAKAN</div>
   <img class="abs pack" id="pp" src="assets/pack-crop.png" alt="">
   <div class="chk" id="c1" style="top:330px"><div class="i">✓</div><div class="t">Persediaan botani<span>4 bahan utama</span></div></div>
   <div class="chk" id="c2" style="top:470px"><div class="i">✓</div><div class="t">Diuji makmal SGS<span>Steroid &amp; logam berat tidak dikesan</span></div></div>
@@ -134,6 +174,7 @@
 </div>
 
 <script>
+  if (new URLSearchParams(location.search).get('f') === 'v') document.documentElement.classList.add('v');
   const G = new URLSearchParams(location.search).get('g') || 'hook';
   document.getElementById(G).style.display = 'block';
   const $ = s => document.querySelector(s);
