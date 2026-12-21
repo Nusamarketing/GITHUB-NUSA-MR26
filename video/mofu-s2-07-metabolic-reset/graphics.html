@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 MOFU Siri 2 #7 — Apa sebenarnya Teknologi Metabolic Reset™? — grafik (9:16)</title>
+<!--
+  1080x1920 (9:16). ?g=<name>
+    hook     animated: "Apa sebenarnya Teknologi Metabolic Reset™ MR-26?" (vo-hook.mp3)
+    konsep   animated: konsep formulasi, 4 aspek metabolik, 4 bahan (vo-konsep.mp3)
+    penutup  animated: bukan janji segera, 2 pagi + 2 malam, gaya hidup, sehingga 60 hari, nasihat doktor (vo-penutup.mp3)
+    logo | tag-* | cov-* | t11* | c10* | pu-*   static transparent overlays on the full vertical source frame
+  Key content stays inside y 240-1560 (app UI safe zone).
+  Timings in T{} follow the ElevenLabs word timestamps of each voiceover (voice "Syalala", eleven_v4).
+-->
+<style>
+  @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
+  @font-face { font-family: "MR"; src: local("Inter Display ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MR"; src: local("Inter Display Bold"); font-weight: 700; }
+  @font-face { font-family: "MR"; src: local("Inter Display SemiBold"); font-weight: 600; }
+  :root { --red: #d0161f; --ink: #1d1d1f; --navy: #1f2a56; --green: #18a058; --gold: #ffd400; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  body { font-family: "MR", "Inter", sans-serif; color: var(--ink); }
+  .g { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .red { color: var(--red); }
+  .kick { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .kick span { background: var(--red); color: #fff; font-size: 32px; font-weight: 900; letter-spacing: 6px; padding: 11px 24px; border-radius: 12px; }
+  .light { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f2f2f3 55%, #e3e3e6 100%); overflow: hidden; }
+  .h1 { left: 0; width: 1080px; text-align: center; font-weight: 900; letter-spacing: -4px; line-height: .95; }
+  .bar { position: absolute; left: 50%; color: #fff; font-weight: 900; border-radius: 18px; white-space: nowrap; }
+
+  /* static overlays */
+  #logo .w { position: absolute; right: 34px; top: 48px; text-align: right; color: var(--navy); padding: 10px 14px 8px; background: rgba(255,255,255,.82); border-radius: 12px; }
+  #logo .w b { display: block; font-size: 50px; font-weight: 900; letter-spacing: -2px; line-height: .9; }
+  #logo .w span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; margin-top: 3px; }
+  .tag { position: absolute; left: 30px; top: 240px; display: flex; flex-direction: column; gap: 8px; }
+  .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 27px; font-weight: 800; letter-spacing: 2px; padding: 9px 16px 8px; border-radius: 8px; }
+  .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 46px; font-weight: 900; padding: 10px 20px 9px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+  .tag .n span { color: var(--red); }
+  .tag .r { align-self: flex-start; background: rgba(255,255,255,.92); color: #444; font-size: 27px; font-weight: 700; padding: 7px 14px; border-radius: 8px; }
+  .hid { visibility: hidden; }
+  .pill { position: absolute; right: 30px; display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 40px; padding: 12px 26px 12px 12px;
+    box-shadow: 0 12px 26px rgba(0,0,0,.22); font-size: 36px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+  .pill i { width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 32px; flex: none; }
+  .pill span { color: var(--red); }
+  /* white panel over the empty window area above Dr Wawi's head (y 222-452) */
+  .cov .panel { position: absolute; left: 40px; top: 222px; width: 1000px; height: 230px; background: #fff; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+  .cov .panel .k { position: absolute; left: 36px; top: 28px; background: var(--red); color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; padding: 8px 16px 7px; border-radius: 8px; }
+  .ct { position: absolute; left: 76px; top: 318px; width: 930px; font-size: 54px; font-weight: 900; letter-spacing: -1px; line-height: 1.05; color: var(--ink); }
+  .ct.sm { font-size: 44px; top: 306px; }
+  .ct span { color: var(--red); }
+  .ct small { display: block; font-size: 34px; color: var(--navy); letter-spacing: 0; margin-top: 6px; }
+  .c10 { position: absolute; display: flex; gap: 14px; align-items: center; font-size: 40px; font-weight: 900; }
+  .c10 i { width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 30px; flex: none; }
+
+  /* hook */
+  #hook .kick { top: 290px; }
+  #hook .h1 { top: 372px; font-size: 124px; }
+  #hook .hero { left: 270px; top: 800px; width: 540px; height: 540px; }
+  #hook .hero img { position: absolute; inset: 0; width: 540px; height: 540px; border-radius: 50%; box-shadow: 0 0 0 12px #fff, 0 30px 60px rgba(160,10,20,.25); }
+  .ring { position: absolute; left: 270px; top: 800px; width: 540px; height: 540px; border-radius: 50%; border: 10px solid var(--red); }
+  #hook .pack { left: 700px; top: 1080px; width: 300px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.25)); }
+  .qm { position: absolute; font-size: 170px; font-weight: 900; color: var(--red); opacity: .9; }
+  #hook .nama { top: 1390px; background: var(--navy); font-size: 46px; padding: 14px 32px 12px; box-shadow: 0 16px 30px rgba(20,30,80,.3); }
+  #hook .jom { top: 1500px; background: var(--red); font-size: 62px; padding: 14px 40px 12px; box-shadow: 0 16px 30px rgba(160,10,20,.3); }
+
+  /* konsep */
+  #konsep .kick { top: 270px; }
+  #konsep .h1 { top: 345px; font-size: 128px; }
+  #konsep .sub { left: 0; width: 1080px; top: 620px; text-align: center; font-size: 40px; font-weight: 700; color: #333; line-height: 1.25; }
+  #konsep .sub b { color: var(--green); font-weight: 900; }
+  .row { position: absolute; left: 110px; width: 860px; background: #fff; border-radius: 22px; padding: 16px 24px; display: flex; gap: 20px; align-items: center;
+    box-shadow: 0 16px 34px rgba(0,0,0,.13); font-size: 46px; font-weight: 900; }
+  .row .i { width: 66px; height: 66px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 36px; flex: none; }
+  #konsep .lbl { top: 1222px; background: var(--green); font-size: 44px; padding: 14px 34px 12px; box-shadow: 0 14px 28px rgba(0,80,40,.28); }
+  .ings { position: absolute; left: 0; width: 1080px; top: 1325px; display: flex; justify-content: center; gap: 12px; }
+  .ing { width: 252px; text-align: center; }
+  .ing img { width: 160px; height: 160px; border-radius: 50%; display: block; margin: 0 auto; box-shadow: 0 0 0 7px #fff, 0 16px 28px rgba(0,0,0,.18); }
+  .ing b { display: block; margin-top: 16px; font-size: 31px; font-weight: 900; line-height: 1.05; }
+  .ing b span { display: block; font-size: 24px; font-weight: 700; color: var(--red); margin-top: 4px; }
+
+  /* penutup */
+  #penutup .kick { top: 270px; }
+  #penutup .h1 { top: 345px; font-size: 128px; }
+  #penutup .kon { top: 610px; background: var(--green); font-size: 42px; padding: 14px 32px 12px; box-shadow: 0 14px 28px rgba(0,80,40,.28); }
+  #penutup .pack { left: 90px; top: 735px; width: 360px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.22)); }
+  .dose { position: absolute; left: 500px; width: 480px; border-radius: 22px; padding: 18px 28px 16px; color: #fff; box-shadow: 0 16px 30px rgba(0,0,0,.2); }
+  .dose b { display: block; font-size: 64px; font-weight: 900; letter-spacing: -1px; line-height: 1; }
+  .dose span { display: block; font-size: 32px; font-weight: 800; letter-spacing: 3px; margin-top: 6px; }
+  #d1 { top: 760px; background: var(--red); }
+  #d2 { top: 920px; background: var(--navy); }
+  .chk { position: absolute; left: 110px; width: 860px; background: #fff; border-radius: 22px; padding: 16px 24px; display: flex; gap: 18px; align-items: center; box-shadow: 0 16px 32px rgba(0,0,0,.14); }
+  .chk .i { width: 62px; height: 62px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; flex: none; }
+  .chk .t { font-size: 40px; font-weight: 900; line-height: 1.08; }
+  .chk .t span { display: block; color: var(--navy); font-size: 30px; font-weight: 700; margin-top: 4px; }
+  #pg { top: 1105px; }
+  #penutup .hari { top: 1265px; background: var(--red); font-size: 60px; padding: 16px 40px 14px; box-shadow: 0 16px 30px rgba(160,10,20,.3); }
+  #pu { top: 1405px; }
+  #pu .i { background: var(--navy); }
+</style>
+</head>
+<body>
+
+<div class="g" id="logo"><div class="w"><b>MR-26</b><span>BOTANICAL PREPARATION</span></div></div>
+<div class="g" id="tag-khairul"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Dr. Khairul</div><div class="r">PhD · Pensyarah</div></div></div>
+<div class="g" id="tag-fiza"><div class="tag"><div class="k">TEKNOLOGI METABOLIC RESET™</div></div></div>
+<div class="g" id="tag-fiza-n"><div class="tag"><div class="k hid">TEKNOLOGI METABOLIC RESET™</div><div class="n">4 bahan <span>bekerja serentak</span></div></div></div>
+
+<div class="g cov" id="cov-w11"><div class="panel"><div class="k">BILA METABOLISME TERGANGGU</div></div></div>
+<div class="g" id="t11a"><div class="ct">Insulin resistance<small>Makanan tak dapat digunakan oleh sel</small></div></div>
+<div class="g" id="t11b"><div class="ct">Asyik <span>craving manis</span><small>&amp; karbohidrat, tapi masih rasa tak cukup</small></div></div>
+<div class="g" id="t11c"><div class="ct">"Kunci" sel <span>tak terbuka</span><small>Gula duduk di luar sel, tak jadi tenaga</small></div></div>
+
+<div class="g cov" id="cov-w10"><div class="panel"><div class="k">BAHAGIAN KITA JUGA PENTING</div></div></div>
+<div class="g" id="c10a"><div class="c10" style="left:76px;top:316px"><i>✓</i>Senaman</div></div>
+<div class="g" id="c10b"><div class="c10" style="left:520px;top:316px"><i>✓</i>Suplemen tepat</div></div>
+<div class="g" id="c10c"><div class="c10" style="left:76px;top:386px"><i>✓</i>Tidur cukup</div></div>
+<div class="g" id="c10d"><div class="c10" style="left:520px;top:386px"><i>✓</i>Stres terkawal</div></div>
+
+<div class="g" id="pu-bio"><div class="pill" style="top:240px"><i>4</i>bioaktif <span>dalam 1 kapsul</span></div></div>
+<div class="g" id="pu-insulin"><div class="pill" style="top:322px"><i>✓</i>Bantu kurangkan <span>rintangan insulin</span></div></div>
+<div class="g" id="pu-tenaga"><div class="pill" style="top:404px"><i>✓</i>Gula masuk sel <span>jadi tenaga</span></div></div>
+
+<div class="g light" id="hook">
+  <div class="kick" id="hk"><span>APA SEBENARNYA</span></div>
+  <div class="abs h1" id="hq">TEKNOLOGI<br><span class="red">METABOLIC<br>RESET™</span></div>
+  <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+  <div class="abs hero" id="hh"><img src="assets/ico-3.png" alt=""></div>
+  <div class="qm" id="q1" style="left:90px;top:820px">?</div>
+  <div class="qm" id="q2" style="left:110px;top:1120px;font-size:120px">?</div>
+  <div class="qm" id="q3" style="left:880px;top:800px;font-size:130px">?</div>
+  <img class="abs pack" id="hp" src="assets/pack-crop.png" alt="">
+  <div class="bar nama" id="hn">SEKADAR NAMA, ATAU ADA MAKSUD?</div>
+  <div class="bar jom" id="hj">JOM KITA FAHAM</div>
+</div>
+
+<div class="g light" id="konsep">
+  <div class="kick" id="kk"><span>JADI, APA ITU</span></div>
+  <div class="abs h1" id="kh">METABOLIC<br><span class="red">RESET™?</span></div>
+  <div class="abs sub" id="ks">Konsep formulasi MR-26 yang menyokong<br>beberapa aspek metabolik <b>secara serentak</b></div>
+  <div class="row" id="a1" style="top:770px"><div class="i">1</div>Metabolisme gula</div>
+  <div class="row" id="a2" style="top:878px"><div class="i">2</div>Sensitiviti insulin</div>
+  <div class="row" id="a3" style="top:986px"><div class="i">3</div>Perlindungan antioksidan</div>
+  <div class="row" id="a4" style="top:1094px"><div class="i">4</div>Kesihatan salur darah</div>
+  <div class="bar lbl" id="kl">GABUNGAN 4 BAHAN</div>
+  <div class="ings">
+    <div class="ing" id="i1"><img src="assets/ing-maxicuma.png" alt=""><b>Maxicuma™<span>Kunyit</span></b></div>
+    <div class="ing" id="i2"><img src="assets/ing-gingeren.png" alt=""><b>Gingeren™<span>Halia</span></b></div>
+    <div class="ing" id="i3"><img src="assets/ing-bittermelon.png" alt=""><b>Peria Katak<span>Bitter Melon</span></b></div>
+    <div class="ing" id="i4"><img src="assets/ing-vitc.png" alt=""><b>Vitamin C<span>Liposomal</span></b></div>
+  </div>
+</div>
+
+<div class="g light" id="penutup">
+  <div class="kick" id="pk"><span>METABOLIC RESET™</span></div>
+  <div class="abs h1" id="ph">BUKAN JANJI<br><span class="red">SEGERA</span></div>
+  <div class="bar kon" id="pc">SOKONGAN YANG PERLUKAN KONSISTEN</div>
+  <img class="abs pack" id="pp" src="assets/pack-crop.png" alt="">
+  <div class="dose" id="d1"><b>2 KAPSUL</b><span>PAGI</span></div>
+  <div class="dose" id="d2"><b>2 KAPSUL</b><span>MALAM</span></div>
+  <div class="chk" id="pg"><div class="i">+</div><div class="t">Pemakanan &amp; gaya hidup<span>yang dijaga</span></div></div>
+  <div class="bar hari" id="ps">AMALAN SEHINGGA 60 HARI</div>
+  <div class="chk" id="pu"><div class="i">i</div><div class="t">Sedang makan ubat?<span>Teruskan nasihat doktor anda</span></div></div>
+</div>
+
+<script>
+  const G = new URLSearchParams(location.search).get('g') || 'hook';
+  document.getElementById(G).style.display = 'block';
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const bo = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const p = (t, s, d, e = eo) => e(clamp((t - s) / d));
+  const set = (el, { x = 0, y = 0, s = 1, r = 0, o = 1, pre = '' } = {}) => { el.style.transform = `${pre} translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity = o; };
+  const rise = (el, t, st, d = 50) => { const k = p(t, st, .5); set(el, { y: (1 - k) * d, o: k }); };
+  const pop = (el, t, st, pre = '') => { const k = p(t, st, .45, bo); set(el, { pre, s: .6 + .4 * k, o: p(t, st, .15) }); };
+  const slide = (el, t, st, dx = 300) => { const k = p(t, st, .5, bo); set(el, { x: (1 - k) * dx, o: p(t, st, .2) }); };
+
+  // word start times (s) from the ElevenLabs timestamps of each voiceover
+  const T = {
+    hook:    { k: 0, h1: .16, reset: 2.48, mr: 4.32, nama: 5.68, jom: 9.04, dur: 10.53 },
+    konsep:  { k: .08, h1: .8, sub: 2.88, a: [9.6, 11.12, 12.8, 14.48], lbl: 16.48, i: [19.48, 20.56, 21.56, 22.64], dur: 24.95 },
+    penutup: { k: .16, h1: 2.16, kon: 3.92, d1: 6.88, d2: 8.24, gaya: 9.52, hari: 12.96, ubat: 16.8, dur: 20.46 },
+  };
+  function render(t) {
+    if (G === 'hook') {
+      const k = T.hook;
+      rise($('#hk'), t, k.k, 20); pop($('#hq'), t, k.h1);
+      // the reset "button" lands, then is pressed on "Metabolic Reset" and keeps turning
+      const kh = p(t, .5, .6, bo);
+      const press = t > k.reset ? 1 - .08 * Math.sin(clamp((t - k.reset) / .35) * Math.PI) : 1;
+      set($('#hh'), { s: (.5 + .5 * kh) * press, r: t * 14, o: p(t, .5, .2) });
+      [['#r1', 0], ['#r2', .35]].forEach(([id, d]) => {
+        const kr = clamp((t - k.reset - d) / 1.1);
+        set($(id), { s: 1 + .45 * eo(kr), o: kr > 0 && kr < 1 ? .7 * (1 - kr) : 0 });
+      });
+      const qOut = 1 - p(t, k.mr - .3, .3);
+      [['#q1', .8, -14], ['#q2', 1.05, 12], ['#q3', 1.3, 18]].forEach(([id, st, r]) => {
+        const kk = p(t, st, .45, bo); set($(id), { s: .3 + .7 * kk, r: r + Math.sin(t * 2.4 + st * 5) * 6, y: Math.sin(t * 1.8 + st) * 8, o: p(t, st, .15) * qOut });
+      });
+      const kp = p(t, k.mr, .5, bo); set($('#hp'), { x: (1 - kp) * 260, r: 6 * (1 - kp), o: p(t, k.mr, .2) });
+      pop($('#hn'), t, k.nama, 'translateX(-50%)');
+      pop($('#hj'), t, k.jom, 'translateX(-50%)');
+    }
+    if (G === 'konsep') {
+      const k = T.konsep;
+      rise($('#kk'), t, k.k, 20); pop($('#kh'), t, k.h1);
+      rise($('#ks'), t, k.sub, 30);
+      k.a.forEach((st, i) => slide($('#a' + (i + 1)), t, st, i % 2 ? 320 : -320));
+      pop($('#kl'), t, k.lbl, 'translateX(-50%)');
+      k.i.forEach((st, i) => pop($('#i' + (i + 1)), t, st - .1));
+    }
+    if (G === 'penutup') {
+      const k = T.penutup;
+      rise($('#pk'), t, k.k, 20); pop($('#ph'), t, k.h1);
+      pop($('#pc'), t, k.kon, 'translateX(-50%)');
+      const kp = p(t, k.d1 - .2, .5); set($('#pp'), { y: (1 - kp) * 160, o: kp });
+      slide($('#d1'), t, k.d1, 300); slide($('#d2'), t, k.d2, 300);
+      rise($('#pg'), t, k.gaya, 40);
+      pop($('#ps'), t, k.hari, 'translateX(-50%)');
+      rise($('#pu'), t, k.ubat, 40);
+    }
+  }
+  window.DURATION = (T[G] || {}).dur || 0;
+  window.render = render;
+  render(0);
+</script>
+</body>
+</html>
