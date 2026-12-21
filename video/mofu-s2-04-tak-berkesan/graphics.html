@@ -81,9 +81,35 @@
   html.v .tag .k { font-size: 27px; padding: 9px 16px 8px; }
   html.v .tag .n { font-size: 46px; padding: 10px 20px 9px; border-radius: 12px; }
   html.v .tag .r { font-size: 27px; padding: 7px 14px; }
-  html.v .pill { right: auto; left: 30px; margin-top: 1230px; font-size: 38px; padding: 12px 28px 12px 12px; }
+  html.v .pill { margin-top: 360px; font-size: 36px; padding: 12px 26px 12px 12px; }  /* same place on the footage as in 1:1 (crop y 360) */
   html.v .pill i { width: 58px; height: 58px; font-size: 32px; }
   html.v #logo .w { top: 48px; }
+  #cov-wawi .panel { position: absolute; left: 60px; top: 176px; width: 960px; height: 390px; background: #fff; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,.22);
+    padding: 34px 40px; display: flex; flex-direction: column; gap: 10px; }
+  #cov-wawi .panel .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; padding: 8px 16px 7px; border-radius: 8px; }
+  #cov-wawi .panel .n { font-size: 62px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; }
+  #cov-wawi .panel .r { font-size: 28px; font-weight: 700; color: #666; }
+  #cov-wawi .panel .q { margin-top: 10px; font-size: 40px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+  #cov-wawi .panel .q span { color: var(--red); }
+  html.v #hook .q { top: 300px; font-size: 112px; }
+  html.v #q1 { left: 100px !important; top: 720px !important; } html.v #q2 { left: 850px !important; top: 680px !important; } html.v #q3 { left: 880px !important; top: 980px !important; }
+  html.v #hook .pack { left: 230px; top: 720px; width: 620px; }
+  html.v #hook .ragu { top: 1410px; font-size: 52px; padding: 14px 34px 12px; }
+  html.v #skeptikal .kick { top: 270px; }
+  html.v #skeptikal .h1 { top: 330px; font-size: 92px; }
+  html.v #c1 { top: 510px !important; left: 90px !important; width: 900px !important; }
+  html.v #k1 { top: 470px !important; right: 60px !important; font-size: 38px; }
+  html.v #c2 { top: 930px !important; left: 120px !important; width: 840px !important; }
+  html.v #skeptikal .next { top: 1420px; font-size: 48px; }
+  html.v #jaminan .kick { top: 280px; }
+  html.v #jaminan .h1 { top: 340px; font-size: 80px; line-height: 1; }
+  br.vb { display: none; } html.v br.vb { display: inline; }
+  html.v #jaminan .pack { left: 30px; top: 620px; width: 520px; }
+  html.v .shield { left: 580px; top: 540px; }
+  html.v .badge { width: 840px; left: 120px !important; }
+  html.v #b1 { top: 1090px !important; } html.v #b2 { top: 1230px !important; }
+  html.v .badge .t { font-size: 36px; } html.v .badge .t span { font-size: 26px; }
+  html.v #jaminan .fine { top: 1385px; left: 60px; width: 960px; font-size: 28px; line-height: 1.25; }
 /*V916*/
 </style>
 </head>
@@ -94,6 +120,7 @@
 <div class="g" id="tag-anita"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Mas Anita</div></div></div>
 <div class="g" id="tag-noraini"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Noraini</div></div></div>
 <div class="g" id="tag-wawi"><div class="tag"><div class="k">APA KATA DOKTOR</div><div class="n">Dr. Wawi</div><div class="r">Medical Doctor (MD)</div></div></div>
+<div class="g" id="cov-wawi"><div class="panel"><div class="k">APA KATA DOKTOR</div><div class="n">Dr. Wawi</div><div class="r">Medical Doctor (MD)</div><div class="q">Apa berlaku bila metabolisme <span>dah stabil?</span></div></div></div>
 <div class="g" id="p-sijil"><div class="pill" style="top:150px"><i>✓</i>Periksa <span>sijil &amp; kandungan</span></div></div>
 <div class="g" id="p-turun"><div class="pill" style="top:232px"><i>✓</i>Bacaan 10 → 9 <span>terus menurun</span></div></div>
 <div class="g" id="p-cuba"><div class="pill" style="top:150px"><i>✓</i>Kurang bangun <span>malam</span></div></div>
@@ -122,7 +149,7 @@
 
 <div class="g" id="jaminan">
   <div class="kick" id="jk"><span>MASIH RAGU-RAGU?</span></div>
-  <div class="abs h1" id="jh">PAKEJ 4 PERCUMA 2 DATANG DENGAN</div>
+  <div class="abs h1" id="jh">PAKEJ 4 PERCUMA 2 <br class="vb">DATANG DENGAN</div>
   <img class="abs pack" id="jp" src="assets/pack-crop.png" alt="">
   <div class="shield" id="js">
     <svg viewBox="0 0 420 470" aria-hidden="true"><path d="M210 10 L395 70 V215 C395 335 315 420 210 460 C105 420 25 335 25 215 V70 Z" fill="#fff" stroke="#ffd400" stroke-width="14"/></svg>

@@ -85,9 +85,33 @@
   html.v .tag .k { font-size: 27px; padding: 9px 16px 8px; }
   html.v .tag .n { font-size: 46px; padding: 10px 20px 9px; border-radius: 12px; }
   html.v .tag .r { font-size: 27px; padding: 7px 14px; }
-  html.v .pill { right: auto; left: 30px; margin-top: 1230px; font-size: 38px; padding: 12px 28px 12px 12px; }
+  html.v .pill { margin-top: 360px; font-size: 36px; padding: 12px 26px 12px 12px; }  /* same place on the footage as in 1:1 (crop y 360) */
   html.v .pill i { width: 58px; height: 58px; font-size: 32px; }
   html.v #logo .w { top: 48px; }
+  br.vb { display: none; } html.v br.vb { display: inline; }
+  html.v #hook .q { top: 270px; font-size: 104px; }
+  html.v #hc1 { left: -20px !important; top: 540px !important; width: 560px !important; }
+  html.v #hc2 { left: 620px !important; top: 520px !important; width: 450px !important; }
+  html.v #hc3 { left: -10px !important; top: 1010px !important; width: 500px !important; }
+  html.v #hc4 { left: 600px !important; top: 1070px !important; width: 470px !important; }
+  html.v #hook .pack { left: 300px; top: 760px; width: 480px; }
+  html.v #hook .tanya { top: 1410px; font-size: 48px; padding: 14px 34px 12px; }
+  html.v .sec .kick { top: 270px; }
+  html.v .sec .h1 { top: 330px; font-size: 92px; }
+  html.v #th { top: 330px !important; font-size: 84px !important; line-height: .98; }
+  html.v .row { left: 110px; width: 860px; flex-direction: column; align-items: stretch; gap: 12px; }
+  html.v .shot { width: 100%; }
+  html.v #gula .row { left: 110px; width: 860px; }
+  html.v #tekanan .row, html.v #harian .row { left: 200px; width: 680px; }
+  html.v .stat { display: flex; align-items: baseline; justify-content: center; gap: 16px; padding: 12px 18px; }
+  html.v .stat span, html.v .stat small { white-space: nowrap; }
+  html.v .stat span { font-size: 22px; } html.v .stat b { font-size: 50px; } html.v .stat small { font-size: 20px; }
+  html.v .next { font-size: 44px; padding: 12px 32px 10px; }
+  html.v #penutup .kick { top: 280px; }
+  html.v #penutup .h1 { top: 340px; font-size: 82px; }
+  html.v #penutup .pack { left: 290px; top: 590px; width: 500px; }
+  html.v .badge { left: 120px; width: 840px; }
+  html.v #bd1 { top: 1110px !important; } html.v #bd2 { top: 1260px !important; }
 /*V916*/
 </style>
 </head>
@@ -127,7 +151,7 @@
 
 <div class="g light sec" id="tekanan">
   <div class="kick" id="tk"><span>02 · 3 SERANGKAI</span></div>
-  <div class="abs h1" id="th" style="font-size:62px;top:104px">TEKANAN DARAH <span class="red">&amp; KOLESTEROL</span></div>
+  <div class="abs h1" id="th" style="font-size:62px;top:104px">TEKANAN DARAH <br class="vb"><span class="red">&amp; KOLESTEROL</span></div>
   <div class="row" id="t1" style="top:205px"><div class="shot"><img src="assets/b1.png" alt=""></div><div class="stat"><span>TEKANAN DARAH</span><b>150 → <em>117</em></b><small>bacaan atas</small></div></div>
   <div class="row" id="t2" style="top:572px"><div class="shot"><img src="assets/b2.png" alt=""></div><div class="stat"><span>TEKANAN DARAH</span><b>140+ → <em>&lt;135</em></b><small>bacaan atas</small></div></div>
   <div class="row" id="t3" style="top:722px"><div class="shot"><img src="assets/k1.png" alt=""></div><div class="stat"><span>KOLESTEROL</span><b>7.2 → <em>5.2</em></b><small>mmol/L</small></div></div>
@@ -186,7 +210,15 @@
     harian:  { c1: 4.32, c2: 8.8, c3: 11.2, next: 13.68, dur: 15.65 },
     penutup: { h1: 0, b1: 5.52, b2: 9.52, dur: 12.3 },
   };
+  const V = document.documentElement.classList.contains('v');
+  if (V) document.querySelectorAll('.wall').forEach(w => { w.innerHTML = w.innerHTML.repeat(3); });
+  function stack(sec) {
+    const h = sec.querySelector('.h1'); let y = h.offsetTop + h.offsetHeight + 40;
+    sec.querySelectorAll('.row').forEach(r => { r.style.top = y + 'px'; y += r.offsetHeight + 28; });
+    const n = sec.querySelector('.next'); if (n) n.style.top = (y + 4) + 'px';
+  }
   function render(t) {
+    if (V && ['gula', 'tekanan', 'harian'].includes(G)) stack($('#' + G));
     if (G === 'hook') {
       const k = T.hook;
       pop($('#hq'), t, k.q);
@@ -206,7 +238,7 @@
     if (G === 'penutup') {
       const k = T.penutup;
       // slow drifting wall of real comments in the background
-      set($('#w1'), { y: -t * 38 }); set($('#w2'), { y: -260 + t * 30 }); set($('#w3'), { y: -t * 46 });
+      set($('#w1'), { y: -t * 38 }); set($('#w2'), { y: (V ? -900 : -260) + t * 30 }); set($('#w3'), { y: -t * 46 });
       rise($('#pk'), t, 0, 20); pop($('#ph'), t, k.h1 + .2);
       const kp = p(t, k.b1, .6); set($('#pp'), { y: (1 - kp) * 220, o: kp });
       const kb1 = p(t, k.b1 + .2, .5, bo); set($('#bd1'), { x: (1 - kb1) * 260, s: .92 + .08 * kb1, o: p(t, k.b1 + .2, .2) });

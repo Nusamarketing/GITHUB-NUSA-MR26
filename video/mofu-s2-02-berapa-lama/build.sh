@@ -73,7 +73,7 @@ clip 05-anita     anita-iv.mp4      113.28 117.82  380       logo:0:end  tag-ani
 clip 06-anita2    anita-iv.mp4      129.30 133.28  380       logo:0:end
 clip 07-user      ad13.mp4           25.25  31.35  420/0.25      logo:0:end  tag-user:0.2:end  c-minggu1:0.1:3.3  c-bulan15:3.4:end
 clip 08-user2     ad13.mp4           39.35  45.00  420       logo:0:end
-clip 09-wawi      wawi3.mp4         161.55 174.55  270       logo:0:end  tag-wawi:0.2:4
+clip 09-wawi      wawi3.mp4         161.55 174.55  270       logo:0:end  v:logo:0:end  tag-wawi:0.2:4
 gfx  10-penutup   gfx-penutup.mp4    vo-penutup.mp3  0.00 "$P" "$(tot "$P")"
 
 OVF="scale=1080:1080,setsar=1,fps=30"

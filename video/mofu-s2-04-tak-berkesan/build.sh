@@ -70,7 +70,7 @@ clip 02-razin      razin-iv.mp4      248.50 270.04  360   logo:0:end  tag-razin:
 clip 03-anita      anita-iv.mp4       43.00  54.90  380   logo:0:end  tag-anita:0.2:4  p-cuba:7.3:end  p-letih:9.6:end
 clip 04-noraini    noraini-ugc.mp4    56.88  69.95  330   logo:0:end  tag-noraini:0.2:4  p-magic:3.1:end
 gfx  05-skeptikal  gfx-skeptikal.mp4  vo-skeptikal.mp3  0.00 "$SK" "$(tot "$SK")"
-clip 06-wawi       wawifaq.mp4        33.40  50.95  510   logo:0:end  tag-wawi:0.2:4.4  p-insulin:11.1:end  p-stabil:16.0:end
+clip 06-wawi       wawifaq.mp4        33.40  50.95  510   logo:0:end  1:tag-wawi:0.2:4.4  v:cov-wawi:0:7.0  p-insulin:11.1:end  p-stabil:16.0:end
 gfx  07-jaminan    gfx-jaminan.mp4    vo-jaminan.mp3    0.00 "$J"  "$(tot "$J")"
 
 OVF="scale=1080:1080,setsar=1,fps=30"

@@ -68,9 +68,9 @@ H=$(vlen vo-hook.mp3); U=$(vlen vo-pengguna.mp3); P=$(vlen vo-penutup.mp3)
 echo "cutting segments"
 gfx  01-hook       gfx-hook.mp4       vo-hook.mp3       0.00 "$H"  "$(tot "$H")"
 clip 02-fiza       fiza6.mp4          48.94  91.76  360   tag-i1:0.2:11.1  tag-i2:11.3:21.8  tag-i3:21.95:29.4  tag-i4:29.55:end
-clip 03-wawi       wawi2.mp4           0.00  22.18  250   logo:0:end  tag-wawi:0.2:4.4  p-bio:0.6:end  p-insulin:11.1:end  p-tenaga:19.5:end
+clip 03-wawi       wawi2.mp4           0.00  22.18  250   logo:0:end  v:logo:0:end  1:tag-wawi:0.2:4.4  1:p-bio:0.6:end  1:p-insulin:11.1:end  1:p-tenaga:19.5:end  v:pu-bio:0.6:end  v:pu-insulin:11.1:end  v:pu-tenaga:19.5:end
 gfx  04-pengguna   gfx-pengguna.mp4   vo-pengguna.mp3   0.00 "$U"  "$(tot "$U")"
-clip 05-razin      razin-ugc.mp4       0.00   7.64  522/0.33  logo:0:end  tag-razin:0:end  p-turun:5.9:end
+clip 05-razin      razin-ugc.mp4       0.00   7.64  522/0.33  logo:0:end  1:tag-razin:0:end  1:p-turun:5.9:end  v:cov-razin:0:end
 clip 06-anita      anita-ugc.mp4      71.22  81.50  360   logo:0:end  tag-anita:0.2:4  p-kebas:7.56:end
 clip 07-rashimah   rashimah-iv.mp4   106.66 124.00  380   logo:0:end  tag-rashimah:0.2:4  p-letih:7.2:end  p-sakit:15.64:end
 gfx  08-penutup    gfx-penutup.mp4    vo-penutup.mp3    0.00 "$P"  "$(tot "$P")"

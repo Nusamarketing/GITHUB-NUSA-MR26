@@ -72,8 +72,8 @@ gfx  03-gula      gfx-gula.mp4       vo-gula.mp3     0.00 "$GU" "$(tot "$GU")"
 clip 04-user      ad13.mp4            6.40  16.33  420/0.2   logo:0:end  tag-user:0.2:end
 gfx  05-tekanan   gfx-tekanan.mp4    vo-tekanan.mp3  0.00 "$TK" "$(tot "$TK")"
 gfx  06-harian    gfx-harian.mp4     vo-harian.mp3   0.00 "$HR" "$(tot "$HR")"
-clip 07-wawi      wawi3.mp4          20.02  26.30  270       logo:0:end  tag-wawi:0.1:3.2  p-tenaga:0.4:end  p-segar:4.6:end
-clip 08-wawi2     wawi3.mp4          34.96  45.33  270       logo:0:end  p-radang:1.9:end  p-sihat:8.1:end
+clip 07-wawi      wawi3.mp4          20.02  26.30  270/0.07       logo:0:end  v:logo:0:end  tag-wawi:0.1:3.2  p-tenaga:0.4:end  p-segar:4.6:end
+clip 08-wawi2     wawi3.mp4          34.96  45.33  270/0.04       logo:0:end  v:logo:0:end  p-radang:1.9:end  p-sihat:8.1:end
 clip 09-fiza      fiza6.mp4         104.18 112.95  360/0.05  logo:0:end  tag-fiza:0.2:end
 gfx  10-penutup   gfx-penutup.mp4    vo-penutup.mp3  0.00 "$P"  "$(tot "$P")"
 

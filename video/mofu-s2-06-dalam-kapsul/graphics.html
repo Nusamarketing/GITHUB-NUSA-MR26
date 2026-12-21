@@ -85,9 +85,41 @@
   html.v .tag .k { font-size: 27px; padding: 9px 16px 8px; }
   html.v .tag .n { font-size: 46px; padding: 10px 20px 9px; border-radius: 12px; }
   html.v .tag .r { font-size: 27px; padding: 7px 14px; }
-  html.v .pill { right: auto; left: 30px; margin-top: 1230px; font-size: 38px; padding: 12px 28px 12px 12px; }
+  html.v .pill { margin-top: 360px; font-size: 36px; padding: 12px 26px 12px 12px; }  /* same place on the footage as in 1:1 (crop y 360) */
   html.v .pill i { width: 58px; height: 58px; font-size: 32px; }
   html.v #logo .w { top: 48px; }
+  .cov .panel { position: absolute; left: 40px; top: 222px; width: 980px; height: 320px; background: #fff; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,.25);
+    padding: 34px 40px; display: flex; flex-direction: column; gap: 12px; }
+  .cov .panel .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; padding: 8px 16px 7px; border-radius: 8px; }
+  .cov .panel .n { font-size: 64px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; }
+  .cov .panel .q { font-size: 40px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+  .cov .panel .q span { color: var(--green); }
+  html.v .pill.up { margin-top: 90px; }
+  html.v #hook .q { top: 270px; font-size: 112px; line-height: .93; }
+  br.vb { display: none; } html.v br.vb { display: inline; }
+  html.v #q1 { left: 100px !important; top: 690px !important; } html.v #q2 { left: 860px !important; top: 650px !important; } html.v #q3 { left: 880px !important; top: 990px !important; }
+  html.v #hook .pack { left: 250px; top: 730px; width: 580px; }
+  html.v .mini { width: 240px; } html.v .mini img { width: 190px; height: 190px; } html.v .mini b { font-size: 30px; } html.v .mini b span { font-size: 23px; }
+  html.v #m1 { left: 25px !important; top: 650px !important; } html.v #m2 { left: 25px !important; top: 980px !important; }
+  html.v #m3 { left: 815px !important; top: 650px !important; } html.v #m4 { left: 815px !important; top: 980px !important; }
+  html.v #hook .rasa { top: 1330px; font-size: 48px; }
+  html.v #hook .jom { top: 1445px; font-size: 58px; }
+  html.v #pengguna .kick { top: 300px; }
+  html.v #pengguna .h1 { top: 370px; font-size: 132px; }
+  html.v .row3 { left: 140px; width: 800px; font-size: 48px; padding: 20px 26px; }
+  html.v .row3 .i { width: 72px; height: 72px; font-size: 38px; }
+  html.v #u1 { top: 760px !important; } html.v #u2 { top: 905px !important; } html.v #u3 { top: 1050px !important; }
+  html.v #penutup .kick { top: 270px; }
+  html.v #penutup .h1 { top: 330px; font-size: 100px; }
+  html.v .ings { top: 465px; flex-wrap: wrap; gap: 30px 80px; padding: 0 140px; }
+  html.v .ing { width: 360px; } html.v .ing img { width: 190px; height: 190px; }
+  html.v .ing b { font-size: 36px; } html.v .ing b span { font-size: 26px; }
+  html.v #mrt { top: 1090px; font-size: 42px; }
+  html.v .chk { top: 1190px; left: 90px; width: 900px; }
+  html.v .chk .t { font-size: 38px; } html.v .chk .t span { font-size: 27px; }
+  html.v #penutup .pack { left: 170px; top: 1320px; width: 250px; }
+  html.v #penutup .dose { left: 450px; top: 1360px; }
+  html.v #penutup .fine { top: 1572px; font-size: 28px; }
 /*V916*/
 </style>
 </head>
@@ -102,6 +134,10 @@
 <div class="g" id="tag-razin"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Razin Deman</div></div></div>
 <div class="g" id="tag-anita"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Mas Anita</div></div></div>
 <div class="g" id="tag-rashimah"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Rashimah Bee</div></div></div>
+<div class="g cov" id="cov-razin"><div class="panel"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Razin Deman</div><div class="q">Bacaan gula turun <span>10 → 6 dalam sebulan</span></div></div></div>
+<div class="g" id="pu-bio"><div class="pill up" style="top:150px"><i>4</i>bioaktif <span>dalam 1 kapsul</span></div></div>
+<div class="g" id="pu-insulin"><div class="pill up" style="top:232px"><i>✓</i>Bantu kurangkan <span>rintangan insulin</span></div></div>
+<div class="g" id="pu-tenaga"><div class="pill up" style="top:314px"><i>✓</i>Gula masuk sel <span>jadi tenaga</span></div></div>
 <div class="g" id="p-bio"><div class="pill" style="top:150px"><i>4</i>bioaktif <span>dalam 1 kapsul</span></div></div>
 <div class="g" id="p-insulin"><div class="pill" style="top:232px"><i>✓</i>Bantu kurangkan <span>rintangan insulin</span></div></div>
 <div class="g" id="p-tenaga"><div class="pill" style="top:314px"><i>✓</i>Gula masuk sel <span>jadi tenaga</span></div></div>
@@ -111,7 +147,7 @@
 <div class="g" id="p-sakit"><div class="pill" style="top:232px"><i>✓</i>Sakit-sakit badan <span>berkurangan</span></div></div>
 
 <div class="g light" id="hook">
-  <div class="abs q" id="hq">APA YANG ADA DALAM<br><span class="red">KAPSUL MR-26?</span></div>
+  <div class="abs q" id="hq">APA YANG ADA <br class="vb">DALAM<br><span class="red">KAPSUL MR-26?</span></div>
   <div class="qm" id="q1" style="left:120px;top:360px">?</div>
   <div class="qm" id="q2" style="left:850px;top:330px">?</div>
   <div class="qm" id="q3" style="left:880px;top:560px;font-size:100px">?</div>
