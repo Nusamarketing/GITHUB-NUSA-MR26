@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 MOFU Siri 2 #11 — Kenapa MR-26 fokus kesihatan metabolik dalam konteks 3 serangkai — grafik (9:16)</title>
+<!--
+  1080x1920 (9:16). ?g=<name>
+    hook    animated: "Kencing manis, darah tinggi, kolesterol. Kenapa tiga masalah ni selalu datang bersama?
+            Dan kenapa MR-26 fokus pada kesihatan metabolik?" (vo-hook.mp3)
+    bridge  animated: "Kenapa metabolisme?" card between the testimonials and the explanation (music only)
+    cta     animated: jaga kesihatan metabolik & 3 serangkai, tekan butang di bawah (vo-cta.mp3)
+    static transparent overlays on the full vertical source frame: per-user tags, reading cards and chips,
+    Dr Wawi panel/pills, Fiza tag. The testimonial clips have burned-in captions, so overlays avoid their caption band.
+-->
+<style>
+  @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
+  @font-face { font-family: "MR"; src: local("Inter Display ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MR"; src: local("Inter Display Bold"); font-weight: 700; }
+  @font-face { font-family: "MR"; src: local("Inter Display SemiBold"); font-weight: 600; }
+  :root { --red: #d0161f; --ink: #1d1d1f; --navy: #1f2a56; --green: #18a058; --gold: #ffd400; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  body { font-family: "MR", "Inter", sans-serif; color: var(--ink); }
+  .g { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .red { color: var(--red); }
+  .sc { position: absolute; inset: 0; }
+  .kick { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .kick span { background: var(--red); color: #fff; font-size: 32px; font-weight: 900; letter-spacing: 5px; padding: 11px 24px; border-radius: 12px; }
+  .light { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f2f2f3 55%, #e3e3e6 100%); overflow: hidden; }
+  .dark { background: radial-gradient(ellipse at 50% 30%, #2a3870 0%, #18214a 55%, #0e1430 100%); overflow: hidden; color: #fff; }
+  .h1 { left: 0; width: 1080px; text-align: center; font-weight: 900; letter-spacing: -3px; line-height: .98; }
+  .bar { position: absolute; left: 50%; color: #fff; font-weight: 900; border-radius: 18px; white-space: nowrap; }
+  .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 42px; font-weight: 800; color: var(--navy); }
+  .dark .sub { color: #c9d2f5; }
+
+  /* static overlays */
+  #logo .w { position: absolute; right: 34px; top: 48px; text-align: right; color: var(--navy); padding: 10px 14px 8px; background: rgba(255,255,255,.82); border-radius: 12px; }
+  #logo .w b { display: block; font-size: 50px; font-weight: 900; letter-spacing: -2px; line-height: .9; }
+  #logo .w span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; margin-top: 3px; }
+  .tag { position: absolute; left: 30px; top: 240px; display: flex; flex-direction: column; gap: 8px; }
+  .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 27px; font-weight: 800; letter-spacing: 2px; padding: 9px 16px 8px; border-radius: 8px; }
+  .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 46px; font-weight: 900; padding: 10px 20px 9px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+  .tag .n span { color: var(--red); }
+  .tag .r { align-self: flex-start; background: rgba(255,255,255,.92); color: #444; font-size: 27px; font-weight: 700; padding: 7px 14px; border-radius: 8px; }
+  .hid { visibility: hidden; }
+  .pill { position: absolute; right: 30px; display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 40px; padding: 12px 26px 12px 12px;
+    box-shadow: 0 12px 26px rgba(0,0,0,.22); font-size: 36px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+  .pill i { width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 32px; flex: none; }
+  .pill span { color: var(--red); }
+  .stat { position: absolute; left: 30px; top: 1120px; width: 560px; background: #fff; border-radius: 24px; padding: 18px 26px 16px; box-shadow: 0 16px 34px rgba(0,0,0,.25); }
+  .stat .k { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--navy); }
+  .stat .v { display: flex; align-items: center; gap: 18px; margin-top: 4px; font-size: 96px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  .stat .v .a { color: #9a9aa0; }
+  .stat .v .ar { font-size: 64px; color: var(--ink); }
+  .stat .v .b { color: var(--green); }
+  .stat .v small { font-size: 40px; letter-spacing: 0; color: var(--navy); align-self: flex-end; margin-bottom: 10px; }
+  .gy { position: absolute; left: 30px; top: 1312px; display: flex; gap: 12px; align-items: center; background: var(--navy); color: #fff; border-radius: 40px; padding: 10px 24px 10px 10px;
+    font-size: 32px; font-weight: 900; box-shadow: 0 12px 26px rgba(0,0,0,.25); white-space: nowrap; }
+  .gy i { width: 50px; height: 50px; border-radius: 50%; background: var(--green); font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 30px; flex: none; }
+  .gy.bad i { background: var(--red); }
+  .rc { position: absolute; left: 8px; background: #fff; border-radius: 24px; padding: 18px 28px 16px; box-shadow: 0 16px 34px rgba(0,0,0,.25); }
+  .rc .k { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--red); }
+  .rc .v { display: flex; align-items: center; gap: 18px; margin-top: 2px; font-size: 104px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  .rc .v .a { color: #9a9aa0; } .rc .v .ar { font-size: 68px; } .rc .v .b { color: var(--green); }
+  .rc .s { margin-top: 8px; font-size: 32px; font-weight: 800; color: var(--navy); }
+  .rc .s b { display: inline-flex; width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: #fff; align-items: center; justify-content: center; font-size: 26px; margin-right: 10px; vertical-align: -6px; }
+  .rc .q { font-size: 62px; font-weight: 900; letter-spacing: -1px; line-height: 1.05; color: var(--ink); margin-top: 6px; }
+  .rc .q span { color: var(--green); }
+  .rc .h { font-size: 64px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.02; margin-top: 4px; }
+
+  /* problem (dark) */
+  #problem .kick { top: 300px; }
+  #problem .kick span { background: #fff; color: var(--navy); }
+  .meter { position: absolute; left: 340px; top: 780px; width: 400px; height: 560px; border-radius: 60px; background: linear-gradient(180deg, #f4f5f8, #cfd3de); box-shadow: 0 30px 60px rgba(0,0,0,.4); }
+  .meter .scr { position: absolute; left: 50px; top: 60px; width: 300px; height: 230px; border-radius: 24px; background: #1b2a1f; color: #8cf5a8; font-size: 120px; font-weight: 900; text-align: center; line-height: 230px; letter-spacing: 8px; }
+  .meter .bt { position: absolute; left: 150px; top: 360px; width: 100px; height: 100px; border-radius: 50%; background: var(--red); box-shadow: inset 0 -8px 0 rgba(0,0,0,.25); }
+  .chk { position: absolute; left: 140px; display: flex; gap: 26px; align-items: center; font-size: 66px; font-weight: 900; color: #fff; white-space: nowrap; }
+  .chk i { width: 96px; height: 96px; border-radius: 50%; background: var(--green); font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 56px; flex: none; }
+  .bigq { position: absolute; left: 0; width: 1080px; top: 760px; text-align: center; font-size: 520px; font-weight: 900; color: var(--red); line-height: 1; }
+  .circ { position: absolute; width: 430px; height: 430px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    font-size: 54px; font-weight: 900; line-height: 1; color: #fff; mix-blend-mode: normal; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .circ small { display: block; font-size: 30px; font-weight: 700; margin-top: 12px; opacity: .92; }
+  .circ.c1 { background: rgba(208,22,31,.92); }
+  .circ.c2 { background: rgba(58,92,200,.92); }
+  .circ.c3 { background: rgba(230,170,0,.94); color: #1d1d1f; }
+  .ruang { position: absolute; left: 0; width: 1080px; top: 1430px; text-align: center; font-size: 56px; font-weight: 800; line-height: 1.12; color: #fff; }
+  .ruang b { display: inline-block; background: var(--red); padding: 6px 20px 2px; border-radius: 14px; margin-top: 8px; font-weight: 900; font-size: 74px; }
+
+  /* mekanisme */
+  #mekanisme .kick { top: 270px; }
+  .chip { position: absolute; left: 50%; display: flex; gap: 16px; align-items: center; background: #fff; color: var(--navy); border-radius: 60px; padding: 16px 40px 14px; font-size: 52px; font-weight: 900; white-space: nowrap;
+    box-shadow: 0 18px 36px rgba(0,0,0,.15); }
+  .chip span { color: var(--red); }
+  .cell { position: absolute; left: 330px; top: 760px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #fff3f0 0%, #ffd9d3 70%, #ffc7bf 100%);
+    border: 16px solid #f39b8f; }
+  .cell .nuc { position: absolute; left: 330px; top: 200px; width: 170px; height: 170px; border-radius: 50%; background: #f7b4aa; }
+  .cell .lbl { position: absolute; left: 0; width: 100%; top: 470px; text-align: center; font-size: 44px; font-weight: 900; color: #b5453a; letter-spacing: 3px; }
+  .glow { position: absolute; left: 290px; top: 720px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(255,212,0,.55) 0%, rgba(255,212,0,0) 70%); }
+  .lock { position: absolute; left: 290px; top: 1000px; width: 96px; height: 140px; border-radius: 18px; background: var(--navy); border: 6px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,.25); }
+  .lock::after { content: ""; position: absolute; left: 32px; top: 40px; width: 20px; height: 44px; border-radius: 10px; background: #fff; }
+  .lock.open { background: var(--green); }
+  .key { position: absolute; left: 60px; top: 1036px; width: 240px; height: 70px; }
+  .key .head { position: absolute; left: 0; top: 0; width: 70px; height: 70px; border-radius: 50%; border: 18px solid var(--gold); }
+  .key .shaft { position: absolute; left: 62px; top: 26px; width: 170px; height: 18px; background: var(--gold); border-radius: 4px; }
+  .key .t1, .key .t2 { position: absolute; top: 40px; width: 18px; height: 26px; background: var(--gold); }
+  .key .t1 { left: 180px; } .key .t2 { left: 212px; }
+  .key b { position: absolute; left: 0px; top: -62px; font-size: 34px; font-weight: 900; color: #9a7a00; white-space: nowrap; }
+  .glu { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: var(--gold); border: 5px solid #e0a800; color: #6b5200; font-size: 30px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; }
+  .xmark { position: absolute; left: 266px; top: 950px; font-size: 150px; font-weight: 900; color: var(--red); line-height: 1; }
+  .tng { position: absolute; left: 470px; top: 640px; background: var(--gold); color: var(--ink); font-size: 50px; font-weight: 900; padding: 14px 34px 10px; border-radius: 40px; box-shadow: 0 14px 30px rgba(160,120,0,.3); letter-spacing: 2px; }
+  .gauge { position: absolute; left: 70px; top: 1460px; width: 940px; height: 64px; border-radius: 32px; background: #fff; box-shadow: inset 0 0 0 4px #d8d8dd; overflow: hidden; }
+  .gauge i { position: absolute; left: 0; top: 0; height: 100%; background: linear-gradient(90deg, var(--green), var(--gold) 55%, var(--red)); }
+  .gauge-l { position: absolute; left: 70px; top: 1390px; font-size: 40px; font-weight: 900; color: var(--ink); }
+  .gauge-l span { color: var(--red); }
+  .mh { position: absolute; left: 0; width: 1080px; top: 380px; text-align: center; font-size: 92px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  .mh small { display: block; font-size: 44px; font-weight: 800; color: var(--navy); letter-spacing: 0; margin-top: 16px; }
+  .card { position: absolute; left: 70px; width: 940px; background: #fff; border-radius: 30px; padding: 34px 40px 30px; box-shadow: 0 20px 44px rgba(0,0,0,.14); font-size: 46px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+  .card .k { display: inline-block; background: var(--red); color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; padding: 8px 16px 7px; border-radius: 8px; margin-bottom: 16px; }
+  .card b { color: var(--red); font-weight: 900; }
+  .node { position: absolute; width: 360px; height: 220px; border-radius: 30px; background: #fff; box-shadow: 0 18px 36px rgba(0,0,0,.15); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; font-size: 44px; font-weight: 900; line-height: 1.02; }
+  .node small { font-size: 28px; font-weight: 700; color: #666; margin-top: 10px; }
+  .node.n1 { border-top: 14px solid var(--red); } .node.n2 { border-top: 14px solid #3a5cc8; } .node.n3 { border-top: 14px solid #e6aa00; }
+  .ln { position: absolute; height: 10px; background: #c5c8d2; border-radius: 5px; transform-origin: 0 50%; }
+  .ringm { position: absolute; left: 60px; top: 560px; width: 960px; height: 960px; border-radius: 50%; border: 12px dashed var(--green); }
+  .ringl { position: absolute; left: 50%; top: 520px; background: var(--green); color: #fff; font-size: 40px; font-weight: 900; letter-spacing: 3px; padding: 14px 30px 10px; border-radius: 40px; white-space: nowrap; }
+  .med { position: absolute; left: 470px; top: 640px; width: 140px; height: 140px; }
+  .med::before, .med::after { content: ""; position: absolute; background: var(--red); border-radius: 14px; }
+  .med::before { left: 48px; top: 0; width: 44px; height: 140px; } .med::after { left: 0; top: 48px; width: 140px; height: 44px; }
+
+  /* solusi / cta */
+  .pack { position: absolute; filter: drop-shadow(0 24px 30px rgba(0,0,0,.25)); }
+  .tri { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; gap: 18px; }
+  .tri div { background: #fff; border-radius: 40px; padding: 14px 28px 11px; font-size: 38px; font-weight: 900; box-shadow: 0 12px 26px rgba(0,0,0,.14); white-space: nowrap; }
+  .tri div:nth-child(1) { color: var(--red); } .tri div:nth-child(2) { color: #3a5cc8; } .tri div:nth-child(3) { color: #b07f00; }
+  .btn { position: absolute; left: 50%; background: var(--red); color: #fff; font-size: 56px; font-weight: 900; padding: 26px 50px 22px; border-radius: 60px; white-space: nowrap; box-shadow: 0 20px 40px rgba(160,10,20,.35); }
+  .arr { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 140px; font-weight: 900; color: var(--red); line-height: 1; }
+
+  /* nilai */
+  .ings { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; gap: 12px; }
+  .ing { width: 252px; text-align: center; }
+  .ing img { width: 190px; height: 190px; border-radius: 50%; display: block; margin: 0 auto; box-shadow: 0 0 0 7px #fff, 0 16px 28px rgba(0,0,0,.18); }
+  .ing b { display: block; margin-top: 16px; font-size: 32px; font-weight: 900; line-height: 1.05; }
+  .ing b span { display: block; font-size: 25px; font-weight: 700; color: var(--red); margin-top: 4px; }
+  .badge { position: absolute; left: 50%; display: flex; gap: 22px; align-items: center; background: var(--navy); color: #fff; border-radius: 26px; padding: 22px 36px 20px 22px; font-size: 52px; font-weight: 900; white-space: nowrap;
+    box-shadow: 0 18px 36px rgba(20,30,80,.3); }
+  .badge i { width: 84px; height: 84px; border-radius: 50%; background: var(--green); font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 50px; flex: none; }
+  .doc { position: absolute; width: 330px; border-radius: 10px; box-shadow: 0 22px 40px rgba(0,0,0,.25); background: #fff; }
+  .sgsb { position: absolute; left: 50%; top: 1080px; background: var(--red); color: #fff; font-size: 44px; font-weight: 900; padding: 16px 34px 12px; border-radius: 16px; white-space: nowrap; box-shadow: 0 16px 30px rgba(160,10,20,.3); }
+  .row { position: absolute; left: 90px; width: 900px; height: 130px; background: #fff; border-radius: 26px; box-shadow: 0 14px 30px rgba(0,0,0,.12); display: flex; align-items: center; padding: 0 30px; gap: 22px; }
+  .row .n { font-size: 84px; font-weight: 900; color: var(--navy); width: 80px; text-align: center; letter-spacing: -2px; }
+  .row .t { font-size: 44px; font-weight: 900; line-height: 1; flex: 1; }
+  .row .t small { display: block; font-size: 26px; font-weight: 700; color: #777; margin-top: 6px; }
+  .row .ok { background: var(--green); color: #fff; font-size: 30px; font-weight: 900; padding: 12px 20px 9px; border-radius: 12px; letter-spacing: 1px; white-space: nowrap; }
+  .tl { position: absolute; top: 820px; width: 300px; text-align: center; }
+  .tl .ic { width: 220px; height: 220px; margin: 0 auto; border-radius: 50%; background: #fff; box-shadow: 0 18px 36px rgba(0,0,0,.14); position: relative; }
+  .tl b { display: block; margin-top: 24px; font-size: 42px; font-weight: 900; line-height: 1.05; }
+  .pillic { position: absolute; left: 50px; top: 85px; width: 120px; height: 50px; border-radius: 25px; background: linear-gradient(90deg, #3a5cc8 50%, #e9ecf5 50%); transform: rotate(-30deg); }
+  .capic { position: absolute; left: 50px; top: 85px; width: 120px; height: 50px; border-radius: 25px; background: linear-gradient(90deg, var(--red) 50%, #fff 50%); box-shadow: inset 0 0 0 3px #e3c1c3; transform: rotate(-30deg); }
+  .gap { position: absolute; left: 330px; top: 890px; width: 420px; text-align: center; }
+  .gap .ln2 { height: 12px; background: repeating-linear-gradient(90deg, var(--navy) 0 26px, transparent 26px 44px); border-radius: 6px; transform-origin: 0 50%; }
+  .gap b { display: inline-block; margin-top: 22px; background: var(--gold); color: var(--ink); font-size: 50px; font-weight: 900; padding: 12px 28px 8px; border-radius: 16px; }
+  .ndoc { position: absolute; left: 50%; top: 1260px; display: flex; gap: 16px; align-items: center; background: #fff; border-radius: 40px; padding: 14px 34px 12px 14px; font-size: 44px; font-weight: 900; white-space: nowrap; box-shadow: 0 14px 30px rgba(0,0,0,.14); }
+  .ndoc i { width: 64px; height: 64px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+  .recap { position: absolute; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .recap div { display: flex; gap: 16px; align-items: center; background: #fff; border-radius: 40px; padding: 12px 34px 10px 12px; font-size: 42px; font-weight: 900; box-shadow: 0 12px 26px rgba(0,0,0,.12); }
+  .recap i { width: 60px; height: 60px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 34px; }
+  /* white panel over the empty window area above Dr Wawi's head (y 222-452) */
+  .cov .panel { position: absolute; left: 40px; top: 222px; width: 1000px; height: 230px; background: #fff; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+  .cov .panel .k { position: absolute; left: 36px; top: 28px; background: var(--red); color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; padding: 8px 16px 7px; border-radius: 8px; }
+  .ct { position: absolute; left: 76px; top: 318px; width: 930px; font-size: 54px; font-weight: 900; letter-spacing: -1px; line-height: 1.05; color: var(--ink); }
+  .ct.sm { font-size: 44px; top: 306px; }
+  .ct span { color: var(--red); }
+  .ct small { display: block; font-size: 34px; color: var(--navy); letter-spacing: 0; margin-top: 6px; }
+  .why { position: absolute; left: 30px; display: flex; flex-direction: column; gap: 8px; }
+  .why .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; padding: 8px 15px 7px; border-radius: 8px; }
+  .why .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 50px; font-weight: 900; padding: 10px 20px 8px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+  .why .n span { color: var(--green); }
+  .why .r { align-self: flex-start; background: rgba(31,42,86,.92); color: #fff; font-size: 27px; font-weight: 700; padding: 7px 14px; border-radius: 8px; }
+
+  /* Intan: 3 serangkai chips below her burned-in captions (y 1280-1400) */
+  .i3 { position: absolute; left: 0; width: 1080px; top: 1430px; display: flex; justify-content: center; gap: 14px; }
+  .i3 div { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 40px; padding: 10px 26px 9px 10px; font-size: 38px; font-weight: 900; box-shadow: 0 12px 26px rgba(0,0,0,.25); white-space: nowrap; }
+  .i3 i { width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .i3 .hid { visibility: hidden; }
+  .i3k { position: absolute; left: 0; width: 1080px; top: 1360px; text-align: center; }
+  /* hook */
+  #hook .kick { top: 290px; }
+  #hook .kick span { background: #fff; color: var(--navy); }
+  .mid { position: absolute; left: 540px; top: 1000px; background: #fff; color: var(--navy); font-size: 50px; font-weight: 900; padding: 18px 34px 14px; border-radius: 50px; white-space: nowrap;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45); letter-spacing: 1px; }
+  .mid span { color: var(--red); }
+  #bridge .kick { top: 640px; }
+  #bridge .h1 { top: 730px; font-size: 118px; }
+</style>
+</head>
+<body>
+
+<!-- ============ static overlays ============ -->
+<div class="g" id="logo"><div class="w"><b>MR-26</b><span>BOTANICAL PREPARATION</span></div></div>
+<div class="g" id="tag-kz"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Khairulzamani, <span>56</span></div><div class="r">Pemandu e-hailing · darah tinggi sejak 2013</div></div></div>
+<div class="g" id="pb-kz1"><div class="gy bad" style="top:1090px"><i>!</i>Stress jaga kedai → darah tinggi</div></div>
+<div class="g" id="pb-kz2"><div class="gy bad" style="top:1180px"><i>!</i>Pening, sakit belakang, tidur tak lena</div></div>
+<div class="g" id="hk-in"><div class="rc" style="top:165px;width:1042px;height:330px"><div class="k">HASIL PENGGUNA SEBENAR · INTAN</div><div class="v"><span class="a">160</span><span class="ar">→</span><span class="b">120</span></div><div class="s">Tekanan darah (sistolik) · dalam 4 bulan</div></div></div>
+<div class="g" id="tag-azrin"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Azrin, <span>51 tahun</span></div></div></div>
+<div class="g" id="st-azrin"><div class="stat"><div class="k">BACAAN GULA AZRIN</div><div class="v"><span class="a">7.8</span><span class="ar">→</span><span class="b">5.5</span></div></div></div>
+<div class="g" id="tag-anita"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Anita, <span>Kajang</span></div></div></div>
+<div class="g" id="st-anita"><div class="stat" style="top:1030px"><div class="k">BACAAN GULA ANITA</div><div class="v"><span class="a">10–11</span><span class="ar">→</span><span class="b">6</span></div></div></div>
+<div class="g" id="tag-fiza"><div class="tag"><div class="k">TEKNOLOGI METABOLIC RESET™</div></div></div>
+<div class="g" id="tag-fiza-n"><div class="tag"><div class="k hid">TEKNOLOGI METABOLIC RESET™</div><div class="n">4 bahan <span>bekerja serentak</span></div></div></div>
+<div class="g" id="pu-bio"><div class="pill" style="top:240px"><i>4</i>bahan aktif <span>dalam MR-26</span></div></div>
+<div class="g" id="pu-insulin"><div class="pill" style="top:322px"><i>✓</i>Bantu kurangkan <span>rintangan insulin</span></div></div>
+<div class="g" id="pu-tenaga"><div class="pill" style="top:404px"><i>✓</i>Gula masuk sel <span>jadi tenaga</span></div></div>
+<div class="g" id="tag-intan"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Intan, <span>tekanan darah &amp; kolesterol</span></div></div></div>
+<div class="g" id="i3-1"><div class="i3"><div><i>✓</i>Darah tinggi</div><div class="hid"><i>✓</i>Kolesterol</div><div class="hid"><i>✓</i>Gula</div></div></div>
+<div class="g" id="i3-2"><div class="i3"><div><i>✓</i>Darah tinggi</div><div><i>✓</i>Kolesterol</div><div class="hid"><i>✓</i>Gula</div></div></div>
+<div class="g" id="i3-3"><div class="i3"><div><i>✓</i>Darah tinggi</div><div><i>✓</i>Kolesterol</div><div><i>✓</i>Gula</div></div></div>
+<div class="g" id="kz-dose"><div class="why" style="top:1090px"><div class="k">KHAIRULZAMANI, 56</div><div class="n">2 kapsul pagi <span>+ 2 malam</span></div><div class="r">Pemandu e-hailing · darah tinggi sejak 2013</div></div></div>
+<div class="g cov" id="cov-w11"><div class="panel"><div class="k">BILA METABOLISME TERGANGGU</div></div></div>
+<div class="g" id="t11a"><div class="ct">Insulin resistance<small>Makanan tak dapat digunakan oleh sel</small></div></div>
+<div class="g" id="t11b"><div class="ct">Asyik <span>craving manis</span><small>&amp; karbohidrat</small></div></div>
+
+<!-- ============ hook (dark) ============ -->
+<div class="g dark" id="hook">
+  <div class="kick" id="hk"><span>3 SERANGKAI</span></div>
+  <div class="abs h1" id="hh" style="top:380px;font-size:100px">KENAPA SELALU<br><span class="red">DATANG BERSAMA?</span></div>
+  <div class="circ c1" id="c1" style="left:325px;top:640px">KENCING<br>MANIS</div>
+  <div class="circ c2" id="c2" style="left:120px;top:960px">DARAH<br>TINGGI</div>
+  <div class="circ c3" id="c3" style="left:530px;top:960px">KOLESTEROL</div>
+  <div class="mid" id="hm">KESIHATAN <span>METABOLIK</span></div>
+  <div class="bar" id="hb" style="top:1450px;background:var(--red);font-size:46px;padding:18px 34px 14px">Kenapa MR-26 fokus di sini?</div>
+</div>
+
+<!-- ============ bridge ============ -->
+<div class="g light" id="bridge">
+  <div class="kick" id="bk"><span>APA KATA MEREKA?</span></div>
+  <div class="abs h1" id="bh">KENAPA<br><span class="red">METABOLISME?</span></div>
+</div>
+
+<!-- ============ cta ============ -->
+<div class="g light" id="cta">
+  <div class="abs h1" id="ch" style="top:300px;font-size:90px">JAGA KESIHATAN<br><span class="red">METABOLIK ANDA</span></div>
+  <div class="tri" id="ct" style="top:540px"><div id="ct1">Gula</div><div id="ct2">Tekanan darah</div><div id="ct3">Kolesterol</div></div>
+  <img class="pack" id="cp" src="assets/pack-crop.png" alt="" style="left:310px;top:660px;width:460px">
+  <div class="btn" id="cb" style="top:1170px">TEKAN BUTANG DI BAWAH</div>
+  <div class="arr" id="ca" style="top:1320px">↓</div>
+</div>
+
+<script>
+  const G = new URLSearchParams(location.search).get('g') || 'hook';
+  document.getElementById(G).style.display = 'block';
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const bo = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const p = (t, s, d, e = eo) => e(clamp((t - s) / d));
+  const set = (el, { x = 0, y = 0, s = 1, r = 0, o = 1, pre = '' } = {}) => { el.style.transform = `${pre} translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity = o; };
+  const rise = (el, t, st, d = 50, pre = '') => { const k = p(t, st, .5); set(el, { pre, y: (1 - k) * d, o: k }); };
+  const pop = (el, t, st, pre = '') => { const k = p(t, st, .45, bo); set(el, { pre, s: .6 + .4 * k, o: p(t, st, .15) }); };
+  const CX = 'translateX(-50%)';
+
+  // word start times (s) from the voiceover timestamps (voice "Syalala", eleven_v4)
+  const DUR = { hook: 10.53, bridge: 1.7, cta: 6.85 };
+  function render(t) {
+    if (G === 'hook') {
+      rise($('#hk'), t, .05, 20);
+      pop($('#c1'), t, .05); pop($('#c2'), t, 1.15); pop($('#c3'), t, 2.3);
+      pop($('#hh'), t, 3.5);
+      // the three circles draw together around the centre once the question is asked
+      const k = p(t, 4.9, 1.2, eio);
+      [['#c1', 0, 1], ['#c2', 1, -1], ['#c3', -1, -1]].forEach(([s, dx, dy], i) => {
+        const st = [.05, 1.15, 2.3][i], kk = p(t, st, .45, bo);
+        set($(s), { x: dx * 30 * k, y: dy * 30 * k, s: (.6 + .4 * kk) * (1 + .02 * Math.sin(t * 3 + i)), o: p(t, st, .15) });
+      });
+      pop($('#hm'), t, 9.15, 'translate(-50%,-50%)'); $('#hm').style.opacity = p(t, 9.15, .15);
+      pop($('#hb'), t, 6.85, CX); $('#hb').style.opacity = p(t, 6.85, .15);
+    }
+    if (G === 'bridge') { rise($('#bk'), t, .1, 20); pop($('#bh'), t, .3); }
+    if (G === 'cta') {
+      pop($('#ch'), t, .1);
+      { const k = p(t, .4, .6, bo); set($('#cp'), { y: (1 - k) * 200 + Math.sin(t * 2) * 6, o: p(t, .4, .2) }); }
+      pop($('#ct1'), t, 2.6); pop($('#ct2'), t, 2.8); pop($('#ct3'), t, 3.0);
+      pop($('#cb'), t, 3.8, CX); $('#cb').style.opacity = p(t, 3.8, .15);
+      set($('#ca'), { y: Math.abs(Math.sin((t - 4.2) * 4)) * 30 * (t > 4.2 ? 1 : 0), o: p(t, 4.2, .2) });
+    }
+  }
+  window.DURATION = DUR[G] ? +(DUR[G] + .5).toFixed(2) : 0;
+  window.render = render;
+  render(0);
+</script>
+</body>
+</html>
