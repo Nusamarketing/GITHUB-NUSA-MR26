@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 MOFU Siri 2 #7b — Apa sebenarnya Teknologi Metabolic Reset™? — versi Solution Aware 60 s — grafik (9:16)</title>
+<!--
+  1080x1920 (9:16). ?g=<name>
+    hook  animated: "Ramai yang tanya, apa sebenarnya Teknologi Metabolic Reset dalam MR-26?" (vo-hook.mp3, first 5.45 s)
+    cta   animated: "Kenali formulasi MR-26. Klik butang di bawah untuk maklumat lanjut." (vo-cta.mp3)
+    logo | tag-* | cov-w11 | t11a | pu-* | st-azrin | gy-azrin   static transparent overlays on the full vertical source frame
+  Key content stays inside y 240-1560 (app UI safe zone).
+-->
+<style>
+  @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
+  @font-face { font-family: "MR"; src: local("Inter Display ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MR"; src: local("Inter Display Bold"); font-weight: 700; }
+  @font-face { font-family: "MR"; src: local("Inter Display SemiBold"); font-weight: 600; }
+  :root { --red: #d0161f; --ink: #1d1d1f; --navy: #1f2a56; --green: #18a058; --gold: #ffd400; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  body { font-family: "MR", "Inter", sans-serif; color: var(--ink); }
+  .g { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .red { color: var(--red); }
+  .kick { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .kick span { background: var(--red); color: #fff; font-size: 32px; font-weight: 900; letter-spacing: 6px; padding: 11px 24px; border-radius: 12px; }
+  .light { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f2f2f3 55%, #e3e3e6 100%); overflow: hidden; }
+  .h1 { left: 0; width: 1080px; text-align: center; font-weight: 900; letter-spacing: -4px; line-height: .95; }
+  .bar { position: absolute; left: 50%; color: #fff; font-weight: 900; border-radius: 18px; white-space: nowrap; }
+
+  /* static overlays */
+  #logo .w { position: absolute; right: 34px; top: 48px; text-align: right; color: var(--navy); padding: 10px 14px 8px; background: rgba(255,255,255,.82); border-radius: 12px; }
+  #logo .w b { display: block; font-size: 50px; font-weight: 900; letter-spacing: -2px; line-height: .9; }
+  #logo .w span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; margin-top: 3px; }
+  .tag { position: absolute; left: 30px; top: 240px; display: flex; flex-direction: column; gap: 8px; }
+  .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 27px; font-weight: 800; letter-spacing: 2px; padding: 9px 16px 8px; border-radius: 8px; }
+  .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 46px; font-weight: 900; padding: 10px 20px 9px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+  .tag .n span { color: var(--red); }
+  .tag .r { align-self: flex-start; background: rgba(255,255,255,.92); color: #444; font-size: 27px; font-weight: 700; padding: 7px 14px; border-radius: 8px; }
+  .hid { visibility: hidden; }
+  .pill { position: absolute; right: 30px; display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 40px; padding: 12px 26px 12px 12px;
+    box-shadow: 0 12px 26px rgba(0,0,0,.22); font-size: 36px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+  .pill i { width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 32px; flex: none; }
+  .pill span { color: var(--red); }
+  /* white panel over the empty window area above Dr Wawi's head (y 222-452) */
+  .cov .panel { position: absolute; left: 40px; top: 222px; width: 1000px; height: 230px; background: #fff; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+  .cov .panel .k { position: absolute; left: 36px; top: 28px; background: var(--red); color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; padding: 8px 16px 7px; border-radius: 8px; }
+  .ct { position: absolute; left: 76px; top: 318px; width: 930px; font-size: 54px; font-weight: 900; letter-spacing: -1px; line-height: 1.05; color: var(--ink); }
+  .ct.sm { font-size: 44px; top: 306px; }
+  .ct span { color: var(--red); }
+  .ct small { display: block; font-size: 34px; color: var(--navy); letter-spacing: 0; margin-top: 6px; }
+  .c10 { position: absolute; display: flex; gap: 14px; align-items: center; font-size: 40px; font-weight: 900; }
+  .c10 i { width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 30px; flex: none; }
+
+  /* hook */
+  #hook .kick { top: 290px; }
+  #hook .h1 { top: 372px; font-size: 124px; }
+  #hook .hero { left: 270px; top: 800px; width: 540px; height: 540px; }
+  #hook .hero img { position: absolute; inset: 0; width: 540px; height: 540px; border-radius: 50%; box-shadow: 0 0 0 12px #fff, 0 30px 60px rgba(160,10,20,.25); }
+  .ring { position: absolute; left: 270px; top: 800px; width: 540px; height: 540px; border-radius: 50%; border: 10px solid var(--red); }
+  #hook .pack { left: 690px; top: 1050px; width: 330px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.25)); }
+  .qm { position: absolute; font-size: 170px; font-weight: 900; color: var(--red); opacity: .9; }
+  #hook .nama { top: 1390px; background: var(--navy); font-size: 46px; padding: 14px 32px 12px; box-shadow: 0 16px 30px rgba(20,30,80,.3); }
+  #hook .jom { top: 1500px; background: var(--red); font-size: 62px; padding: 14px 40px 12px; box-shadow: 0 16px 30px rgba(160,10,20,.3); }
+
+
+  .ings { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; gap: 12px; }
+  .ing { width: 252px; text-align: center; }
+  .ing img { width: 150px; height: 150px; border-radius: 50%; display: block; margin: 0 auto; box-shadow: 0 0 0 7px #fff, 0 16px 28px rgba(0,0,0,.18); }
+  .ing b { display: block; margin-top: 14px; font-size: 30px; font-weight: 900; line-height: 1.05; }
+  .ing b span { display: block; font-size: 23px; font-weight: 700; color: var(--red); margin-top: 4px; }
+
+  /* Azrin overlays: face is centred, burned-in captions sit at y 1440-1560 */
+  .stat { position: absolute; left: 30px; top: 1120px; width: 560px; background: #fff; border-radius: 24px; padding: 18px 26px 16px; box-shadow: 0 16px 34px rgba(0,0,0,.25); }
+  .stat .k { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--navy); }
+  .stat .v { display: flex; align-items: center; gap: 18px; margin-top: 4px; font-size: 96px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  .stat .v .a { color: #9a9aa0; }
+  .stat .v .ar { font-size: 64px; color: var(--ink); }
+  .stat .v .b { color: var(--green); }
+  .gy { position: absolute; left: 30px; top: 1312px; display: flex; gap: 12px; align-items: center; background: var(--navy); color: #fff; border-radius: 40px; padding: 10px 24px 10px 10px;
+    font-size: 32px; font-weight: 900; box-shadow: 0 12px 26px rgba(0,0,0,.25); white-space: nowrap; }
+  .gy i { width: 50px; height: 50px; border-radius: 50%; background: var(--green); font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+
+  /* CTA */
+  #cta .kick { top: 300px; }
+  #cta .h1 { top: 385px; font-size: 200px; letter-spacing: -8px; }
+  #cta .pack { left: 300px; top: 600px; width: 480px; filter: drop-shadow(0 30px 40px rgba(0,0,0,.25)); }
+  #cta .ings { top: 1110px; }
+  #cta .btn { top: 1420px; background: var(--red); font-size: 54px; padding: 22px 44px 20px; border-radius: 60px; box-shadow: 0 18px 34px rgba(160,10,20,.35); }
+  #cta .btn b { display: inline-block; margin-left: 14px; }
+</style>
+</head>
+<body>
+
+<div class="g" id="logo"><div class="w"><b>MR-26</b><span>BOTANICAL PREPARATION</span></div></div>
+<div class="g" id="tag-fiza"><div class="tag"><div class="k">TEKNOLOGI METABOLIC RESET™</div></div></div>
+<div class="g" id="tag-fiza-n"><div class="tag"><div class="k hid">TEKNOLOGI METABOLIC RESET™</div><div class="n">4 bahan <span>bekerja serentak</span></div></div></div>
+
+<div class="g cov" id="cov-w11"><div class="panel"><div class="k">BILA METABOLISME TERGANGGU</div></div></div>
+<div class="g" id="t11a"><div class="ct">Insulin resistance<small>Makanan tak dapat digunakan oleh sel</small></div></div>
+
+<div class="g" id="pu-bio"><div class="pill" style="top:240px"><i>4</i>bahan aktif <span>dalam MR-26</span></div></div>
+<div class="g" id="pu-insulin"><div class="pill" style="top:322px"><i>✓</i>Bantu kurangkan <span>rintangan insulin</span></div></div>
+<div class="g" id="pu-tenaga"><div class="pill" style="top:404px"><i>✓</i>Gula masuk sel <span>jadi tenaga</span></div></div>
+
+<div class="g" id="tag-azrin"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Azrin, <span>51 tahun</span></div></div></div>
+<div class="g" id="st-azrin"><div class="stat"><div class="k">BACAAN GULA AZRIN</div><div class="v"><span class="a">7.8</span><span class="ar">→</span><span class="b">5.5</span></div></div></div>
+<div class="g" id="gy-azrin"><div class="gy"><i>+</i>Masih jaga makan &amp; senaman</div></div>
+
+<div class="g light" id="hook">
+  <div class="kick" id="hk"><span>APA SEBENARNYA</span></div>
+  <div class="abs h1" id="hq">TEKNOLOGI<br><span class="red">METABOLIC<br>RESET™</span></div>
+  <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+  <div class="abs hero" id="hh"><img src="assets/ico-3.png" alt=""></div>
+  <div class="qm" id="q1" style="left:90px;top:820px">?</div>
+  <div class="qm" id="q2" style="left:110px;top:1120px;font-size:120px">?</div>
+  <div class="qm" id="q3" style="left:880px;top:800px;font-size:130px">?</div>
+  <img class="abs pack" id="hp" src="assets/pack-crop.png" alt="">
+  <div class="bar nama" id="hn">DALAM MR-26?</div>
+</div>
+
+<div class="g light" id="cta">
+  <div class="kick" id="ck"><span>KENALI FORMULASI</span></div>
+  <div class="abs h1 red" id="ch">MR-26</div>
+  <img class="abs pack" id="cp" src="assets/pack-crop.png" alt="">
+  <div class="ings">
+    <div class="ing" id="i1"><img src="assets/ing-maxicuma.png" alt=""><b>Maxicuma™<span>Kunyit</span></b></div>
+    <div class="ing" id="i2"><img src="assets/ing-gingeren.png" alt=""><b>Gingeren™<span>Halia</span></b></div>
+    <div class="ing" id="i3"><img src="assets/ing-bittermelon.png" alt=""><b>Peria Katak<span>Bitter Melon</span></b></div>
+    <div class="ing" id="i4"><img src="assets/ing-vitc.png" alt=""><b>Vitamin C<span>Liposomal</span></b></div>
+  </div>
+  <div class="bar btn" id="cb">KLIK BUTANG DI BAWAH<b id="arw">↓</b></div>
+</div>
+
+<script>
+  const G = new URLSearchParams(location.search).get('g') || 'hook';
+  document.getElementById(G).style.display = 'block';
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const bo = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const p = (t, s, d, e = eo) => e(clamp((t - s) / d));
+  const set = (el, { x = 0, y = 0, s = 1, r = 0, o = 1, pre = '' } = {}) => { el.style.transform = `${pre} translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity = o; };
+  const rise = (el, t, st, d = 50) => { const k = p(t, st, .5); set(el, { y: (1 - k) * d, o: k }); };
+  const pop = (el, t, st, pre = '') => { const k = p(t, st, .45, bo); set(el, { pre, s: .6 + .4 * k, o: p(t, st, .15) }); };
+
+  // word start times (s) from the voiceover timestamps (voice "Syalala", eleven_v4)
+  const T = {
+    hook: { k: 0, h1: .16, reset: 2.48, mr: 4.04, nama: 4.38, dur: 5.95 },
+    cta:  { k: .08, h1: .56, mr: 1.28, i: [1.4, 1.6, 1.8, 2.0], btn: 2.96, dur: 5.9 },
+  };
+  function render(t) {
+    if (G === 'hook') {
+      const k = T.hook;
+      rise($('#hk'), t, k.k, 20); pop($('#hq'), t, k.h1);
+      const kh = p(t, .4, .5, bo);
+      const press = t > k.reset ? 1 - .08 * Math.sin(clamp((t - k.reset) / .35) * Math.PI) : 1;
+      set($('#hh'), { s: (.5 + .5 * kh) * press, r: t * 16, o: p(t, .4, .2) });
+      [['#r1', 0], ['#r2', .35]].forEach(([id, d]) => {
+        const kr = clamp((t - k.reset - d) / 1.1);
+        set($(id), { s: 1 + .45 * eo(kr), o: kr > 0 && kr < 1 ? .7 * (1 - kr) : 0 });
+      });
+      const qOut = 1 - p(t, k.mr - .3, .3);
+      [['#q1', .7, -14], ['#q2', .9, 12], ['#q3', 1.1, 18]].forEach(([id, st, r]) => {
+        const kk = p(t, st, .4, bo); set($(id), { s: .3 + .7 * kk, r: r + Math.sin(t * 2.4 + st * 5) * 6, y: Math.sin(t * 1.8 + st) * 8, o: p(t, st, .15) * qOut });
+      });
+      const kp = p(t, k.mr, .45, bo); set($('#hp'), { x: (1 - kp) * 260, r: 6 * (1 - kp), o: p(t, k.mr, .2) });
+      pop($('#hn'), t, k.nama, 'translateX(-50%)');
+    }
+    if (G === 'cta') {
+      const k = T.cta;
+      rise($('#ck'), t, k.k, 20); pop($('#ch'), t, k.h1);
+      const kp = p(t, k.mr - .2, .5, bo); set($('#cp'), { y: (1 - kp) * 160 + Math.sin(t * 2) * 6, o: p(t, k.mr - .2, .2) });
+      k.i.forEach((st, i) => pop($('#i' + (i + 1)), t, st));
+      pop($('#cb'), t, k.btn, 'translateX(-50%)');
+      $('#arw').style.transform = `translateY(${t > k.btn ? Math.abs(Math.sin((t - k.btn) * 5)) * 10 : 0}px)`;
+    }
+  }
+  window.DURATION = (T[G] || {}).dur || 0;
+  window.render = render;
+  render(0);
+</script>
+</body>
+</html>
