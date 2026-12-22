@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 MOFU Siri 2 #9 — Kompilasi testimoni: Dah cuba macam-macam? — grafik (9:16)</title>
+<!--
+  1080x1920 (9:16). ?g=<name>
+    hook    animated: "Dah cuba macam-macam, tapi bacaan masih sama? Dengar sendiri pengalaman mereka yang amalkan MR-26." (vo-hook.mp3)
+    bridge  animated: "Apa kata mereka?" card between the testimonials and the explanation (music only)
+    static transparent overlays on the full vertical source frame: per-user tags and reading cards, Dr Wawi panel/pills,
+    Fiza tag. Each testimonial has burned-in captions, so overlays avoid their caption band.
+-->
+<style>
+  @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
+  @font-face { font-family: "MR"; src: local("Inter Display ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MR"; src: local("Inter Display Bold"); font-weight: 700; }
+  @font-face { font-family: "MR"; src: local("Inter Display SemiBold"); font-weight: 600; }
+  :root { --red: #d0161f; --ink: #1d1d1f; --navy: #1f2a56; --green: #18a058; --gold: #ffd400; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  body { font-family: "MR", "Inter", sans-serif; color: var(--ink); }
+  .g { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .red { color: var(--red); }
+  .kick { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .kick span { background: var(--red); color: #fff; font-size: 32px; font-weight: 900; letter-spacing: 6px; padding: 11px 24px; border-radius: 12px; }
+  .light { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f2f2f3 55%, #e3e3e6 100%); overflow: hidden; }
+  .h1 { left: 0; width: 1080px; text-align: center; font-weight: 900; letter-spacing: -4px; line-height: .95; }
+  .bar { position: absolute; left: 50%; color: #fff; font-weight: 900; border-radius: 18px; white-space: nowrap; }
+
+  /* static overlays */
+  #logo .w { position: absolute; right: 34px; top: 48px; text-align: right; color: var(--navy); padding: 10px 14px 8px; background: rgba(255,255,255,.82); border-radius: 12px; }
+  #logo .w b { display: block; font-size: 50px; font-weight: 900; letter-spacing: -2px; line-height: .9; }
+  #logo .w span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; margin-top: 3px; }
+  .tag { position: absolute; left: 30px; top: 240px; display: flex; flex-direction: column; gap: 8px; }
+  .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 27px; font-weight: 800; letter-spacing: 2px; padding: 9px 16px 8px; border-radius: 8px; }
+  .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 46px; font-weight: 900; padding: 10px 20px 9px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+  .tag .n span { color: var(--red); }
+  .tag .r { align-self: flex-start; background: rgba(255,255,255,.92); color: #444; font-size: 27px; font-weight: 700; padding: 7px 14px; border-radius: 8px; }
+  .hid { visibility: hidden; }
+  .pill { position: absolute; right: 30px; display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 40px; padding: 12px 26px 12px 12px;
+    box-shadow: 0 12px 26px rgba(0,0,0,.22); font-size: 36px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+  .pill i { width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 32px; flex: none; }
+  .pill span { color: var(--red); }
+  /* white panel over the empty window area above Dr Wawi's head (y 222-452) */
+  .cov .panel { position: absolute; left: 40px; top: 222px; width: 1000px; height: 230px; background: #fff; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+  .cov .panel .k { position: absolute; left: 36px; top: 28px; background: var(--red); color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; padding: 8px 16px 7px; border-radius: 8px; }
+  .ct { position: absolute; left: 76px; top: 318px; width: 930px; font-size: 54px; font-weight: 900; letter-spacing: -1px; line-height: 1.05; color: var(--ink); }
+  .ct.sm { font-size: 44px; top: 306px; }
+  .ct span { color: var(--red); }
+  .ct small { display: block; font-size: 34px; color: var(--navy); letter-spacing: 0; margin-top: 6px; }
+  .c10 { position: absolute; display: flex; gap: 14px; align-items: center; font-size: 40px; font-weight: 900; }
+  .c10 i { width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 30px; flex: none; }
+
+  .ring { position: absolute; left: 270px; top: 800px; width: 540px; height: 540px; border-radius: 50%; border: 10px solid var(--red); }
+  .qm { position: absolute; font-size: 170px; font-weight: 900; color: var(--red); opacity: .9; }
+
+
+  .ings { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; gap: 12px; }
+  .ing { width: 252px; text-align: center; }
+  .ing img { width: 150px; height: 150px; border-radius: 50%; display: block; margin: 0 auto; box-shadow: 0 0 0 7px #fff, 0 16px 28px rgba(0,0,0,.18); }
+  .ing b { display: block; margin-top: 14px; font-size: 30px; font-weight: 900; line-height: 1.05; }
+  .ing b span { display: block; font-size: 23px; font-weight: 700; color: var(--red); margin-top: 4px; }
+
+  /* Azrin overlays: face is centred, burned-in captions sit at y 1440-1560 */
+  .stat { position: absolute; left: 30px; top: 1120px; width: 560px; background: #fff; border-radius: 24px; padding: 18px 26px 16px; box-shadow: 0 16px 34px rgba(0,0,0,.25); }
+  .stat .k { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--navy); }
+  .stat .v { display: flex; align-items: center; gap: 18px; margin-top: 4px; font-size: 96px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  .stat .v .a { color: #9a9aa0; }
+  .stat .v .ar { font-size: 64px; color: var(--ink); }
+  .stat .v .b { color: var(--green); }
+  .gy { position: absolute; left: 30px; top: 1312px; display: flex; gap: 12px; align-items: center; background: var(--navy); color: #fff; border-radius: 40px; padding: 10px 24px 10px 10px;
+    font-size: 32px; font-weight: 900; box-shadow: 0 12px 26px rgba(0,0,0,.25); white-space: nowrap; }
+  .gy i { width: 50px; height: 50px; border-radius: 50%; background: var(--green); font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+
+  /* hook bars over the testimonial clips (captions sit at y 1240-1400) */
+  .hb { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; color: #fff; font-weight: 900; border-radius: 16px; }
+  .hb.a { top: 1040px; background: var(--red); font-size: 72px; letter-spacing: -1px; padding: 14px 36px 10px; box-shadow: 0 16px 30px rgba(160,10,20,.35); }
+  .hb.b { top: 1150px; background: var(--navy); font-size: 46px; padding: 12px 30px 9px; box-shadow: 0 14px 28px rgba(20,30,80,.35); }
+  /* sebab pilih MR-26 */
+  .why { position: absolute; left: 30px; display: flex; flex-direction: column; gap: 8px; }
+  .why .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; padding: 8px 15px 7px; border-radius: 8px; }
+  .why .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 50px; font-weight: 900; padding: 10px 20px 8px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+  .why .n span { color: var(--green); }
+  .why .r { align-self: flex-start; background: rgba(31,42,86,.92); color: #fff; font-size: 27px; font-weight: 700; padding: 7px 14px; border-radius: 8px; }
+  /* Intan reading card, laid over the burned-in title (y 160-450) */
+  .rc { position: absolute; left: 30px; background: #fff; border-radius: 24px; padding: 18px 28px 16px; box-shadow: 0 16px 34px rgba(0,0,0,.25); }
+  .rc .k { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--red); }
+  .rc .v { display: flex; align-items: center; gap: 18px; margin-top: 2px; font-size: 104px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  .rc .v .a { color: #9a9aa0; } .rc .v .ar { font-size: 68px; } .rc .v .b { color: var(--green); }
+  .rc .s { margin-top: 8px; font-size: 32px; font-weight: 800; color: var(--navy); }
+  .rc .s b { display: inline-flex; width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: #fff; align-items: center; justify-content: center; font-size: 26px; margin-right: 10px; vertical-align: -6px; }
+
+
+  /* hook */
+  #hook .kick { top: 300px; }
+  #hook .h1 { top: 385px; font-size: 136px; }
+  #hook .same { top: 650px; background: var(--navy); font-size: 50px; padding: 14px 34px 11px; box-shadow: 0 16px 30px rgba(20,30,80,.3); }
+  .btl { position: absolute; top: 800px; width: 190px; height: 300px; }
+  .btl .cap { position: absolute; left: 45px; top: 0; width: 100px; height: 46px; border-radius: 10px; background: #b9bcc4; }
+  .btl .body { position: absolute; left: 10px; top: 52px; width: 170px; height: 248px; border-radius: 26px; background: linear-gradient(180deg,#e4e6ea,#cfd2d8); box-shadow: 0 16px 30px rgba(0,0,0,.12); }
+  .btl .lab { position: absolute; left: 10px; top: 120px; width: 170px; height: 90px; background: #fff; opacity: .8; }
+  .btl .x { position: absolute; left: -20px; top: 40px; width: 230px; height: 230px; }
+  .btl .x::before, .btl .x::after { content: ""; position: absolute; left: 105px; top: -10px; width: 22px; height: 250px; background: var(--red); border-radius: 11px; transform: rotate(45deg); }
+  .btl .x::after { transform: rotate(-45deg); }
+  .faces { position: absolute; left: 0; width: 1080px; top: 790px; display: flex; justify-content: center; gap: 18px; }
+  .face { width: 240px; text-align: center; }
+  .face img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto; box-shadow: 0 0 0 8px #fff, 0 18px 30px rgba(0,0,0,.2); }
+  .face b { display: block; margin-top: 18px; font-size: 34px; font-weight: 900; }
+  #hook .pack { left: 380px; top: 1110px; width: 320px; filter: drop-shadow(0 24px 30px rgba(0,0,0,.25)); }
+  #hook .dgr { top: 1450px; background: var(--red); font-size: 42px; padding: 16px 32px 13px; box-shadow: 0 16px 30px rgba(160,10,20,.3); }
+  /* bridge */
+  #bridge .kick { top: 640px; }
+  #bridge .h1 { top: 730px; font-size: 150px; }
+  #bridge .sub { left: 0; width: 1080px; top: 1060px; text-align: center; font-size: 44px; font-weight: 800; color: var(--navy); }
+</style>
+</head>
+<body>
+
+<div class="g" id="logo"><div class="w"><b>MR-26</b><span>BOTANICAL PREPARATION</span></div></div>
+
+<div class="g" id="tag-anita"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Anita, <span>Kajang</span></div></div></div>
+<div class="g" id="st-anita"><div class="stat" style="top:1030px"><div class="k">BACAAN GULA ANITA</div><div class="v"><span class="a">10–11</span><span class="ar">→</span><span class="b">6</span></div></div></div>
+<div class="g" id="ub-anita"><div class="gy" style="top:1030px"><i>+</i>Ubat hospital dulu, jarak 2 jam</div></div>
+
+<div class="g" id="tag-azrin"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Azrin, <span>51 tahun</span></div></div></div>
+<div class="g" id="st-azrin"><div class="stat"><div class="k">BACAAN GULA AZRIN</div><div class="v"><span class="a">7.8</span><span class="ar">→</span><span class="b">5.5</span></div></div></div>
+<div class="g" id="ls-azrin"><div class="gy"><i>✓</i>Kurang lesu bila bangun pagi</div></div>
+<div class="g" id="gy-azrin"><div class="gy"><i>+</i>Masih jaga makan &amp; senaman</div></div>
+
+<div class="g" id="in-a"><div class="rc" style="left:8px;top:165px;width:1042px;height:295px"><div class="k">PENGALAMAN PENGGUNA · INTAN</div><div class="v"><span class="a">160</span><span class="ar">→</span><span class="b">120</span></div><div class="s">Bacaan tekanan darah (sistolik)</div></div></div>
+<div class="g" id="in-b"><div class="rc" style="left:8px;top:150px;width:802px;height:250px"><div class="k">TEKANAN DARAH INTAN</div><div class="v" style="font-size:84px"><span class="a">160</span><span class="ar" style="font-size:56px">→</span><span class="b">120</span></div><div class="s"><b>+</b>Diamalkan bersama ubat doktor</div></div></div>
+<div class="g" id="in-c"><div class="rc" style="left:8px;top:140px;width:802px;height:370px"><div class="k">PENGALAMAN PENGGUNA · INTAN</div><div class="v" style="font-size:84px"><span class="a">160</span><span class="ar" style="font-size:56px">→</span><span class="b">120</span></div><div class="s"><b>+</b>Diamalkan bersama ubat doktor</div><div class="s"><b>✓</b>Kurang pening &amp; sakit kepala</div></div></div>
+
+<div class="g" id="kz-dose"><div class="why" style="top:1090px"><div class="k">KHAIRULZAMANI, 56</div><div class="n">2 kapsul pagi <span>+ 2 malam</span></div><div class="r">Pemandu e-hailing · darah tinggi sejak 2013</div></div></div>
+
+<div class="g cov" id="cov-w11"><div class="panel"><div class="k">BILA METABOLISME TERGANGGU</div></div></div>
+<div class="g" id="t11a"><div class="ct">Insulin resistance<small>Makanan tak dapat digunakan oleh sel</small></div></div>
+<div class="g" id="t11b"><div class="ct">Asyik <span>craving manis</span><small>&amp; karbohidrat</small></div></div>
+<div class="g" id="tag-fiza"><div class="tag"><div class="k">TEKNOLOGI METABOLIC RESET™</div></div></div>
+<div class="g" id="tag-fiza-n"><div class="tag"><div class="k hid">TEKNOLOGI METABOLIC RESET™</div><div class="n">4 bahan <span>bekerja serentak</span></div></div></div>
+<div class="g" id="pu-bio"><div class="pill" style="top:240px"><i>4</i>bahan aktif <span>dalam MR-26</span></div></div>
+<div class="g" id="pu-insulin"><div class="pill" style="top:322px"><i>✓</i>Bantu kurangkan <span>rintangan insulin</span></div></div>
+<div class="g" id="pu-tenaga"><div class="pill" style="top:404px"><i>✓</i>Gula masuk sel <span>jadi tenaga</span></div></div>
+
+<div class="g light" id="hook">
+  <div class="kick" id="hk"><span>DAH CUBA</span></div>
+  <div class="abs h1" id="hq">MACAM-<br><span class="red">MACAM?</span></div>
+  <div class="bar same" id="hs">TAPI BACAAN MASIH SAMA?</div>
+  <div class="btl" id="b1" style="left:150px"><div class="cap"></div><div class="body"></div><div class="lab"></div><div class="x" id="x1"></div></div>
+  <div class="btl" id="b2" style="left:445px"><div class="cap"></div><div class="body"></div><div class="lab"></div><div class="x" id="x2"></div></div>
+  <div class="btl" id="b3" style="left:740px"><div class="cap"></div><div class="body"></div><div class="lab"></div><div class="x" id="x3"></div></div>
+  <div class="faces">
+    <div class="face" id="f1"><img src="assets/face-anita.jpg" alt=""><b>Anita</b></div>
+    <div class="face" id="f2"><img src="assets/face-azrin.jpg" alt=""><b>Azrin</b></div>
+    <div class="face" id="f3"><img src="assets/face-intan.jpg" alt=""><b>Intan</b></div>
+    <div class="face" id="f4"><img src="assets/face-kz.jpg" alt=""><b>Khairulzamani</b></div>
+  </div>
+  <img class="abs pack" id="hp" src="assets/pack-crop.png" alt="">
+  <div class="bar dgr" id="hd">DENGAR SENDIRI PENGALAMAN MEREKA</div>
+</div>
+
+<div class="g light" id="bridge">
+  <div class="kick" id="bk"><span>MACAM MANA MR-26 MEMBANTU?</span></div>
+  <div class="abs h1" id="bh">APA KATA<br><span class="red">MEREKA?</span></div>
+</div>
+
+<script>
+  const G = new URLSearchParams(location.search).get('g') || 'hook';
+  document.getElementById(G).style.display = 'block';
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const bo = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const p = (t, s, d, e = eo) => e(clamp((t - s) / d));
+  const set = (el, { x = 0, y = 0, s = 1, r = 0, o = 1, pre = '' } = {}) => { el.style.transform = `${pre} translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity = o; };
+  const rise = (el, t, st, d = 50) => { const k = p(t, st, .5); set(el, { y: (1 - k) * d, o: k }); };
+  const pop = (el, t, st, pre = '') => { const k = p(t, st, .45, bo); set(el, { pre, s: .6 + .4 * k, o: p(t, st, .15) }); };
+
+  // word start times (s) from the voiceover timestamps (voice "Syalala", eleven_v4)
+  const T = {
+    hook:   { k: .08, h1: .32, b: [.5, .65, .8], x: [1.0, 1.2, 1.4], same: 1.92, out: 3.6, f: [4.56, 4.76, 4.96, 5.16], dgr: 3.84, mr: 6.24, dur: 8.1 },
+    bridge: { k: .1, h1: .3, dur: 2.2 },
+  };
+  function render(t) {
+    if (G === 'hook') {
+      const k = T.hook;
+      rise($('#hk'), t, k.k, 20); pop($('#hq'), t, k.h1);
+      pop($('#hs'), t, k.same, 'translateX(-50%)');
+      const out = 1 - p(t, k.out, .3);
+      k.b.forEach((st, i) => {
+        const kb = p(t, st, .4, bo); set($('#b' + (i + 1)), { y: (1 - kb) * 120 + Math.sin(t * 2 + i) * 5, o: p(t, st, .15) * out });
+        const kx = p(t, k.x[i], .25, bo); set($('#x' + (i + 1)), { s: .3 + .7 * kx, o: p(t, k.x[i], .1) });
+      });
+      k.f.forEach((st, i) => pop($('#f' + (i + 1)), t, st - .1));
+      pop($('#hd'), t, k.dgr, 'translateX(-50%)');
+      const kp = p(t, k.mr - .1, .5, bo); set($('#hp'), { y: (1 - kp) * 200, o: p(t, k.mr - .1, .2) });
+    }
+    if (G === 'bridge') {
+      const k = T.bridge;
+      rise($('#bk'), t, k.k, 20); pop($('#bh'), t, k.h1);
+    }
+  }
+  window.DURATION = (T[G] || {}).dur || 0;
+  window.render = render;
+  render(0);
+</script>
+</body>
+</html>
