@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>MR-26 MOFU Siri 2 #12 — Kompilasi pengguna (5 video) — grafik (9:16)</title>
+<!--
+  1080x1920 (9:16). ?g=<name>
+    hook1..hook5    animated, silent: "Apa kata pengguna MR-26?" + tema video + muka pengguna dalam video itu
+    komen1..komen5  animated, silent: 4 tangkapan skrin komen pengguna sebenar (WhatsApp / Shopee / TikTok / Facebook)
+    bridge          animated, silent: "Apa kata doktor? Bagaimana MR-26 membantu" (Dr. Wawi)
+    cta             animated: jaga kesihatan metabolik & 3 serangkai, tekan butang di bawah (vo-cta.mp3)
+    static transparent overlays on the full vertical source frame: per-user tags, reading cards and chips, Dr Wawi pills.
+    The testimonial clips carry burned-in captions (about y 1260-1560), so the overlays sit above that band.
+  Screenshots in assets/c-*.jpg are customer feedback from the brand's Drive folder (FB/SHOPEE/TIKTOK/WHATSAPP),
+  confirmed by the brand owner as real comments; cropped only to leave out phone numbers and unrelated bubbles.
+-->
+<style>
+  @font-face { font-family: "MR"; src: local("Inter Display Black"); font-weight: 900; }
+  @font-face { font-family: "MR"; src: local("Inter Display ExtraBold"); font-weight: 800; }
+  @font-face { font-family: "MR"; src: local("Inter Display Bold"); font-weight: 700; }
+  @font-face { font-family: "MR"; src: local("Inter Display SemiBold"); font-weight: 600; }
+  :root { --red: #d0161f; --ink: #1d1d1f; --navy: #1f2a56; --green: #18a058; --gold: #ffd400; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  body { font-family: "MR", "Inter", sans-serif; color: var(--ink); }
+  .g { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; }
+  .red { color: var(--red); }
+  .sc { position: absolute; inset: 0; }
+  .kick { position: absolute; left: 0; width: 1080px; text-align: center; }
+  .kick span { background: var(--red); color: #fff; font-size: 32px; font-weight: 900; letter-spacing: 5px; padding: 11px 24px; border-radius: 12px; }
+  .light { background: radial-gradient(ellipse at 50% 35%, #fff 0%, #f2f2f3 55%, #e3e3e6 100%); overflow: hidden; }
+  .dark { background: radial-gradient(ellipse at 50% 30%, #2a3870 0%, #18214a 55%, #0e1430 100%); overflow: hidden; color: #fff; }
+  .h1 { left: 0; width: 1080px; text-align: center; font-weight: 900; letter-spacing: -3px; line-height: .98; }
+  .bar { position: absolute; left: 50%; color: #fff; font-weight: 900; border-radius: 18px; white-space: nowrap; }
+  .sub { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 42px; font-weight: 800; color: var(--navy); }
+  .dark .sub { color: #c9d2f5; }
+
+  /* static overlays */
+  #logo .w { position: absolute; right: 34px; top: 48px; text-align: right; color: var(--navy); padding: 10px 14px 8px; background: rgba(255,255,255,.82); border-radius: 12px; }
+  #logo .w b { display: block; font-size: 50px; font-weight: 900; letter-spacing: -2px; line-height: .9; }
+  #logo .w span { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 1.2px; margin-top: 3px; }
+  .tag { position: absolute; left: 30px; top: 240px; display: flex; flex-direction: column; gap: 8px; }
+  .tag .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 27px; font-weight: 800; letter-spacing: 2px; padding: 9px 16px 8px; border-radius: 8px; }
+  .tag .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 46px; font-weight: 900; padding: 10px 20px 9px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+  .tag .n span { color: var(--red); }
+  .tag .r { align-self: flex-start; background: rgba(255,255,255,.92); color: #444; font-size: 27px; font-weight: 700; padding: 7px 14px; border-radius: 8px; }
+  .hid { visibility: hidden; }
+  .pill { position: absolute; right: 30px; display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 40px; padding: 12px 26px 12px 12px;
+    box-shadow: 0 12px 26px rgba(0,0,0,.22); font-size: 36px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+  .pill i { width: 58px; height: 58px; border-radius: 50%; background: var(--green); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 32px; flex: none; }
+  .pill span { color: var(--red); }
+  .stat { position: absolute; left: 30px; top: 1120px; width: 560px; background: #fff; border-radius: 24px; padding: 18px 26px 16px; box-shadow: 0 16px 34px rgba(0,0,0,.25); }
+  .stat .k { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--navy); }
+  .stat .v { display: flex; align-items: center; gap: 18px; margin-top: 4px; font-size: 96px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  .stat .v .a { color: #9a9aa0; }
+  .stat .v .ar { font-size: 64px; color: var(--ink); }
+  .stat .v .b { color: var(--green); }
+  .stat .v small { font-size: 40px; letter-spacing: 0; color: var(--navy); align-self: flex-end; margin-bottom: 10px; }
+  .gy { position: absolute; left: 30px; top: 1312px; display: flex; gap: 12px; align-items: center; background: var(--navy); color: #fff; border-radius: 40px; padding: 10px 24px 10px 10px;
+    font-size: 32px; font-weight: 900; box-shadow: 0 12px 26px rgba(0,0,0,.25); white-space: nowrap; }
+  .gy i { width: 50px; height: 50px; border-radius: 50%; background: var(--green); font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 30px; flex: none; }
+  .gy.bad i { background: var(--red); }
+  .rc { position: absolute; left: 8px; background: #fff; border-radius: 24px; padding: 18px 28px 16px; box-shadow: 0 16px 34px rgba(0,0,0,.25); }
+  .rc .k { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--red); }
+  .rc .v { display: flex; align-items: center; gap: 18px; margin-top: 2px; font-size: 104px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  .rc .v .a { color: #9a9aa0; } .rc .v .ar { font-size: 68px; } .rc .v .b { color: var(--green); }
+  .rc .s { margin-top: 8px; font-size: 32px; font-weight: 800; color: var(--navy); }
+  .rc .s b { display: inline-flex; width: 40px; height: 40px; border-radius: 50%; background: var(--green); color: #fff; align-items: center; justify-content: center; font-size: 26px; margin-right: 10px; vertical-align: -6px; }
+  .rc .q { font-size: 62px; font-weight: 900; letter-spacing: -1px; line-height: 1.05; color: var(--ink); margin-top: 6px; }
+  .rc .q span { color: var(--green); }
+  .rc .h { font-size: 64px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.02; margin-top: 4px; }
+
+  /* solusi / cta */
+  .pack { position: absolute; filter: drop-shadow(0 24px 30px rgba(0,0,0,.25)); }
+  .tri { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; gap: 18px; }
+  .tri div { background: #fff; border-radius: 40px; padding: 14px 28px 11px; font-size: 38px; font-weight: 900; box-shadow: 0 12px 26px rgba(0,0,0,.14); white-space: nowrap; }
+  .tri div:nth-child(1) { color: var(--red); } .tri div:nth-child(2) { color: #3a5cc8; } .tri div:nth-child(3) { color: #b07f00; }
+  .btn { position: absolute; left: 50%; background: var(--red); color: #fff; font-size: 56px; font-weight: 900; padding: 26px 50px 22px; border-radius: 60px; white-space: nowrap; box-shadow: 0 20px 40px rgba(160,10,20,.35); }
+  .arr { position: absolute; left: 0; width: 1080px; text-align: center; font-size: 140px; font-weight: 900; color: var(--red); line-height: 1; }
+
+  .why { position: absolute; left: 30px; display: flex; flex-direction: column; gap: 8px; }
+  .why .k { align-self: flex-start; background: var(--red); color: #fff; font-size: 26px; font-weight: 800; letter-spacing: 2px; padding: 8px 15px 7px; border-radius: 8px; }
+  .why .n { align-self: flex-start; background: #fff; color: var(--ink); font-size: 50px; font-weight: 900; padding: 10px 20px 8px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+  .why .n span { color: var(--green); }
+  .why .r { align-self: flex-start; background: rgba(31,42,86,.92); color: #fff; font-size: 27px; font-weight: 700; padding: 7px 14px; border-radius: 8px; }
+
+
+  .tag .r { max-width: 700px; }
+  .gy.info i { background: var(--gold); color: var(--ink); }
+  /* hook */
+  .hk { background: radial-gradient(ellipse at 50% 30%, #2a3870 0%, #18214a 55%, #0e1430 100%); color: #fff; overflow: hidden; }
+  .hk .kick { top: 300px; }
+  .hk .kick span { background: #fff; color: var(--navy); }
+  .hk .h1 { top: 390px; font-size: 96px; letter-spacing: -2px; }
+  .hk .h1 span { color: var(--gold); }
+  .theme { position: absolute; left: 50%; top: 680px; background: var(--red); color: #fff; font-size: 62px; font-weight: 900; line-height: 1.02; text-align: center;
+    padding: 22px 44px 18px; border-radius: 22px; white-space: nowrap; box-shadow: 0 18px 40px rgba(0,0,0,.4); letter-spacing: 1px; }
+  .faces { position: absolute; left: 0; width: 1080px; top: 950px; display: flex; justify-content: center; gap: 34px; }
+  .face { text-align: center; width: 230px; }
+  .face img { width: 220px; height: 220px; border-radius: 50%; display: block; margin: 0 auto; object-fit: cover; box-shadow: 0 0 0 8px #fff, 0 18px 34px rgba(0,0,0,.45); }
+  .faces.n4 { gap: 8px; } .faces.n4 .face { width: 246px; } .faces.n4 .face img { width: 196px; height: 196px; } .faces.n4 .face b { font-size: 31px; }
+  .face b { display: block; margin-top: 22px; font-size: 40px; font-weight: 900; }
+  .plat { position: absolute; left: 0; width: 1080px; top: 1330px; text-align: center; }
+  .plat .t { font-size: 34px; font-weight: 800; color: #c9d2f5; margin-bottom: 18px; }
+  .plat .row2 { display: flex; justify-content: center; gap: 12px; }
+  .plat .row2 div { font-size: 32px; font-weight: 900; padding: 11px 22px 9px; border-radius: 30px; color: #fff; }
+  .p-vid { background: var(--red); } .p-wa { background: #1fa855; } .p-sh { background: #ee4d2d; } .p-tt { background: #111; box-shadow: inset 0 0 0 3px #fff; } .p-fb { background: #1877f2; }
+  /* komen */
+  .km .kick { top: 250px; }
+  .km .sub { top: 330px; font-size: 38px; }
+  .shot { position: absolute; left: 540px; top: 960px; }
+  .shot .fr { position: relative; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 26px 60px rgba(0,0,0,.28), 0 0 0 6px #fff; }
+  .shot img { display: block; }
+  .shot .pb { position: absolute; left: -10px; top: -62px; font-size: 32px; font-weight: 900; color: #fff; padding: 10px 22px 8px; border-radius: 14px; box-shadow: 0 10px 20px rgba(0,0,0,.2); }
+  .dots { position: absolute; left: 0; width: 1080px; top: 1560px; display: flex; justify-content: center; gap: 16px; }
+  .dots i { width: 22px; height: 22px; border-radius: 50%; background: #c9ccd6; }
+  .dots i.on { background: var(--red); }
+  /* bridge */
+  #bridge .kick { top: 600px; }
+  #bridge .h1 { top: 690px; font-size: 104px; }
+  .dr { position: absolute; left: 50%; top: 1010px; display: flex; gap: 18px; align-items: center; background: #fff; border-radius: 50px; padding: 14px 36px 12px 14px; box-shadow: 0 16px 34px rgba(0,0,0,.14); white-space: nowrap; }
+  .dr i { width: 70px; height: 70px; border-radius: 50%; background: var(--navy); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; }
+  .dr b { font-size: 46px; font-weight: 900; } .dr span { font-size: 34px; font-weight: 700; color: #666; margin-left: 6px; }
+</style>
+</head>
+<body>
+<!-- ============ static overlays ============ -->
+<div class="g" id="logo"><div class="w"><b>MR-26</b><span>BOTANICAL PREPARATION</span></div></div>
+<div class="g" id="tag-razin"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Razin</div><div class="r">Kencing manis</div></div></div>
+<div class="g" id="tag-anita"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Anita, <span>Kajang</span></div><div class="r">Kencing manis</div></div></div>
+<div class="g" id="tag-azrin"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Azrin, <span>51 tahun</span></div><div class="r">Kencing manis</div></div></div>
+<div class="g" id="tag-rashimah"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Rashimah, <span>57</span></div><div class="r">Darah tinggi &amp; kencing manis</div></div></div>
+<div class="g" id="tag-intan"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Intan, <span>darah tinggi</span></div></div></div>
+<div class="g" id="tag-noraini"><div class="tag"><div class="k">PENGALAMAN PENGGUNA</div><div class="n">Noraini, <span>68</span></div><div class="r">Gula &amp; kolesterol</div></div></div>
+<div class="g" id="kz-dose"><div class="why" style="top:1060px"><div class="k">KHAIRULZAMANI, 56</div><div class="n">2 kapsul pagi <span>+ 2 malam</span></div><div class="r">Rasa lebih segar</div></div></div>
+<div class="g" id="st-razin"><div class="stat" style="top:1070px;width:560px"><div class="k">BACAAN GULA RAZIN</div><div class="v"><span class="a">10</span><span class="ar">→</span><span class="b">9</span></div></div></div>
+<div class="g" id="ch-razin-turun"><div class="gy " style="top:975px"><i>✓</i>Bacaan terus menurun</div></div>
+<div class="g" id="ch-anita-10"><div class="gy " style="top:1050px"><i>✓</i>Dah 10 botol · terus amalkan</div></div>
+<div class="g" id="st-anita"><div class="stat" style="top:1070px;width:560px"><div class="k">BACAAN GULA ANITA</div><div class="v"><span class="a">10–11</span><span class="ar">→</span><span class="b">6</span></div></div></div>
+<div class="g" id="st-azrin"><div class="stat" style="top:1120px;width:560px"><div class="k">BACAAN GULA AZRIN</div><div class="v"><span class="a">7.8</span><span class="ar">→</span><span class="b">5.5</span></div></div></div>
+<div class="g" id="ch-rash-dt"><div class="gy " style="top:1050px"><i>✓</i>Darah tinggi makin normal</div></div>
+<div class="g" id="ch-rash-gula"><div class="gy " style="top:1140px"><i>✓</i>Gula: borderline, terkawal</div></div>
+<div class="g" id="pr-intan"><div class="stat" style="top:860px;width:600px"><div class="k">TEKANAN DARAH INTAN</div><div class="v" style="font-size:80px;gap:12px"><span class="a">160</span><span class="ar" style="font-size:48px">→</span><span class="a" style="color:#6b6b72">130</span><span class="ar" style="font-size:48px">→</span><span class="b">120</span></div><div class="k" style="margin-top:8px;color:#555;letter-spacing:0;font-size:28px">4 bulan · bersama ubat doktor</div></div></div>
+<div class="g" id="sn-anita"><div class="stat" style="top:1030px;width:740px"><div class="k">TEMPOH SENAMAN ANITA</div><div class="v" style="font-size:84px"><span class="a">5–10</span><span class="ar" style="font-size:56px">→</span><span class="b">30–60</span><small>min</small></div></div></div>
+<div class="g" id="ch-nor-mengah"><div class="gy " style="top:1140px"><i>✓</i>Berjalan tak mengah lagi</div></div>
+<div class="g" id="ch-razin-ringan"><div class="gy " style="top:1050px"><i>✓</i>Badan rasa ringan</div></div>
+<div class="g" id="ch-razin-jarak"><div class="gy info" style="top:1140px"><i>i</i>Selang 2 jam dari ubat doktor</div></div>
+<div class="g" id="ch-anita-jaga"><div class="gy bad" style="top:1050px"><i>!</i>Asyik terjaga, ke tandas</div></div>
+<div class="g" id="ch-anita-kebas"><div class="gy bad" style="top:1140px"><i>!</i>Kebas tangan &amp; kaki</div></div>
+<div class="g" id="ch-anita-tidur"><div class="gy " style="top:1050px"><i>✓</i>Tidur makin nyenyak</div></div>
+<div class="g" id="ch-anita-toilet"><div class="gy " style="top:1140px"><i>✓</i>Kurang ke tandas malam</div></div>
+<div class="g" id="ch-razin-kebas"><div class="gy " style="top:1050px"><i>✓</i>Kebas beransur hilang</div></div>
+<div class="g" id="ch-razin-malam"><div class="gy " style="top:1140px"><i>✓</i>Kencing malam kurang · tidur nyenyak</div></div>
+<div class="g" id="ch-nor-kebas"><div class="gy " style="top:1140px"><i>✓</i>Kebas tangan berkurang</div></div>
+<div class="g" id="ch-razin-sijil"><div class="gy " style="top:1050px"><i>✓</i>Semak sijil &amp; kandungan dulu</div></div>
+<div class="g" id="ch-azrin-botani"><div class="gy " style="top:1140px"><i>✓</i>Bahan botani, semula jadi</div></div>
+<div class="g" id="ch-rash-border"><div class="gy " style="top:1050px"><i>✓</i>Darah tinggi &amp; gula: borderline</div></div>
+<div class="g" id="ch-rash-doktor"><div class="gy " style="top:1140px"><i>✓</i>Doktor: “semua dah okey”</div></div>
+<div class="g" id="w1a"><div class="pill" style="top:240px"><i>4</i>4 bahan aktif <span>dalam MR-26</span></div></div>
+<div class="g" id="w1b"><div class="pill" style="top:322px"><i>✓</i>Bantu kurangkan <span>rintangan insulin</span></div></div>
+<div class="g" id="w1c"><div class="pill" style="top:404px"><i>✓</i>Gula masuk sel <span>jadi tenaga</span></div></div>
+<div class="g" id="f1"><div class="pill" style="top:1420px"><i>4</i>4 bioaktif <span>dalam MR-26</span></div></div>
+<div class="g" id="f2"><div class="pill" style="top:1500px"><i>✓</i>Bantu <span>reset metabolisme</span></div></div>
+<div class="g" id="f3"><div class="pill" style="top:1420px"><i>✓</i>Kurangkan <span>rintangan insulin</span></div></div>
+<div class="g" id="f4"><div class="pill" style="top:1500px"><i>✓</i>Gula <span>lebih stabil</span></div></div>
+<div class="g" id="t1"><div class="pill" style="top:240px"><i>✓</i>Metabolic <span>Reset</span></div></div>
+<div class="g" id="t2"><div class="pill" style="top:322px"><i>✓</i>Gula masuk sel <span>→ tenaga</span></div></div>
+<div class="g" id="t3"><div class="pill" style="top:404px"><i>✓</i>Lebih bertenaga <span>&amp; segar</span></div></div>
+<div class="g" id="t4"><div class="pill" style="top:486px"><i>✓</i>Lebih fokus, <span>tak lemau</span></div></div>
+<div class="g" id="a1"><div class="pill" style="top:240px"><i>✓</i>Ada <span>liposomal vitamin C</span></div></div>
+<div class="g" id="a2"><div class="pill" style="top:322px"><i>✓</i>Antioksida kurangkan <span>oxidative stress</span></div></div>
+<div class="g" id="a3"><div class="pill" style="top:404px"><i>✓</i>Kurangkan <span>inflamasi badan</span></div></div>
+<div class="g" id="k1"><div class="pill" style="top:240px"><i>✓</i>Bila metabolisme <span>mula reset</span></div></div>
+<div class="g" id="k2"><div class="pill" style="top:322px"><i>✓</i>Gula boleh masuk <span>ke dalam sel</span></div></div>
+<div class="g" id="k3"><div class="pill" style="top:404px"><i>✓</i>Mitokondria <span>→ tenaga</span></div></div>
+<div class="g" id="k4"><div class="pill" style="top:240px"><i>✓</i>“Kunci” insulin <span>buka pintu sel</span></div></div>
+<div class="g" id="k5"><div class="pill" style="top:322px"><i>✓</i>Badan kembali <span>aktif</span></div></div>
+
+<!-- ============ hook (filled per video) ============ -->
+<div class="g hk" id="hook">
+  <div class="kick" id="hk"><span>KOMPILASI PENGGUNA</span></div>
+  <div class="abs h1" id="hh">APA KATA<br><span>PENGGUNA MR-26?</span></div>
+  <div class="theme" id="ht"></div>
+  <div class="faces" id="hf"></div>
+  <div class="plat" id="hp"><div class="t">Video testimoni + komen pengguna sebenar</div>
+    <div class="row2" id="hr"></div></div>
+</div>
+
+<!-- ============ komen (filled per video) ============ -->
+<div class="g light km" id="komen">
+  <div class="kick" id="kk"><span>KOMEN PENGGUNA SEBENAR</span></div>
+  <div class="sub" id="ks"></div>
+  <div id="kc"></div>
+  <div class="dots" id="kd"></div>
+</div>
+
+<!-- ============ bridge ============ -->
+<div class="g light" id="bridge">
+  <div class="kick" id="bk"><span>APA KATA DOKTOR?</span></div>
+  <div class="abs h1" id="bh">BAGAIMANA<br><span class="red">MR-26 MEMBANTU?</span></div>
+  <div class="dr" id="bd"><i>Dr</i><b>Dr. Wawi</b><span>Medical Doctor (MD)</span></div>
+</div>
+
+<!-- ============ cta ============ -->
+<div class="g light" id="cta">
+  <div class="abs h1" id="ch" style="top:300px;font-size:90px">JAGA KESIHATAN<br><span class="red">METABOLIK ANDA</span></div>
+  <div class="tri" id="ct" style="top:540px"><div id="ct1">Gula</div><div id="ct2">Tekanan darah</div><div id="ct3">Kolesterol</div></div>
+  <img class="pack" id="cp" src="assets/pack-crop.png" alt="" style="left:310px;top:660px;width:460px">
+  <div class="btn" id="cb" style="top:1170px">TEKAN BUTANG DI BAWAH</div>
+  <div class="arr" id="ca" style="top:1320px">↓</div>
+</div>
+
+<script>
+  const VIDS = {
+    1: { theme: 'BACAAN GULA', faces: [['razin', 'Razin'], ['anita', 'Anita'], ['azrin', 'Azrin']],
+         sub: 'Bacaan gula pengguna', shots: [['wa29', 'wa'], ['sh14', 'sh'], ['fb09', 'fb'], ['wa59', 'wa']] },
+    2: { theme: 'DARAH TINGGI<br>&amp; 3 SERANGKAI', faces: [['rashimah', 'Rashimah'], ['intan', 'Intan'], ['kz', 'Khairulzamani']],
+         sub: 'Darah tinggi, gula &amp; kolesterol', shots: [['wa52', 'wa'], ['wa64', 'wa'], ['fb11', 'fb'], ['wa30', 'wa']] },
+    3: { theme: 'LEBIH BERTENAGA', faces: [['anita', 'Anita'], ['noraini', 'Noraini'], ['razin', 'Razin']],
+         sub: 'Tenaga &amp; rasa segar', shots: [['wa56', 'wa'], ['tt24', 'tt'], ['fb04', 'fb'], ['fb06', 'fb']] },
+    4: { theme: 'TIDUR, TANDAS MALAM<br>&amp; KEBAS', faces: [['anita', 'Anita'], ['razin', 'Razin'], ['noraini', 'Noraini']],
+         sub: 'Tidur, tandas malam &amp; kebas', shots: [['wa65', 'wa'], ['wa58', 'wa'], ['wa31', 'wa'], ['fb12', 'fb']] },
+    5: { theme: 'DARI RAGU-RAGU<br>KE YAKIN', faces: [['kz', 'Khairulzamani'], ['razin', 'Razin'], ['azrin', 'Azrin'], ['rashimah', 'Rashimah']],
+         sub: 'Dari ragu-ragu ke yakin', shots: [['fb10', 'fb'], ['fb13', 'fb'], ['wa42', 'wa'], ['tt22', 'tt']] },
+  };
+  const PLAT = { wa: ['WhatsApp', '#1fa855'], sh: ['Shopee', '#ee4d2d'], tt: ['TikTok', '#111'], fb: ['Facebook', '#1877f2'] };
+  const SIZE = { wa29: [1000, 931], sh14: [1000, 892], fb09: [1000, 471], wa59: [1000, 967], wa52: [1000, 1111], wa64: [1000, 633], fb11: [1000, 451],
+    wa30: [1000, 396], wa56: [1000, 538], tt24: [1000, 1465], fb04: [1000, 260], fb06: [1000, 420], wa65: [1000, 693], wa58: [1000, 557], wa31: [1000, 919],
+    fb12: [1000, 358], fb10: [1000, 489], fb13: [1000, 509], wa42: [1000, 1154], tt22: [1000, 1291] };
+
+  const Q = new URLSearchParams(location.search).get('g') || 'hook1';
+  const m = Q.match(/^(hook|komen)(\d)$/), G = m ? m[1] : Q, V = m ? VIDS[+m[2]] : null;
+  document.getElementById(G).style.display = 'block';
+  const $ = s => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const eo = x => 1 - Math.pow(1 - x, 3);
+  const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const bo = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const p = (t, s, d, e = eo) => e(clamp((t - s) / d));
+  const set = (el, { x = 0, y = 0, s = 1, r = 0, o = 1, pre = '' } = {}) => { el.style.transform = `${pre} translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; el.style.opacity = o; };
+  const rise = (el, t, st, d = 50, pre = '') => { const k = p(t, st, .5); set(el, { pre, y: (1 - k) * d, o: k }); };
+  const pop = (el, t, st, pre = '') => { const k = p(t, st, .45, bo); set(el, { pre, s: .6 + .4 * k, o: p(t, st, .15) }); };
+  const CX = 'translateX(-50%)';
+
+  // komen: each screenshot holds SHOT seconds, sliding in from the right
+  const SHOT = 3.3, K0 = .5;
+  if (G === 'hook') {
+    $('#ht').innerHTML = V.theme;
+    $('#hf').className = 'faces' + (V.faces.length > 3 ? ' n4' : '');
+    $('#hr').innerHTML = '<div class="p-vid">Video</div>' + ['wa', 'sh', 'tt', 'fb'].filter(k => V.shots.some(x => x[1] === k))
+      .map(k => `<div class="p-${k}">${PLAT[k][0]}</div>`).join('');
+    $('#hf').innerHTML = V.faces.map(([f, n]) => `<div class="face"><img src="assets/face-${f}.jpg" alt=""><b>${n}</b></div>`).join('');
+  }
+  if (G === 'komen') {
+    $('#ks').innerHTML = V.sub;
+    $('#kc').innerHTML = V.shots.map(([s, pl], i) => {
+      const [w, h] = SIZE[s], k = Math.min(1, 960 / w, 1060 / h), W = Math.round(w * k), H = Math.round(h * k);
+      return `<div class="shot" id="s${i}" style="margin-left:${-W / 2}px;margin-top:${-H / 2 + 30}px"><div class="pb" style="background:${PLAT[pl][1]}">${PLAT[pl][0]}</div>` +
+        `<div class="fr"><img src="assets/c-${s}.jpg" alt="" style="width:${W}px;height:${H}px"></div></div>`;
+    }).join('');
+    $('#kd').innerHTML = V.shots.map(() => '<i></i>').join('');
+  }
+
+  const DUR = { hook: 3.9, komen: K0 + 4 * SHOT - .2, bridge: 2.3, cta: 6.85 };
+  function render(t) {
+    if (G === 'hook') {
+      rise($('#hk'), t, .05, 20); pop($('#hh'), t, .2);
+      pop($('#ht'), t, .7, CX); $('#ht').style.opacity = p(t, .7, .15);
+      document.querySelectorAll('.face').forEach((f, i) => pop(f, t, 1.1 + i * .18));
+      rise($('#hp'), t, 1.9, 40);
+    }
+    if (G === 'komen') {
+      rise($('#kk'), t, .05, 20); rise($('#ks'), t, .2, 20);
+      document.querySelectorAll('.shot').forEach((el, i) => {
+        const a = K0 + i * SHOT, kin = p(t, a - .45, .45, eio), kout = i < 3 ? p(t, a + SHOT - .45, .45, eio) : 0;
+        set(el, { x: (1 - kin) * 1100 - kout * 1100, r: (1 - kin) * 4 - kout * 4, o: kin * (1 - kout) });
+      });
+      document.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', t >= K0 + i * SHOT - .3 && (i === 3 || t < K0 + (i + 1) * SHOT - .3)));
+    }
+    if (G === 'bridge') { rise($('#bk'), t, .1, 20); pop($('#bh'), t, .3); pop($('#bd'), t, .8, CX); $('#bd').style.opacity = p(t, .8, .15); }
+    if (G === 'cta') {
+      pop($('#ch'), t, .1);
+      { const k = p(t, .4, .6, bo); set($('#cp'), { y: (1 - k) * 200 + Math.sin(t * 2) * 6, o: p(t, .4, .2) }); }
+      pop($('#ct1'), t, 2.6); pop($('#ct2'), t, 2.8); pop($('#ct3'), t, 3.0);
+      pop($('#cb'), t, 3.8, CX); $('#cb').style.opacity = p(t, 3.8, .15);
+      set($('#ca'), { y: Math.abs(Math.sin((t - 4.2) * 4)) * 30 * (t > 4.2 ? 1 : 0), o: p(t, 4.2, .2) });
+    }
+  }
+  window.DURATION = DUR[G] ? +(DUR[G] + (G === 'cta' ? .5 : 0)).toFixed(2) : 0;
+  window.render = render;
+  render(0);
+</script>
+</body>
+</html>
