@@ -15,3 +15,5 @@ Struktur: hook, apa berlaku dalam badan (3D), Dr. Wawi, garis masa Razin (5 hari
 `mr26-apa-berlaku-dalam-badan-90s-9x16.mp4` menambah: kenapa gula terkumpul dalam darah, sambungan Dr. Wawi, Mas Anita, dan cara amalkan (2 kapsul selepas sarapan, 2 selepas makan malam). VO tambahan: `src/vo-syalala-2.mp3`.
 
 Kod dalam `work/` kini membina versi 90 s; kod versi 66 s ada dalam sejarah git. Babak 3D tambahan: `cell_x` 0-3.6 (`cx1`) dan 3.6-7.6 (`cx2`), dicantum jadi `c/cell_x.mp4`; `vessel_x` 0-3; `dose` 0-2.4; `dose_x` 0-2.6.
+
+CTA penutup: "Klik link di bawah untuk dapatkan MR-26 sekarang!" (`src/vo-syalala-cta.mp3`). Tempoh penuh dengan CTA: 94 s.

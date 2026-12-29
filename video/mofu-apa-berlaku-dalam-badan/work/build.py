@@ -26,7 +26,7 @@ def seg(k):
 if not os.path.exists('c/cell.mp4'):
     open('c/l.txt','w').write("file cellA.mp4\nfile cellB.mp4\n");run('ffmpeg -v error -y -f concat -i c/l.txt -c copy c/cell.mp4'.split())
 if '--fast' not in sys.argv:
-    with ThreadPoolExecutor(3) as ex:list(ex.map(seg,[18] if '--part' in sys.argv else range(len(V))))
+    with ThreadPoolExecutor(3) as ex:list(ex.map(seg,[len(V)-1] if '--part' in sys.argv else range(len(V))))
 open('seg/l.txt','w').write(''.join(f'file {k:02d}.mp4\n' for k in range(len(V))))
 run('ffmpeg -v error -y -f concat -i seg/l.txt -c copy base.mp4'.split())
 ins=[];fc='';T=P['total']

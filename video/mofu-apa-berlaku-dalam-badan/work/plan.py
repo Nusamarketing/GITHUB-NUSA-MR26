@@ -1,10 +1,10 @@
 import json,subprocess,os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';SRC=R+'src/'
 # audio segments: file,in,out,tempo,start
-A=[('vo-syalala.mp3',.05,19.40,1.0),('vo-syalala-2.mp3',.12,10.55,1.1),('s02.mp4',72.10,84.78,1.0),('vo-syalala.mp3',19.45,21.30,1.0),('s02.mp4',22.80,31.50,1.0),('s02.mp4',36.72,44.50,1.0),('s02.mp4',47.62,51.45,1.0),('s02.mp4',53.36,60.14,1.0),('vo-syalala-2.mp3',10.68,16.48,1.05),('vo-syalala.mp3',21.36,33.84,1.0)]
+A=[('vo-syalala.mp3',.05,19.40,1.0),('vo-syalala-2.mp3',.12,10.55,1.1),('s02.mp4',72.10,84.78,1.0),('vo-syalala.mp3',19.45,21.30,1.0),('s02.mp4',22.80,31.50,1.0),('s02.mp4',36.72,44.50,1.0),('s02.mp4',47.62,51.45,1.0),('s02.mp4',53.36,60.14,1.0),('vo-syalala-2.mp3',10.68,16.48,1.05),('vo-syalala.mp3',21.36,33.84,1.0),('vo-syalala-cta.mp3',.04,3.84,1.0)]
 st=[];t=0
 for f,a,b,k in A: st.append(t); t+=(b-a)/k+(.06 if f!='x' else 0)
-TOTAL=round(t+0.94,2)
+TOTAL=round(t+1.0,2)
 # masa dalam skrip di bawah ikut VO lama (Aisyah); M menukarnya ke masa perkataan yang sama dalam VO Syalala
 M={0:([0,1,1.52,2.72,4,5.2,6.6,6.72,7.68,8.56,9.76,11.1,11.2,12.08,13.28,14.04,15.6,15.68,16.48,17.8,18.8,20.1,20.12,21.76,22.67],
       [.05,.897,1.337,2.257,3.457,4.417,5.6,5.697,6.497,7.057,8.177,9.4,9.457,10.177,11.137,11.777,13.2,13.297,13.937,15.057,15.937,17.2,17.377,18.497,19.40]),
@@ -45,7 +45,7 @@ L+= [[0.05,s(0,6.6),'title',['APA BERLAKU DALAM BADAN','BILA AMALKAN MR-26','SET
  [s(4,22.8),s(4,31.5),'seam',['5','HARI']],[s(5,36.72),s(5,44.5),'seam',['2','MINGGU']],[s(6,47.62),s(6,51.45),'seam',['2','BULAN KE-']],
  [s(5,39.18),s(5,44.5),'chk',['RINGAN',0]],[s(5,40.7),s(5,44.5),'chk',['CERGAS',1]],[s(5,42),s(5,44.5),'chk',['NAIK TANGGA CEPAT',2]],
  [s(9,88.0),s(9,91.7),'num',['45–60','HARI SECARA KONSISTEN']],
- [s(9,91.75),TOTAL+1,'end',[s(9,91.8),s(9,93.2),s(9,96.3),s(9,98.9)]]]
+ [s(9,91.75),TOTAL+1,'end',[s(9,91.8),s(9,93.2),s(9,96.3),s(10,.07),s(10,1.04)]]]
 L+=[[s(1,.5),s(1,2.9),'num',['SEL','KURANG RESPON']],[s(1,3.0),s(1,5.5),'num',['PINTU TUTUP','GULA SUSAH MASUK']],[s(1,5.6),s(1,8.15),'num',['GULA','TERKUMPUL DALAM DARAH']],[s(1,8.25),s(1,10.5),'num',['LETIH','BADAN KURANG TENAGA']],
  [s(8,12.56),s(8,14.27),'num',['2 KAPSUL','SELEPAS SARAPAN']],[s(8,14.32),s(8,16.48),'num',['2 KAPSUL','SELEPAS MAKAN MALAM']]]
 Lx=[x for x in L]
