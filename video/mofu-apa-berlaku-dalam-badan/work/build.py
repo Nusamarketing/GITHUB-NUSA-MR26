@@ -13,15 +13,15 @@ def seg(k):
     elif m=='wawi':
         run(ff+['-ss',str(i),'-i','../src/s02.mp4','-vf',f"scale=1080:1920:flags=lanczos,setsar=1,fps=30",'-frames:v',str(n)]+E+[o])
     elif m=='split':
-        parts={32.2:[('stomach',1.2,3),('villi',0,3),('vessel',0,3)],41:[('body',2,4),('vessel',2,4)],48.8:[('cell',5,4)]}
-        ps=parts[min(parts,key=lambda q:abs(q-p/30))];ins=[];fc='';
+        parts={22.8:[('stomach',1.2,3),('villi',0,3),('vessel',0,3)],36.72:[('body',2,4),('vessel',2,4)],47.62:[('cell',5,4)]}
+        ps=parts[i];ins=[];fc='';
         for j,(q,a,l) in enumerate(ps):ins+=['-ss',str(a),'-t',str(l),'-i',f'c/{q}.mp4'];fc+=f'[{j+1}:v]crop=720:640:0:{ {"stomach":330,"cell":560,"body":330}.get(q,320)},scale=1080:960:flags=lanczos,setsar=1,fps=30[b{j}];'
         fc+=''.join(f'[b{j}]' for j in range(len(ps)))+f'concat=n={len(ps)}:v=1,tpad=stop_mode=clone:stop_duration=2[bt];[0:v]crop=976:868:0:378,scale=1080:960:flags=lanczos,setsar=1,fps=30[tp];[tp][bt]vstack,drawbox=0:956:1080:8:0xc20d18:fill[v]'
         sk=0.255 if i==22.8 else 0  # langkau kad lama di awal klip Razin
         fc=fc.replace('[0:v]crop=976',f'[0:v]trim=start={sk},setpts=PTS-STARTPTS,tpad=start_duration={sk}:start_mode=clone,crop=976') if sk else fc
         run(ff+['-ss',str(i),'-i','../src/s02.mp4']+ins+['-filter_complex',fc,'-map','[v]','-frames:v',str(n)]+E+[o])
     else:
-        z="crop=w=iw*.84:h=ih*.84:x=(iw-ow)*.5:y=(ih-oh)*.55," if m=='zoom' else ''
+        z="crop=w=iw*.84:h=ih*.84:x=(iw-ow)*.5:y=(ih-oh)*.55," if m=='zoom' else 'eq=saturation=.35:brightness=-.06,' if m=='dim' else ''
         run(ff+['-ss',str(i),'-i',f'c/{c}.mp4','-vf',z+F,'-frames:v',str(n)]+E+[o])
 if not os.path.exists('c/cell.mp4'):
     open('c/l.txt','w').write("file cellA.mp4\nfile cellB.mp4\n");run('ffmpeg -v error -y -f concat -i c/l.txt -c copy c/cell.mp4'.split())
