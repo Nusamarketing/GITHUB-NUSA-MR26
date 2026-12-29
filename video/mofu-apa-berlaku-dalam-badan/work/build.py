@@ -11,7 +11,7 @@ def seg(k):
     elif c=='red':
         run(ff+['-f','lavfi','-i',f'gradients=s=1080x1920:c0=0xd8202a:c1=0x7c0911:x0=540:y0=200:x1=540:y1=1900:d={d+.2}:speed=0.00001:r=30','-frames:v',str(n)]+E+[o])
     elif m=='wawi':
-        run(ff+['-ss',str(i),'-i','../src/s02.mp4','-vf',f"crop=518:920:6:232,scale=1080:1920:flags=lanczos,setsar=1,fps=30",'-frames:v',str(n)]+E+[o])
+        run(ff+['-ss',str(i),'-i','../src/s02.mp4','-vf',f"scale=1080:1920:flags=lanczos,setsar=1,fps=30",'-frames:v',str(n)]+E+[o])
     elif m=='split':
         parts={32.2:[('stomach',1.2,3),('villi',0,3),('vessel',0,3)],41:[('body',2,4),('vessel',2,4)],48.8:[('cell',5,4)]}
         ps=parts[min(parts,key=lambda q:abs(q-p/30))];ins=[];fc='';
@@ -24,7 +24,7 @@ def seg(k):
 if not os.path.exists('c/cell.mp4'):
     open('c/l.txt','w').write("file cellA.mp4\nfile cellB.mp4\n");run('ffmpeg -v error -y -f concat -i c/l.txt -c copy c/cell.mp4'.split())
 if '--fast' not in sys.argv:
-    with ThreadPoolExecutor(3) as ex:list(ex.map(seg,[7,8,9,10,11,12,15,22] if '--part' in sys.argv else range(len(V))))
+    with ThreadPoolExecutor(3) as ex:list(ex.map(seg,[15] if '--part' in sys.argv else range(len(V))))
 open('seg/l.txt','w').write(''.join(f'file {k:02d}.mp4\n' for k in range(len(V))))
 run('ffmpeg -v error -y -f concat -i seg/l.txt -c copy base.mp4'.split())
 ins=[];fc='';T=P['total']

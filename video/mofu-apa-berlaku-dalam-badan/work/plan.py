@@ -19,6 +19,7 @@ cap(4,[(36.72,'Selepas *2 minggu*'),(38.16,'badan saya dah rasa'),(39.18,'macam 
 cap(5,[(47.62,'Bila dah menghampiri'),(48.94,'*bulan yang ke-2*'),(50.28,'dah turun'),(50.74,'pada *6*')],51.45)
 cap(6,[(84.7,'Jadi amalkan'),(86.2,'secara *konsisten*')],87.8)
 cap(6,[(88.0,'Sekurang-kurangnya'),(88.88,'*45 hingga 60* hari')],91.5)
+C=[c for c in C if not at(1,72.0)<=c[0]<at(1,74.95)]  # Dr. Wawi bingkai penuh: guna sari kata asal rakaman
 L=[]  # badges: start,end,type,args
 s=lambda i,x:round(at(i,x),3)
 L+= [[0.05,s(0,6.6),'title',['APA BERLAKU DALAM BADAN','BILA AMALKAN MR-26','SETIAP HARI?']],
