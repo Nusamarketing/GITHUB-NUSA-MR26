@@ -1,9 +1,9 @@
-# MR-26: Apa berlaku dalam badan bila amalkan MR-26 setiap hari? (9:16, 68 s)
+# MR-26: Apa berlaku dalam badan bila amalkan MR-26 setiap hari? (9:16, 66 s)
 
 Struktur: hook, apa berlaku dalam badan (3D), Dr. Wawi, garis masa Razin (5 hari, 2 minggu, bulan ke-2), saranan 45-60 hari, Pakej 4 Percuma 2.
 
 - Animasi 3D: `work/scene.html` (three.js). Muzik dan bunyi: dijana oleh `work/music.py`.
-- VO baru: `src/vo.mp3` (ElevenLabs, Aisyah). VO tawaran, Razin dan Dr. Wawi diambil dari `mofu-s2-02-berapa-lama` (9:16).
+- VO: `src/vo-syalala.mp3` (ElevenLabs, Syalala, eleven_v4). Klip Razin dan Dr. Wawi diambil dari `mofu-s2-02-berapa-lama` (9:16).
 
 ## Bina semula (dari folder `work`)
 1. Salin `mr26-mofu-s2-02-berapa-lama-9x16.mp4` (branch `claude/adoring-euler-ub1414`) ke `src/s02.mp4`.

@@ -1,11 +1,22 @@
 import json,subprocess,os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/';SRC=R+'src/'
 # audio segments: file,in,out,tempo,start
-A=[('vo.mp3',0,22.67,1.1),('s02.mp4',72.10,81.45,1.0),('s02.mp4',20.32,22.42,1.0),('s02.mp4',22.80,31.50,1.0),('s02.mp4',36.72,44.50,1.0),('s02.mp4',47.62,51.45,1.0),('s02.mp4',84.70,99.25,1.08)]
+A=[('vo-syalala.mp3',.05,19.40,1.0),('s02.mp4',72.10,81.45,1.0),('vo-syalala.mp3',19.45,21.30,1.0),('s02.mp4',22.80,31.50,1.0),('s02.mp4',36.72,44.50,1.0),('s02.mp4',47.62,51.45,1.0),('vo-syalala.mp3',21.36,33.84,1.0)]
 st=[];t=0
 for f,a,b,k in A: st.append(t); t+=(b-a)/k+(.06 if f!='x' else 0)
 TOTAL=round(t+2.2,2)
-at=lambda i,x:st[i]+(x-A[i][1])/A[i][3]
+# masa dalam skrip di bawah ikut VO lama (Aisyah); M menukarnya ke masa perkataan yang sama dalam VO Syalala
+M={0:([0,1,1.52,2.72,4,5.2,6.6,6.72,7.68,8.56,9.76,11.1,11.2,12.08,13.28,14.04,15.6,15.68,16.48,17.8,18.8,20.1,20.12,21.76,22.67],
+      [.05,.897,1.337,2.257,3.457,4.417,5.6,5.697,6.497,7.057,8.177,9.4,9.457,10.177,11.137,11.777,13.2,13.297,13.937,15.057,15.937,17.2,17.377,18.497,19.40]),
+   2:([20.32,21.08,22.42],[19.45,20.097,21.30]),
+   6:([84.7,86.2,87.8,88.0,88.88,91.5,91.8,93.2,96.3,98.9,99.25],[21.36,22.657,23.72,23.777,24.657,26.95,27.048,28.737,31.377,32.6,33.84])}
+def conv(i,x):
+    if i not in M: return x
+    a,b=M[i]
+    for j in range(len(a)-1):
+        if x<=a[j+1]: return b[j]+(x-a[j])*(b[j+1]-b[j])/(a[j+1]-a[j])
+    return b[-1]
+at=lambda i,x:st[i]+(conv(i,x)-A[i][1])/A[i][3]
 C=[]
 def cap(i,txts,end):   # txts: [(srctime,text)]
     for j,(x,s) in enumerate(txts):

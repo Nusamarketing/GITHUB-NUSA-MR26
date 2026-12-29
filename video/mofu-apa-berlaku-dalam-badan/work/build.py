@@ -17,6 +17,8 @@ def seg(k):
         ps=parts[min(parts,key=lambda q:abs(q-p/30))];ins=[];fc='';
         for j,(q,a,l) in enumerate(ps):ins+=['-ss',str(a),'-t',str(l),'-i',f'c/{q}.mp4'];fc+=f'[{j+1}:v]crop=720:640:0:{ {"stomach":330,"cell":560,"body":330}.get(q,320)},scale=1080:960:flags=lanczos,setsar=1,fps=30[b{j}];'
         fc+=''.join(f'[b{j}]' for j in range(len(ps)))+f'concat=n={len(ps)}:v=1,tpad=stop_mode=clone:stop_duration=2[bt];[0:v]crop=976:868:0:378,scale=1080:960:flags=lanczos,setsar=1,fps=30[tp];[tp][bt]vstack,drawbox=0:956:1080:8:0xc20d18:fill[v]'
+        sk=0.255 if i==22.8 else 0  # langkau kad lama di awal klip Razin
+        fc=fc.replace('[0:v]crop=976',f'[0:v]trim=start={sk},setpts=PTS-STARTPTS,tpad=start_duration={sk}:start_mode=clone,crop=976') if sk else fc
         run(ff+['-ss',str(i),'-i','../src/s02.mp4']+ins+['-filter_complex',fc,'-map','[v]','-frames:v',str(n)]+E+[o])
     else:
         z="crop=w=iw*.84:h=ih*.84:x=(iw-ow)*.5:y=(ih-oh)*.55," if m=='zoom' else ''
@@ -24,7 +26,7 @@ def seg(k):
 if not os.path.exists('c/cell.mp4'):
     open('c/l.txt','w').write("file cellA.mp4\nfile cellB.mp4\n");run('ffmpeg -v error -y -f concat -i c/l.txt -c copy c/cell.mp4'.split())
 if '--fast' not in sys.argv:
-    with ThreadPoolExecutor(3) as ex:list(ex.map(seg,[15] if '--part' in sys.argv else range(len(V))))
+    with ThreadPoolExecutor(3) as ex:list(ex.map(seg,[18] if '--part' in sys.argv else range(len(V))))
 open('seg/l.txt','w').write(''.join(f'file {k:02d}.mp4\n' for k in range(len(V))))
 run('ffmpeg -v error -y -f concat -i seg/l.txt -c copy base.mp4'.split())
 ins=[];fc='';T=P['total']
