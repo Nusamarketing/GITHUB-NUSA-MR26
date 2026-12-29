@@ -20,3 +20,9 @@ Gaya sama dengan `../mofu-apa-berlaku-dalam-badan` (3D + VO Syalala + Dr. Wawi +
 4. `python3 work/mk.py N wN`, kemudian dalam `wN/`: `python3 music.py; node rov.js; python3 build.py` menghasilkan `out.mp4`.
 
 `fix.json` membuang bingkai kad atau orang lain di hujung klip sumber.
+
+## Video 5: "60 hari dalam badan" (90 s)
+`mr26-dalam-badan-5-60-hari-9x16.mp4`. Satu VO dari awal sampai habis, garis masa Hari 1, 7, 14, 30, 45–60, watak rangka lutsinar 3D, sari kata menyala setiap perkataan. Tiada rakaman orang sebenar.
+- Susun: `python3 work/mk60.py wN`, kemudian langkah 4 di atas tetapi guna `build60.py` sebagai `build.py` (tanpa `fix.json`).
+- Babak tambahan (saat): h_take 4, h_cap 2.8, h_run 5.5, h_stairs 2.2, h_sleep 3.5, h_wake 2.5, shield 4.6, cal 2.7, cal_x 3.3.
+- Ayat "ada pengguna" merujuk testimoni Razin (2 minggu: badan ringan, naik tangga; sebulan: tidur nyenyak) dan komen WhatsApp (segar bila bangun tidur).
