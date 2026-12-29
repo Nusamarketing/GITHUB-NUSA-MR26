@@ -1,0 +1,8 @@
+work/node_modules
+work/c
+work/seg
+work/ov
+work/*.json
+work/*.wav
+work/*.mp4
+src/s02.mp4

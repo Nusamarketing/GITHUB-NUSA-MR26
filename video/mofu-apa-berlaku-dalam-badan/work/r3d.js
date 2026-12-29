@@ -1,0 +1,11 @@
+// node r3d.js stills  |  node r3d.js scene t0 t1 fps out.mp4
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
+const root=path.resolve(__dirname,'..'),mt={'.js':'text/javascript','.html':'text/html','.png':'image/png'};
+(async()=>{const s=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':mt[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0,'127.0.0.1');await new Promise(r=>s.on('listening',r));
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const open=async n=>{const p=await b.newPage({viewport:{width:720,height:1280}});p.on('pageerror',e=>console.log(n,'ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(n,m.text().slice(0,600)));await p.goto(`http://127.0.0.1:${s.address().port}/work/scene.html?s=${n}`);await p.waitForFunction('window.ready',{timeout:60000});return p};
+const shot=(p,t)=>p.evaluate(t=>{seek(t);return document.querySelector('canvas').toDataURL('image/jpeg',.95)},t).then(d=>Buffer.from(d.split(',')[1],'base64'));
+if(process.argv[2]=='stills'){for(const [n,ts] of Object.entries(JSON.parse(process.argv[3]))){const p=await open(n);const a=Date.now();for(const t of ts)fs.writeFileSync(`${root}/work/st-${n}-${t}.jpg`,await shot(p,t));console.log(n,(Date.now()-a)/ts.length,'ms/frame');await p.close()}}
+else{const [,,n,t0,t1,fps,out]=process.argv;const p=await open(n);const f=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r',fps,'-i','-','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});
+for(let i=0;i<Math.round((t1-t0)*fps);i++){if(!f.stdin.write(await shot(p,+t0+i/fps)))await new Promise(r=>f.stdin.once('drain',r))}f.stdin.end();await new Promise(r=>f.on('close',r));console.log('done',out)}
+await b.close();s.close()})()
