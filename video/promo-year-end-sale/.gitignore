@@ -1,0 +1,9 @@
+node_modules/
+work/c/
+work/bg/
+work/fr/
+work/st/
+work/*.wav
+work/ev.json
+out.mp4
+package-lock.json

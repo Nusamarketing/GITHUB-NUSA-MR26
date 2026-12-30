@@ -1,0 +1,133 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:P;font-weight:700;src:url(node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:900;src:url(node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#a00d16;font-family:P;font-weight:900;color:#fff;letter-spacing:-.02em}
+.s{position:absolute;inset:0;overflow:hidden}.e{position:absolute;left:0;right:0;text-align:center;line-height:1;will-change:transform}
+.red{background:radial-gradient(circle at 50% 42%,#ea2a33 0,#bd121b 48%,#72060d 100%)}
+.lite{background:linear-gradient(#f7f7f9,#dcdde3);color:#1c1c20}.dark{background:radial-gradient(circle at 50% 40%,#3a0a10 0,#170306 65%,#0b0102 100%)}
+.rays{position:absolute;left:-760px;top:-340px;width:2600px;height:2600px;opacity:.13;background:repeating-conic-gradient(#fff 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%)}
+.y{color:#ffd91a}.r{color:#cf1420}.pill{display:inline-block;padding:16px 38px 14px;border-radius:22px}
+.py{background:#ffd91a;color:#1c1c20}.pr{background:#cf1420;color:#fff}.pw{background:#fff;color:#cf1420}.pk{background:#141416;color:#fff}.pg{background:#0f9d4e;color:#fff}
+.b{position:absolute}.b img{position:relative;z-index:1;width:100%;display:block;filter:drop-shadow(0 22px 20px rgba(0,0,0,.35))}
+.tag{z-index:2;position:absolute;left:50%;top:-26px;transform:translateX(-50%) rotate(-6deg);background:#0f9d4e;color:#fff;font-size:36px;padding:10px 16px 8px;border-radius:12px;letter-spacing:0;white-space:nowrap;box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.card{position:absolute;left:70px;right:70px;border-radius:40px;background:#fff;box-shadow:0 26px 60px rgba(0,0,0,.18);padding:44px 52px}
+canvas{position:absolute;inset:0}
+.cap{position:absolute;width:70px;height:170px;border-radius:35px;background:linear-gradient(90deg,#8d0911,#f0444c 32%,#d81d27 60%,#7d070e)}
+.cap:after{content:'';position:absolute;inset:0 0 50% 0;border-radius:35px 35px 0 0;background:linear-gradient(90deg,#b3121b,#ff7a80 32%,#ee3a43 60%,#a00d16)}
+</style><body><script>
+// Masa (saat) ikut perkataan dalam vo.mp3 (take B)
+const D=document,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(a,b,t)=>cl((t-a)/(b-a)),out=x=>1-Math.pow(1-x,3);
+const back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,rr=(a,b)=>a+(b-a)*rnd();
+const els=[],scenes=[];let cur;
+function scene(a,b,cls,extra=''){const d=D.createElement('div');d.className='s '+cls;d.innerHTML=extra;D.body.append(d);cur={a,b,d,f:[]};scenes.push(cur);return cur}
+// anim: pop, slam, up, left, right, drop, fade
+function el(t0,anim,css,html,o={}){const d=D.createElement('div');d.className=o.cls||'e';d.style.cssText=css;d.innerHTML=html;(o.in||cur.d).append(d);els.push({d,t0,anim,t1:o.t1??99,rot:o.rot||0,bob:o.bob||0,pulse:o.pulse});return d}
+const bottle=(t0,anim,x,y,w,o={})=>el(t0,anim,`left:${x}px;top:${y}px;width:${w}px;z-index:${o.z||1}`,(o.tag?`<div class=tag>${o.tag}</div>`:'')+'<img src=../src/bottle.png>',{cls:'b',...o});
+function caps(n){for(let i=0;i<n;i++){const d=D.createElement('div');d.className='cap';const near=i%3==0,s=near?rr(1.1,1.5):rr(.4,.7),x=(i%2?rr(850,1040):rr(-40,120)),y=rr(80,1750),r=rr(0,360),v=rr(12,34)*(i%2?1:-1),ph=rr(0,6);d.style.cssText=`left:${x}px;top:${y}px;filter:blur(${near?7:2}px);opacity:${near?.85:.7}`;cur.d.append(d);const c=cur;c.f.push(t=>d.style.transform=`translateY(${Math.sin(t*1.3+ph)*26}px) scale(${s}) rotate(${r+v*t}deg)`)}}
+function rays(){const d=D.createElement('div');d.className='rays';cur.d.append(d);cur.f.push(t=>d.style.transform=`rotate(${t*9}deg)`)}
+function conf(t0,n,power=1){const c=D.createElement('canvas');c.width=1080;c.height=1920;c.style.zIndex=-1;cur.d.append(c);const x=c.getContext('2d'),P=[];for(let i=0;i<n;i++){const L=i%2;P.push({x:L?1120:-40,y:rr(900,1250),vx:(L?-1:1)*rr(200,1150)*power,vy:-rr(700,2100)*power,w:rr(12,26),h:rr(18,36),r:rr(0,6),s:rr(3,12),c:['#ffd91a','#fff','#ff6a70','#ffb300'][i%4]})}
+ cur.f.push(t=>{x.clearRect(0,0,1080,1920);const u=t-t0;if(u<0)return;for(const q of P){const k=(1-Math.exp(-1.1*u))/1.1,X=q.x+q.vx*k+Math.sin(u*3+q.r)*20,Y=q.y+q.vy*k+430*u*u*.75;if(Y>1960)continue;x.save();x.translate(X,Y);x.rotate(q.r+u*q.s*.5);x.scale(1,Math.cos(u*q.s+q.r));x.fillStyle=q.c;x.fillRect(-q.w/2,-q.h/2,q.w,q.h);x.restore()}})}
+
+// 1 HOOK
+scene(0,3.38,'red');rays();caps(9);
+el(.04,'slam','top:300px;font-size:206px','HARGA<br>SAMA',{});
+el(.42,'slam','top:960px;font-size:330px;letter-spacing:-.06em','<span class=y><span style="font-size:.5em;vertical-align:.66em;margin-right:.08em">RM</span>219</span>',{t1:1.94});
+el(1.24,'pop','top:760px;font-size:74px','<span class="pill pk">TAPI DAPAT LEBIH</span>');
+bottle(1.9,'drop',610,930,300,{rot:6,bob:1});
+el(2.16,'slam','top:990px;left:110px;right:auto;font-size:330px;letter-spacing:-.06em','<span class=y>+1</span>');
+el(2.46,'pop','top:1330px;left:105px;right:auto;font-size:120px','<span class=y>BOTOL!</span>');
+conf(2.2,70);
+// 2 YEAR END SALE
+scene(3.38,6.26,'red','<img id=bg style="z-index:-2;position:absolute;inset:0;width:1080px;height:1920px"><div style="z-index:-2;position:absolute;inset:0;background:linear-gradient(rgba(110,4,12,.75) 0,rgba(110,4,12,.35) 34%,transparent 46%)"></div>');
+{const im=cur.d.querySelector('#bg');cur.f.push(t=>{const n=String(1+Math.round(cl(t-3.3,0,3.36)*30)).padStart(3,'0');const s=`bg/${n}.jpg`;if(im.getAttribute('src')!=s)im.src=s;im.style.transform='translateY(170px) scale(1.1)'})}
+el(3.42,'slam','top:225px;font-size:168px','YEAR END');
+el(3.82,'slam','top:385px;font-size:300px','<span class=y>SALE</span>');
+el(5.4,'pop','top:1500px;font-size:80px','<span class="pill pw">DAH BERMULA!</span>');
+conf(3.8,110,1.1);
+// 3 SEBELUM NI
+const X=i=>84+i*234,W=208,Y1=590,Y2=1115;
+scene(6.26,8.92,'lite');
+el(6.34,'pop','top:250px;font-size:56px','<span class="pill" style="background:#8b8c95;color:#fff">SEBELUM INI</span>');
+el(7.1,'up','top:375px;font-size:104px','BELI 4',{t1:7.86});
+for(let i=0;i<4;i++)bottle(7.12+i*.09,'drop',X(i),Y1,W);
+el(7.86,'pop','top:375px;font-size:104px;letter-spacing:-.04em','BELI 4 <span style="color:#0f9d4e">PERCUMA 2</span>');
+for(let i=0;i<2;i++)bottle(7.9+i*.16,'drop',X(i)+117,Y2,W,{tag:'PERCUMA'});
+el(7.9,'fade',`top:${Y2+4}px;left:${X(2)+117}px;width:${W}px;right:auto;height:470px;border:8px dashed #b9bac4;border-radius:40px;font-size:150px;line-height:450px;color:#b9bac4`,'?');
+// 4 SEKARANG
+scene(8.92,12.34,'red');rays();
+el(9.0,'pop','top:235px;font-size:66px','<span class="pill py">YEAR END SALE</span>');
+el(9.94,'slam','top:372px;font-size:100px','BELI 4',{t1:10.84});
+el(10.84,'up','top:372px;font-size:100px','BELI 4 PERCUMA',{t1:11.4});
+el(11.4,'slam','top:366px;font-size:108px;letter-spacing:-.04em','BELI 4 <span class=y>PERCUMA 3</span>');
+for(let i=0;i<4;i++)bottle(9.96+i*.09,'drop',X(i),Y1,W);
+for(let i=0;i<2;i++)bottle(10.84+i*.15,'drop',X(i)+100,Y2,W,{tag:'PERCUMA'});
+{const g=el(11.4,'pop',`left:${X(2)-94}px;top:${Y2-110}px;width:640px;height:700px;background:radial-gradient(closest-side,rgba(255,217,26,.75),transparent);z-index:0`,'',{cls:'b'})}
+bottle(11.4,'slam',X(2)+112,Y2-14,W*1.1,{tag:'PERCUMA',z:3,pulse:1});
+conf(11.46,90);
+// 5 HARGA
+scene(12.34,15.2,'red');rays();caps(8);
+el(12.4,'pop','top:330px;font-size:120px','HARGANYA?');
+el(13.34,'pop','top:520px;font-size:76px','<span class="pill pk">MASIH</span>');
+el(13.56,'slam','top:690px;font-size:350px;letter-spacing:-.06em','<span class=y><span style="font-size:.5em;vertical-align:.66em;margin-right:.08em">RM</span>219</span>',{pulse:1});
+el(14.3,'pop','top:1075px;font-size:62px','<span class="pill pw">DAPAT 7 BOTOL</span>');
+for(let i=0;i<7;i++)bottle(14.3+i*.06,'drop',72+i*134,1230-(i%2?0:0),130);
+// 6 JOM KIRA
+scene(15.2,24.94,'lite');
+el(15.26,'slam','top:225px;font-size:140px','JOM <span class=r>KIRA</span>');
+const row=(l,v,c='')=>`<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:50px;font-weight:700;letter-spacing:-.01em;padding:7px 0;color:#55565e"><span>${l}</span><b style="font-weight:900;color:#1c1c20;${c}">${v}</b></div>`;
+el(16.2,'left','top:410px;height:470px','<div class="pill" style="background:#8b8c95;color:#fff;font-size:44px;border-radius:14px;padding:10px 24px 8px">DULU</div>'+row('4 percuma 2','6 botol')+row('Harga','RM219')+'<div style="border-top:4px dashed #d6d7dd;margin:10px 0"></div>',{cls:'card'});
+el(18.28,'pop','top:732px;left:122px;right:122px;display:flex;justify-content:space-between;align-items:baseline;font-size:44px;color:#55565e;transform-origin:50% 50%','<span>Sebotol</span><span style="font-size:112px;color:#6d6e78;letter-spacing:-.04em;position:relative">RM36.50<i id=st style="position:absolute;left:-8px;right:-8px;top:46%;height:12px;background:#cf1420;border-radius:6px;transform-origin:0 50%"></i></span>');
+for(let i=0;i<6;i++)bottle(16.6+i*.07,'drop',96+i*150,1010,138,{t1:20.44,tag:i>3?'<span style="font-size:22px">PERCUMA</span>':''});
+{const st=D.getElementById('st');cur.f.push(t=>st.style.transform=`rotate(-5deg) scaleX(${out(p(22.6,22.95,t))})`)}
+el(20.46,'right','top:930px;height:560px;background:linear-gradient(#d81a25,#a50d16);color:#fff','<div class="pill py" style="font-size:44px;border-radius:14px;padding:10px 24px 8px">YEAR END SALE</div>'+row('4 percuma 3','7 botol','color:#ffd91a;font-size:66px').replace('#55565e','#fff')+row('Harga','RM219','color:#fff').replace('#55565e','#fff')+'<div style="border-top:4px dashed rgba(255,255,255,.4);margin:10px 0"></div>',{cls:'card'});
+el(23.46,'slam','top:1300px;left:122px;right:122px;display:flex;justify-content:space-between;align-items:baseline;font-size:44px;color:#fff','<span>Sebotol</span><span class=y style="font-size:150px;letter-spacing:-.05em">RM31.29</span>',{pulse:1});
+el(24.2,'slam','top:1525px;font-size:62px','<span class="pill pg">JIMAT RM5.21 SEBOTOL!</span>',{rot:-3});
+// 7 52 HARI
+scene(24.94,27.1,'red');caps(8);
+el(25.0,'pop','top:330px;font-size:84px','CUKUP UNTUK');
+el(25.62,'slam','top:440px;font-size:460px;letter-spacing:-.07em','<span class=y>52</span>');
+el(26.2,'slam','top:880px;font-size:190px','HARI');
+for(let i=0;i<7;i++)bottle(25.1+i*.05,'drop',72+i*134,1140,130);
+el(25.9,'up','top:1500px;font-size:42px;font-weight:700;letter-spacing:0','7 botol × 30 kapsul, 4 kapsul sehari');
+// 8 100 ORANG
+scene(27.1,30.86,'dark');
+el(27.14,'slam','top:250px;font-size:150px','TAPI <span class=y>CEPAT!</span>',{t1:28.5});
+el(28.5,'pop','top:270px;font-size:92px','<span class="pill pr">PROMO TERHAD</span>');
+{const g=D.createElement('div');g.style.cssText='position:absolute;left:115px;top:500px;width:850px;height:850px';let h='';for(let i=0;i<100;i++)h+=`<svg viewBox="0 0 40 40" style="position:absolute;left:${i%10*85}px;top:${(i/10|0)*85}px;width:78px;height:78px"><circle cx=20 cy=12 r=8 /><path d="M5 38c0-20 30-20 30 0z"/></svg>`;g.innerHTML=h;cur.d.append(g);const S=[...g.children];cur.f.push(t=>{S.forEach((s,i)=>{const a=27.3+(i%10+(i/10|0))*.035,b=28.5+i*.0125,k=back(p(a,a+.25,t)),l=p(b,b+.12,t);s.style.transform=`scale(${k*(1+.25*Math.sin(l*Math.PI))})`;s.style.fill=l>.5?'#e8242f':'#5b2a2f'});g.style.opacity=1-.72*p(29.2,29.4,t)})}
+el(29.24,'slam','top:640px;font-size:430px;letter-spacing:-.07em','<span class=y>100</span>',{pulse:1});
+el(29.8,'slam','top:1060px;font-size:150px','ORANG');
+el(30.04,'pop','top:1240px;font-size:100px','<span class="pill pw">SAHAJA</span>');
+// 9 CTA
+scene(30.86,99,'red');rays();caps(8);
+el(30.92,'pop','top:235px;font-size:58px','<span class="pill py">YEAR END SALE</span>');
+el(31.0,'up','top:372px;font-size:108px;letter-spacing:-.04em','BELI 4 <span class=y>PERCUMA 3</span>');
+for(let i=0;i<4;i++)bottle(31.02+i*.05,'drop',178+i*184,505,172);
+for(let i=0;i<3;i++)bottle(31.22+i*.07,'drop',245+i*205,665,180,{tag:'PERCUMA',z:3});
+el(31.5,'slam','top:1100px;font-size:170px;letter-spacing:-.05em','RM219');
+el(31.7,'up','top:1272px;font-size:46px;letter-spacing:0','RM31.29 sebotol · <span class=y>100 orang sahaja</span>');
+el(31.9,'pop','top:1365px;font-size:74px','<span class="pill pw" style="padding:30px 54px 26px;box-shadow:0 18px 40px rgba(0,0,0,.35)">KLIK LINK DI BAWAH</span>',{pulse:2});
+{const a=el(32.3,'fade','top:1525px','<svg width=110 height=110 viewBox="0 0 110 110" fill=none stroke=#fff stroke-width=14 stroke-linecap=round stroke-linejoin=round><path d="M20 15l35 32 35-32M20 60l35 32 35-32"/></svg>');cur.f.push(t=>a.firstChild.style.transform=`translateY(${10*Math.sin(t*7)}px)`)}
+conf(31.0,70);
+
+const fl=D.createElement('div');fl.style.cssText='position:absolute;inset:0;background:#fff;pointer-events:none;z-index:50';D.body.append(fl);
+const slams=els.filter(e=>e.anim=='slam').map(e=>e.t0);
+window.CUTS=scenes.slice(1).map(s=>s.a);window.HITS=slams;window.POPS=els.filter(e=>['pop','drop'].includes(e.anim)).map(e=>e.t0);
+window.set=t=>{let k=0;
+ scenes.forEach((s,i)=>{const on=t>=s.a&&t<s.b+.0;s.d.style.display=on?'':'none';if(!on)return;s.f.forEach(f=>f(t));
+  const u=i?out(p(s.a,s.a+.28,t)):1;let sh=0;for(const h of slams)if(h<=t&&t-h<.3&&h>=s.a)sh=Math.max(sh,1-(t-h-.1)/.2);sh=cl(sh)*(slams.some(h=>t-h>=.1&&t-h<.3)?1:0);
+  s.d.style.transform=`translate(${(1-u)*0+Math.sin(t*95)*12*sh}px,${Math.cos(t*83)*12*sh}px) scale(${1.03+.14*(1-u)+.02*(t-s.a)/Math.max(3,Math.min(8,s.b-s.a))})`;if(i)k=Math.max(k,.75*(1-p(s.a,s.a+.16,t)))});
+ fl.style.opacity=k;
+ for(const e of els){if(t<e.t0||t>=e.t1){e.d.style.visibility='hidden';continue}e.d.style.visibility='';const u=t-e.t0;let x=0,y=0,s=1,o=1,r=e.rot;
+  if(e.anim=='pop')s=Math.max(.01,back(p(0,.28,u))),o=p(0,.08,u);
+  if(e.anim=='slam'){const q=p(0,.13,u);s=2.6-1.6*q*q;o=p(0,.09,u);s*=1-.06*Math.sin(Math.PI*p(.13,.3,u))}
+  if(e.anim=='up')y=70*(1-out(p(0,.3,u))),o=p(0,.18,u);
+  if(e.anim=='left')x=-1100*(1-back(p(0,.42,u))*1);if(e.anim=='right')x=1100*(1-back(p(0,.42,u)));
+  if(e.anim=='drop'){const q=p(0,.34,u);y=-520*(1-back(q));o=p(0,.1,u);s=1}
+  if(e.anim=='fade')o=p(0,.3,u);
+  if(e.bob)y+=10*Math.sin(u*3);if(e.pulse&&u>.45)s*=1+(e.pulse>1?.035:.02)*Math.sin((u-.45)*(e.pulse>1?8:6));
+  e.d.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;e.d.style.opacity=o}
+};
+D.fonts.load('700 20px P');D.fonts.load('800 20px P');Promise.all(['700','800','900'].map(w=>D.fonts.load(w+' 20px P'))).then(()=>{set(0);window.ready=1})
+</script>
