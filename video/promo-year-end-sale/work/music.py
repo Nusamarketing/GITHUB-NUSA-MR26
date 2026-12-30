@@ -20,7 +20,7 @@ mel=[76,79,84,79,76,79,83,79, 74,79,83,79,74,79,81,79, 76,81,84,81,76,81,84,88, 
 nb=int(T/(4*b))+1
 for i in range(nb):
     t0=i*4*b;c=ch[i%4]
-    brk=27.1<=t0+2*b<30.0  # bahagian "tapi cepat" lebih tegang
+    bk=E.get('b') or (27.1,30);brk=bk[0]<=t0+2*b<bk[1]  # bahagian "tapi cepat" lebih tegang
     for q in range(4):
         add(m,t0+q*b,kick(),.62)
         if q%2 and not brk:add(m,t0+q*b,clap(),.32)
@@ -31,6 +31,8 @@ for i in range(nb):
         for q in range(8):add(m,t0+q*b/2,lead(mel[(i%4)*8+q]),.06,(-1)**q*.6)
 for i in range(n//sr):pass
 m*=np.minimum(1,np.maximum(0,(T-np.arange(n)/sr)/1.2))[:,None]
+if E.get('q'):
+    u=np.arange(n)/sr;a,z=E['q'];m*=(1-.6*np.clip((u-a)/.25,0,1)*np.clip((z-u)/.25,0,1))[:,None] # rendah di bawah klip pengguna
 x=mk()
 def whoosh(d=.4,c=1300):
     s=band(rng.standard_normal(int(d*sr)),c/3,c*2.5);u=np.linspace(0,1,len(s));return s/abs(s).max()*np.sin(np.pi*u**1.6)**2
@@ -42,7 +44,7 @@ for h in E['h']:add(x,h+.1,boom(),.42)
 last=-1
 for q in sorted(E['p']):
     if q-last>.07:add(x,q+.04,popp(),.17,rng.uniform(-.5,.5));last=q
-for t,ms in((11.5,(84,88,91)),(13.7,(79,84,88)),(24.25,(84,88,91)),(31.95,(84,91,96))):add(x,t,ding(ms),.22)
+for t,ms in E.get('d') or ((11.5,(84,88,91)),(13.7,(79,84,88)),(24.25,(84,88,91)),(31.95,(84,91,96))):add(x,t,ding(ms),.22)
 def w(p,a):
     o=wave.open(p,'wb');o.setnchannels(2);o.setsampwidth(2);o.setframerate(sr);o.writeframes((np.clip(a,-1,1)*32767).astype('<i2').tobytes())
 w('music.wav',m*.8/abs(m).max());w('sfx.wav',x*.8/max(.8,abs(x).max()))

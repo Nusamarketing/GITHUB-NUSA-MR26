@@ -7,3 +7,7 @@ work/*.wav
 work/ev.json
 out.mp4
 package-lock.json
+cl/
+tv/
+work/clf/
+work/ft/

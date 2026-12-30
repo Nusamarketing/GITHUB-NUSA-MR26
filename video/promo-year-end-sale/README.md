@@ -22,3 +22,20 @@ node rend.js x && python3 music.py 37 && ./build.sh
 ```
 Teks, harga dan masa setiap babak ada dalam `promo.html`. Muzik dan bunyi dijana oleh `music.py`.
 Semak bingkai: `node rend.js stills 1,12,24`.
+
+# Video 2: Feedback pengguna + Year End Sale (54 s)
+`mr26-year-end-sale-2-feedback-9x16.mp4`
+
+| Saat | Isi |
+|---|---|
+| 0-5 | Ramai dah kongsi hasil mereka, jom dengar sendiri |
+| 5-22 | Klip hasil sahaja: Azrin 7.8 ke 5.5, Razin 10 ke 9, Intan 160 ke 130 ke 120, Noraini berjalan tak mengah, Anita tidur nyenyak |
+| 22-27 | Feedback WhatsApp, Facebook, Shopee, TikTok |
+| 27-35 | Bacaan gula turun, darah tinggi makin terkawal, badan lebih ringan (7 tangkapan skrin) |
+| 35-54 | Giliran anda, beli 4 percuma 3, RM219, 100 orang, klik link |
+
+VO: `src/t.mp3` (Syalala). Bina semula dari folder ini: `./klip.sh && python3 plan.py`, kemudian dalam `work/`:
+```bash
+P=testi O=ft T=54.2 node rend.js x && python3 music.py 54.2
+T=54.2 O=ft VO=voice.wav OUT=../out2.mp4 ./build.sh
+```
