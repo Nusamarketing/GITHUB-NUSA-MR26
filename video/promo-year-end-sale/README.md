@@ -39,3 +39,19 @@ VO: `src/t.mp3` (Syalala). Bina semula dari folder ini: `./klip.sh && python3 pl
 P=testi O=ft T=54.2 node rend.js x && python3 music.py 54.2
 T=54.2 O=ft VO=voice.wav OUT=../out2.mp4 ./build.sh
 ```
+
+# Video 3: Promo sebagai hook, testimoni dan feedback di tengah (59 s)
+`mr26-year-end-sale-3-promo-hook-feedback-9x16.mp4`
+
+| Saat | Isi |
+|---|---|
+| 0-13 | Hook promo: Year End Sale, beli 4 percuma 3, 7 botol RM219, harga sama dapat +1 botol |
+| 13-33 | Ramai dah kongsi hasil, kemudian 5 klip hasil (sama seperti Video 2) |
+| 33-45 | Feedback WhatsApp, Facebook, Shopee, TikTok |
+| 45-59 | Jangan tunggu lagi, ulang tawaran, 100 orang sahaja, klik link |
+
+VO: `src/h.mp3` (pembuka dan penutup) + `src/t.mp3` (bahagian feedback). Bina semula: `./klip.sh && python3 plan3.py`, kemudian dalam `work/` (perlu `bg/` daripada Video 1):
+```bash
+P=promo3 O=f3 T=59.3 node rend.js x && python3 music.py 59.3
+T=59.3 O=f3 VO=voice3.wav OUT=../out3.mp4 ./build.sh
+```
